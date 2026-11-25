@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<!--
+姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
+功能：LLM 课程验收截图展示（所有功能现场实测通过）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 课程验收截图 | 李汶静</title>
+  <link rel="stylesheet" href="frontend/css/lwj_style.css">
+  <style>
+    .lwj_gallery_wrap { max-width: 1100px; margin: 0 auto; }
+
+    .lwj_gallery_intro {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px 24px;
+      margin-bottom: 28px;
+    }
+    .lwj_gallery_intro h3 { margin: 0 0 8px; font-size: 16px; color: #1a2340; }
+    .lwj_gallery_intro p { margin: 0; font-size: 13px; color: #475569; line-height: 1.7; }
+    .lwj_gallery_intro code {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 4px;
+      padding: 1px 7px; font-size: 12px; color: #2f6fd0;
+    }
+
+    .lwj_gallery_category {
+      margin-bottom: 30px;
+    }
+    .lwj_gallery_cat-title {
+      font-size: 14px; font-weight: 800; color: #1a2340;
+      padding: 10px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .lwj_gallery_cat-title span {
+      background: #2f6fd0; color: #fff; padding: 2px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+
+    .lwj_gallery_grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(480px, 1fr));
+      gap: 16px;
+    }
+    .lwj_gallery_item {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      overflow: hidden; cursor: pointer; transition: box-shadow 0.2s;
+    }
+    .lwj_gallery_item:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    .lwj_gallery_item img {
+      width: 100%; height: auto; display: block;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .lwj_gallery_caption {
+      padding: 12px 16px; font-size: 13px; color: #334155; font-weight: 600;
+    }
+    .lwj_gallery_tag {
+      display: inline-block; padding: 1px 8px; border-radius: 4px;
+      font-size: 10px; font-weight: 700; margin-right: 5px;
+    }
+    .lwj_tag_sf { background: #dbeafe; color: #1e40af; }
+    .lwj_tag_qn { background: #fef3c7; color: #92400e; }
+    .lwj_tag_both { background: #dcfce7; color: #166534; }
+
+    /* Lightbox */
+    .lwj_lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
+      z-index: 9999; align-items: center; justify-content: center;
+    }
+    .lwj_lightbox.show { display: flex; }
+    .lwj_lightbox img {
+      max-width: 92vw; max-height: 92vh; border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .lwj_lightbox .lwj_close {
+      position: absolute; top: 20px; right: 30px; color: #fff;
+      font-size: 32px; cursor: pointer; background: rgba(255,255,255,0.15);
+      border-radius: 50%; width: 48px; height: 48px; display: flex;
+      align-items: center; justify-content: center;
+    }
+    .lwj_lightbox .lwj_caption {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      color: #fff; font-size: 14px; background: rgba(0,0,0,0.5);
+      padding: 8px 20px; border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lwj_canvas" class="lwj_canvas" aria-hidden="true"></canvas>
+
+  <div class="lwj_page">
+    <header class="lwj_hero lwj_hero--compact">
+      <div class="lwj_hero-glow"></div>
+      <span class="lwj_badge">验收</span>
+      <h1 class="lwj_title">LLM 课程验收截图</h1>
+      <p class="lwj_subtitle">所有功能均为本地 Express 后端 + 硅基流动/七牛 API 现场实测通过</p>
+    </header>
+
+    <main class="lwj_main">
+      <section class="lwj_section">
+        <div class="lwj_section-head">
+          <div>
+            <h2 class="lwj_section-title">📸 功能验证截图</h2>
+            <p class="lwj_section-desc">共 8 张截图，覆盖全部 4 大功能模块，全部在 <code>localhost:8030</code> 本地 Express 环境实测通过。</p>
+          </div>
+          <a class="lwj_back" href="index.html">返回首页</a>
+        </div>
+
+        <div class="lwj_gallery_wrap">
+
+          <!-- ===== 模块 1：AI 对话 + Provider 切换 ===== -->
+          <div class="lwj_gallery_category">
+            <div class="lwj_gallery_cat-title">
+              ① AI 对话（Provider 热切换）<span>2 张</span>
+              <span style="margin-left:auto; font-size:11px; color:#64748b; font-weight:500;">同一个问题 → 硅基流动和七牛回答风格完全不同</span>
+            </div>
+            <div class="lwj_gallery_grid">
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/01_ai_chat_siliconflow.png', 'AI 对话 - 硅基流动 DeepSeek-V4-Flash：你对于 AI 的看法')">
+                <img src="screenshots/01_ai_chat_siliconflow.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_sf">硅基流动</span> AI 对话 - "你对于 AI 的看法"
+                </div>
+              </div>
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/03_ai_chat_qiniu.png', 'AI 对话 - 七牛 conatus-free：你对于 AI 的看法')">
+                <img src="screenshots/03_ai_chat_qiniu.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_qn">七牛</span> AI 对话 - 同一问题，回答风格对比
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 模块 2：RAG 知识库 ===== -->
+          <div class="lwj_gallery_category">
+            <div class="lwj_gallery_cat-title">
+              ② RAG 知识库问答<span>2 张</span>
+              <span style="margin-left:auto; font-size:11px; color:#64748b; font-weight:500;">上传 AGENTS.md → "这个知识库在说什么" → 基于文件内容精准回答</span>
+            </div>
+            <div class="lwj_gallery_grid">
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/02_rag_siliconflow.png', 'RAG 知识库 - 硅基流动：基于 AGENTS.md 回答')">
+                <img src="screenshots/02_rag_siliconflow.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_sf">硅基流动</span> RAG - 上传 AGENTS.md 并问答
+                </div>
+              </div>
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/04_rag_qiniu.png', 'RAG 知识库 - 七牛：同一个问题，基于同一文件')">
+                <img src="screenshots/04_rag_qiniu.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_qn">七牛</span> RAG - 同一文件 + 同一问题
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 模块 3：图像识别 ===== -->
+          <div class="lwj_gallery_category">
+            <div class="lwj_gallery_cat-title">
+              ③ 图像识别<span>2 张</span>
+              <span style="margin-left:auto; font-size:11px; color:#64748b; font-weight:500;">七牛视觉模型退役 → 自动降级硅基流动 Qwen3-VL-8B-Instruct</span>
+            </div>
+            <div class="lwj_gallery_grid">
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/05_vision_upload.png', '图像识别 - 上传图片')">
+                <img src="screenshots/05_vision_upload.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_both">上传</span> 选择图片 → 点"识别图片"
+                </div>
+              </div>
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/06_vision_result.png', '图像识别结果 - 详细的中文描述（内容/颜色/场景）')">
+                <img src="screenshots/06_vision_result.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_sf">识别结果</span> 图片内容 + 颜色 + 场景 详细描述
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== 模块 4：语音识别 ===== -->
+          <div class="lwj_gallery_category">
+            <div class="lwj_gallery_cat-title">
+              ④ 语音识别（两种方式）<span>2 张</span>
+              <span style="margin-left:auto; font-size:11px; color:#64748b; font-weight:500;">方式一：浏览器原生 Web Speech · 方式二：上传 m4a → 硅基流动 SenseVoiceSmall</span>
+            </div>
+            <div class="lwj_gallery_grid">
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/07_asr_realtime.png', '语音识别 - 方式一：浏览器实时识别 Web Speech API')">
+                <img src="screenshots/07_asr_realtime.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_both">实时</span> 方式一：浏览器原生 Web Speech API
+                </div>
+              </div>
+              <div class="lwj_gallery_item" onclick="lwjOpen('screenshots/08_asr_file_upload.png', '语音识别 - 方式二：上传 m4a 文件 → 硅基流动 SenseVoiceSmall')">
+                <img src="screenshots/08_asr_file_upload.png" alt="">
+                <div class="lwj_gallery_caption">
+                  <span class="lwj_gallery_tag lwj_tag_sf">文件上传</span> 方式二：上传 m4a → 硅基流动 ASR
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <footer class="lwj_footer">
+      <span>李汶静 · 24001011030 · 高级网页设计课程实践</span>
+      <span>Express + MySQL + 硅基流动 + 七牛</span>
+    </footer>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lwj_lightbox" id="lwj_lightbox" onclick="lwjClose()">
+    <span class="lwj_close">×</span>
+    <img id="lwj_lightbox_img" src="" alt="">
+    <div class="lwj_caption" id="lwj_lightbox_cap"></div>
+  </div>
+
+  <script src="frontend/js/lwj_canvas.js?v=2"></script>
+  <script>
+    function lwjOpen(lwj_src, lwj_cap) {
+      document.getElementById('lwj_lightbox_img').src = lwj_src;
+      document.getElementById('lwj_lightbox_cap').textContent = lwj_cap || '';
+      document.getElementById('lwj_lightbox').classList.add('show');
+    }
+    function lwjClose() {
+      document.getElementById('lwj_lightbox').classList.remove('show');
+    }
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape') lwjClose(); });
+  </script>
+</body>
+</html>
