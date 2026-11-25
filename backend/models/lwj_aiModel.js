@@ -8,7 +8,8 @@ const lwj_https = require('https');
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 
 const lwj_API_KEY = process.env.SILICONFLOW_API_KEY;
-const lwj_API_URL = 'https://api.siliconflow.cn/v1/chat/completions';
+const lwj_BASE_URL = (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/$/, '');
+const lwj_API_URL = lwj_BASE_URL + '/chat/completions';
 // 可选模型列表：https://docs.siliconflow.cn/docs/模型列表
 const lwj_DEFAULT_MODEL = process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash';
 const lwj_MAX_HISTORY = 6; // 只保留最近 6 轮对话，省 token
