@@ -115,6 +115,7 @@
     .lwj_badge--game { background: linear-gradient(150deg, #b04a8f, #6d2454); }
     .lwj_badge--mobile { background: linear-gradient(150deg, #9ecb3f, #4c7a1f); }
     .lwj_badge--fs { background: linear-gradient(150deg, #5b3fff, #1e40af); }
+    .lwj_badge--ai { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
 
     .lwj_card h2 {
       font-size: 25px;
@@ -157,6 +158,7 @@
     .lwj_tags--game span { background: #fbeaf3; color: #8f3a6b; }
     .lwj_tags--mobile span { background: #f1f8e5; color: #557a1c; }
     .lwj_tags--fs span { background: #eef2ff; color: #3730a3; }
+    .lwj_tags--ai span { background: #e0f2fe; color: #0369a1; }
 
     .lwj_card-link {
       display: inline-flex;
@@ -176,6 +178,7 @@
     .lwj_card-link--game { color: #8f3a6b; }
     .lwj_card-link--mobile { color: #4c7a1f; }
     .lwj_card-link--fs { color: #3730a3; }
+    .lwj_card-link--ai { color: #0369a1; }
     .lwj_card-link:hover { text-decoration: underline; }
 
     /* ====== 页脚 ====== */
@@ -205,7 +208,7 @@
       </div>
       <h1>课堂作品集</h1>
       <p>高级网页设计 · 2026-2027-1 · 李汶静</p>
-      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端</div>
+      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端 · AI 聊天</div>
     </header>
 
     <!-- ====== 作品卡片 ====== -->
@@ -370,6 +373,25 @@
           <span>RESTful API</span>
         </div>
         <a href="frontend/index.html" class="lwj_card-link lwj_card-link--fs">打开项目 →</a>
+      </section>
+
+      <!-- 作品十：AI 智能聊天 -->
+      <section class="lwj_card">
+        <div class="lwj_badge lwj_badge--ai">AI</div>
+        <h2>AI 智能聊天</h2>
+        <div class="lwj_card-sub">AI 应用 · 硅基流动大模型</div>
+        <p class="lwj_card-desc">
+          基于硅基流动 SiliconFlow 大模型 API 的 AI 聊天应用，
+          前端通过 Express 后端代理转发请求，API Key 只存在于后端 .env，
+          前端永远不暴露密钥。支持多轮对话上下文，Enter 发送、Shift+Enter 换行。
+        </p>
+        <div class="lwj_tags lwj_tags--ai">
+          <span>SiliconFlow</span>
+          <span>DeepSeek-V3</span>
+          <span>AI Chat</span>
+          <span>后端代理</span>
+        </div>
+        <a href="frontend/chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a>
       </section>
 
     </main>

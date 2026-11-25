@@ -1,0 +1,10 @@
+/*
+ * 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
+ */
+const lwj_router = require('express').Router();
+const lwj_aiController = require('../controllers/lwj_aiController');
+
+lwj_router.post('/chat', lwj_aiController.lwj_chat);
+lwj_router.get('/info', lwj_aiController.lwj_getInfo);
+
+module.exports = lwj_router;

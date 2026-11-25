@@ -21,6 +21,7 @@ lwj_app.use('/api', require('./routes/lwj_health'));
 lwj_app.use('/api/database', require('./routes/lwj_database'));
 lwj_app.use('/api/news', require('./routes/lwj_news'));
 lwj_app.use('/api/gallery', require('./routes/lwj_gallery'));
+lwj_app.use('/api/ai', require('./routes/lwj_ai'));
 
 lwj_app.use((lwj_err, lwj_req, lwj_res, lwj_next) => {
   console.error('[lwj_server_error]', lwj_err);

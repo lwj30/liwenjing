@@ -160,3 +160,59 @@
   { "code": 1, "msg": "未找到该新闻", "data": {} }
   ```
 - 修改时间：2026-11-19
+
+## 2026-11-25 新增接口 —— AI 聊天（硅基流动）
+
+- 接口路径：`/api/ai/chat`
+- HTTP 方法：POST
+- 请求参数：JSON
+  ```json
+  // 方式 A：完整消息历史（多轮对话）
+  {
+    "lwj_messages": [
+      { "role": "system", "content": "你是友好的中文 AI 助手" },
+      { "role": "user", "content": "什么是 Node.js？" },
+      { "role": "assistant", "content": "Node.js 是运行在浏览器外的 JS 运行时..." },
+      { "role": "user", "content": "它和 Express 有什么关系？" }
+    ]
+  }
+
+  // 方式 B：单条用户输入（内部自动补 system prompt）
+  { "lwj_user_input": "什么是 Node.js？" }
+  ```
+- 响应格式（成功）：
+  ```json
+  {
+    "code": 0,
+    "msg": "ok",
+    "data": {
+      "lwj_reply": "Node.js 是一个基于 Chrome V8 引擎的 JavaScript 运行时...",
+      "lwj_model": "deepseek-ai/DeepSeek-V3"
+    }
+  }
+  ```
+  响应格式（失败）：
+  ```json
+  {
+    "code": 1,
+    "msg": "AI 服务暂不可用：API key 无效或余额不足",
+    "data": {}
+  }
+  ```
+- 修改时间：2026-11-25
+
+- 接口路径：`/api/ai/info`
+- HTTP 方法：GET
+- 请求参数：无（示例：`GET http://localhost:8030/api/ai/info`）
+- 响应格式：
+  ```json
+  {
+    "code": 0,
+    "msg": "ok",
+    "data": {
+      "model": "deepseek-ai/DeepSeek-V3",
+      "apiKeyConfigured": true
+    }
+  }
+  ```
+- 修改时间：2026-11-25
