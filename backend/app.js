@@ -23,6 +23,7 @@ lwj_app.use('/api/news', require('./routes/lwj_news'));
 lwj_app.use('/api/gallery', require('./routes/lwj_gallery'));
 lwj_app.use('/api/ai', require('./routes/lwj_ai'));
 lwj_app.use('/api', require('./routes/lwj_rag'));
+lwj_app.use('/api/browser', require('./routes/lwj_dbBrowser'));
 
 lwj_app.use((lwj_err, lwj_req, lwj_res, lwj_next) => {
   console.error('[lwj_server_error]', lwj_err);

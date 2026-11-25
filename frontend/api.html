@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<!--
+姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>接口与数据浏览 | 李汶静</title>
+  <link rel="stylesheet" href="css/lwj_style.css">
+  <style>
+    .lwj_api_wrap { max-width: 1000px; margin: 0 auto; }
+
+    /* 接口卡片 */
+    .lwj_api_group { margin-bottom: 24px; }
+    .lwj_api_group-title {
+      font-size: 15px; font-weight: 800; color: #1a2340;
+      padding: 10px 16px; background: linear-gradient(90deg, #eff6ff, transparent);
+      border-left: 4px solid #2f6fd0; border-radius: 0 8px 8px 0;
+      margin-bottom: 12px;
+    }
+    .lwj_api_card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 10px;
+      transition: box-shadow 0.15s;
+    }
+    .lwj_api_card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .lwj_api_row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .lwj_api_method {
+      display: inline-block; min-width: 60px; text-align: center;
+      padding: 3px 10px; border-radius: 5px; font-size: 11px; font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .lwj_api_method--GET { background: #dcfce7; color: #166534; }
+    .lwj_api_method--POST { background: #dbeafe; color: #1e40af; }
+    .lwj_api_method--DELETE { background: #fee2e2; color: #991b1b; }
+    .lwj_api_url {
+      font-family: Consolas, monospace; font-size: 13px; color: #1a2340;
+      background: #f1f5f9; padding: 4px 12px; border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+    .lwj_api_btn {
+      margin-left: auto; background: #2f6fd0; color: #fff; border: none;
+      border-radius: 7px; padding: 5px 14px; font-size: 12px; font-weight: 700;
+      cursor: pointer;
+    }
+    .lwj_api_btn:hover { background: #1d4ed8; }
+    .lwj_api_desc { font-size: 12.5px; color: #64748b; margin-top: 6px; }
+    .lwj_api_result {
+      margin-top: 10px; padding: 10px 14px; background: #0f172a;
+      border-radius: 8px; font-family: Consolas, monospace; font-size: 12px;
+      color: #a7f3d0; overflow-x: auto; max-height: 200px; overflow-y: auto;
+      white-space: pre-wrap; display: none;
+    }
+    .lwj_api_result.show { display: block; }
+
+    /* 数据库表区域 */
+    .lwj_db_section { margin-top: 30px; }
+    .lwj_db_table-card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 10px;
+      margin-bottom: 14px; overflow: hidden;
+    }
+    .lwj_db_table-head {
+      padding: 12px 18px; background: linear-gradient(90deg, #f0fdf4, transparent);
+      border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; gap: 12px;
+      cursor: pointer;
+    }
+    .lwj_db_table-head h3 { margin: 0; font-size: 14px; font-weight: 800; color: #166534; }
+    .lwj_db_table-head .lwj_badge_count {
+      background: #10b981; color: #fff; padding: 2px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+    }
+    .lwj_db_table-head .lwj_db_cols { font-size: 12px; color: #64748b; margin-left: auto; }
+    .lwj_db_table-head .lwj_toggle { color: #64748b; font-size: 12px; }
+    .lwj_db_table-body { padding: 0; display: none; }
+    .lwj_db_table.open .lwj_db_table-body { display: block; }
+
+    /* 数据表格 */
+    .lwj_db_data { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    .lwj_db_data th {
+      background: #f1f5f9; color: #334155; font-weight: 700; text-align: left;
+      padding: 9px 12px; border-bottom: 2px solid #e2e8f0; white-space: nowrap;
+    }
+    .lwj_db_data td {
+      padding: 9px 12px; border-bottom: 1px solid #f1f5f9;
+      color: #1a2340; max-width: 300px; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lwj_db_data tr:hover td { background: #f8fafc; }
+    .lwj_db_data td.lwj_col_type { color: #94a3b8; font-size: 11px; font-family: Consolas, monospace; }
+
+    /* 搜索 */
+    .lwj_db_search {
+      padding: 10px 18px; background: #f8fafc; border-bottom: 1px solid #e2e8f0;
+      display: flex; gap: 10px; align-items: center;
+    }
+    .lwj_db_search input {
+      flex: 1; border: 1px solid #e2e8f0; border-radius: 7px; padding: 6px 12px;
+      font-size: 13px; outline: none;
+    }
+    .lwj_db_search input:focus { border-color: #2f6fd0; }
+    .lwj_db_search button {
+      background: #2f6fd0; color: #fff; border: none; border-radius: 7px;
+      padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    .lwj_section-title {
+      font-size: 18px; font-weight: 800; color: #1a2340;
+      padding: 4px 0 10px; border-bottom: 2px solid #e2e8f0; margin-bottom: 16px;
+    }
+    .lwj_section-title span { color: #64748b; font-size: 12px; font-weight: 500; margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <canvas id="lwj_canvas" class="lwj_canvas" aria-hidden="true"></canvas>
+
+  <div class="lwj_page">
+    <header class="lwj_hero lwj_hero--compact">
+      <div class="lwj_hero-glow"></div>
+      <span class="lwj_badge">API</span>
+      <h1 class="lwj_title">接口与数据浏览</h1>
+      <p class="lwj_subtitle">后端接口文档 + MySQL 数据库表实时查看（教学演示）</p>
+    </header>
+
+    <main class="lwj_main">
+      <section class="lwj_section">
+        <div class="lwj_section-head">
+          <div>
+            <h2 class="lwj_section-title">后端接口总览</h2>
+            <p class="lwj_section-desc">点击"试一下"按钮直接调用接口，查看真实 JSON 返回。</p>
+          </div>
+          <a class="lwj_back" href="index.html">返回首页</a>
+        </div>
+
+        <div class="lwj_api_wrap">
+          <!-- ========== 健康检查 ========== -->
+          <div class="lwj_api_group">
+            <div class="lwj_api_group-title">🩺 健康检查</div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/health</code>
+                <button class="lwj_api_btn" onclick="lwjTry(this)">试一下</button>
+              </div>
+              <div class="lwj_api_desc">检查后端服务 + MySQL 数据库是否正常</div>
+            </div>
+          </div>
+
+          <!-- ========== 新闻接口 ========== -->
+          <div class="lwj_api_group">
+            <div class="lwj_api_group-title">📰 新闻模块</div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/news/list</code>
+                <button class="lwj_api_btn" onclick="lwjTry(this)">试一下</button>
+              </div>
+              <div class="lwj_api_desc">获取新闻列表</div>
+            </div>
+          </div>
+
+          <!-- ========== 图文接口 ========== -->
+          <div class="lwj_api_group">
+            <div class="lwj_api_group-title">🖼️ 图文图库</div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/gallery/list</code>
+                <button class="lwj_api_btn" onclick="lwjTry(this)">试一下</button>
+              </div>
+              <div class="lwj_api_desc">获取图文列表</div>
+            </div>
+          </div>
+
+          <!-- ========== AI 接口 ========== -->
+          <div class="lwj_api_group">
+            <div class="lwj_api_group-title">🤖 AI 模块</div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/ai/info</code>
+                <button class="lwj_api_btn" onclick="lwjTry(this)">试一下</button>
+              </div>
+              <div class="lwj_api_desc">查看已配置的 AI 平台（硅基流动 / 七牛）</div>
+            </div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/browser/tables</code>
+                <button class="lwj_api_btn" onclick="lwjTry(this)">试一下</button>
+              </div>
+              <div class="lwj_api_desc">列出所有数据库表（含字段和行数）</div>
+            </div>
+          </div>
+
+          <!-- ========== 数据库浏览 ========== -->
+          <div class="lwj_api_group">
+            <div class="lwj_api_group-title">🗄️ 数据库浏览</div>
+            <div class="lwj_api_card">
+              <div class="lwj_api_row">
+                <span class="lwj_api_method lwj_api_method--GET">GET</span>
+                <code class="lwj_api_url">/api/browser/tables/:表名</code>
+                <span style="color:#94a3b8; font-size:12px;">（例：/api/browser/tables/lwj_news）</span>
+                <button class="lwj_api_btn" onclick="lwjTry(this, '/api/browser/tables/lwj_news')">试一下 lwj_news</button>
+              </div>
+              <div class="lwj_api_desc">查询指定表的数据（实时从 MySQL 读取）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== MySQL 数据库实时数据 ========== -->
+        <div class="lwj_db_section">
+          <h2 class="lwj_section-title">MySQL 数据库表 <span id="lwj_db_status">加载中...</span></h2>
+          <div id="lwj_db_container"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lwj_footer">
+      <span>李汶静 · 24001011030</span>
+      <span>Express + MySQL · 端口 8030 · 所有 Key 隔离在 .env</span>
+    </footer>
+  </div>
+
+  <script src="js/lwj_canvas.js?v=2"></script>
+  <script src="js/lwj_mock.js?v=2"></script>
+  <script src="js/lwj_config.js?v=2"></script>
+  <script>
+  // ========== 接口试一下 ==========
+  async function lwjTry(btn, path) {
+    var url = path || btn.parentElement.querySelector('.lwj_api_url').textContent.trim();
+    var card = btn.closest('.lwj_api_card');
+    var result = card.querySelector('.lwj_api_result');
+    if (!result) { result = document.createElement('pre'); result.className = 'lwj_api_result'; card.appendChild(result); }
+    btn.disabled = true; btn.textContent = '请求中...'; result.textContent = '加载中...'; result.classList.add('show');
+
+    try {
+      var r = await window.lwj_fetchApi(url);
+      result.textContent = JSON.stringify(r, null, 2);
+    } catch(e) { result.textContent = '❌ ' + e.message; }
+    btn.disabled = false; btn.textContent = '试一下';
+  }
+
+  // ========== 数据库浏览 ==========
+  async function lwjLoadDB() {
+    var status = document.getElementById('lwj_db_status');
+    var container = document.getElementById('lwj_db_container');
+    try {
+      var r = await window.lwj_fetchApi('/api/browser/tables');
+      if (r.code !== 0) throw new Error(r.msg);
+      status.textContent = '共 ' + r.data.length + ' 张表';
+      container.innerHTML = '';
+      for (var i = 0; i < r.data.length; i++) {
+        var t = r.data[i];
+        container.appendChild(lwjBuildTableCard(t));
+      }
+    } catch(e) {
+      status.textContent = '❌ ' + e.message;
+      container.innerHTML = '<div style="color:#991b1b; padding:20px;">无法连接数据库：' + e.message + '<br><br>请确认 Express 后端已启动（<code>node app.js</code>）且 MySQL 正在运行。</div>';
+    }
+  }
+
+  function lwjBuildTableCard(info) {
+    var card = document.createElement('div');
+    card.className = 'lwj_db_table-card';
+    card.innerHTML =
+      '<div class="lwj_db_table-head">' +
+        '<h3>' + info.name + '</h3>' +
+        '<span class="lwj_badge_count">' + info.rows + ' 条</span>' +
+        '<span class="lwj_db_cols">' + info.columns.length + ' 字段</span>' +
+        '<span class="lwj_toggle">▼ 展开</span>' +
+      '</div>' +
+      '<div class="lwj_db_table-body">' +
+        '<div class="lwj_db_search"><input placeholder="输入关键词筛选..." oninput="lwjFilterTable(this)"> <button onclick="lwjLoadTableData(this)" style="margin-left:auto;">🔄 刷新数据</button></div>' +
+        '<div class="lwj_db_data-wrap"><div class="lwj_loading" style="padding:30px; text-align:center; color:#94a3b8;">加载数据中...</div></div>' +
+      '</div>';
+
+    // 点击展开时加载数据
+    card.querySelector('.lwj_db_table-head').addEventListener('click', function() {
+      card.classList.toggle('open');
+      var toggle = card.querySelector('.lwj_toggle');
+      if (toggle) toggle.textContent = card.classList.contains('open') ? '▲ 收起' : '▼ 展开';
+      if (card.classList.contains('open') && !card.querySelector('table')) {
+        lwjLoadTableData(card.querySelector('.lwj_db_table-head'));
+      }
+    });
+    return card;
+  }
+
+  async function lwjLoadTableData(triggerEl) {
+    var card = triggerEl.closest('.lwj_db_table-card');
+    var tableName = card.querySelector('.lwj_db_table-head h3').textContent.trim();
+    var wrap = card.querySelector('.lwj_db_data-wrap');
+    wrap.innerHTML = '<div class="lwj_loading" style="padding:30px; text-align:center; color:#94a3b8;">加载中...</div>';
+
+    try {
+      var r = await window.lwj_fetchApi('/api/browser/tables/' + tableName);
+      if (r.code !== 0) throw new Error(r.msg);
+      wrap.innerHTML = lwjRenderDataTable(r.data);
+      card._lwj_rows = r.data.rows; // 存一下用于前端筛选
+    } catch(e) {
+      wrap.innerHTML = '<div style="padding:20px; color:#991b1b;">❌ ' + e.message + '</div>';
+    }
+  }
+
+  function lwjRenderDataTable(data) {
+    var html = '<table class="lwj_db_data"><thead><tr>';
+    html += '<th style="width:50px;">#</th>';
+    data.columns.forEach(function(c) { html += '<th>' + c.name + '</th>'; });
+    html += '</tr></thead><tbody>';
+    data.rows.forEach(function(row, idx) {
+      html += '<tr>';
+      html += '<td>' + (idx + 1) + '</td>';
+      data.columns.forEach(function(c) {
+        var val = row[c.name];
+        if (val === null || val === undefined) val = '<em style="color:#94a3b8;">NULL</em>';
+        else val = String(val);
+        html += '<td title="' + val.replace(/"/g, '&quot;') + '">' + (val.length > 80 ? val.slice(0,80)+'...' : val) + '</td>';
+      });
+      html += '</tr>';
+    });
+    if (data.rows.length === 0) html += '<tr><td colspan="' + (data.columns.length + 1) + '" style="text-align:center; padding:30px; color:#94a3b8;">暂无数据</td></tr>';
+    html += '</tbody></table>';
+    return html;
+  }
+
+  function lwjFilterTable(input) {
+    var card = input.closest('.lwj_db_table-card');
+    var rows = card._lwj_rows;
+    if (!rows) return;
+    var keyword = input.value.toLowerCase().trim();
+    var cols = card.querySelectorAll('.lwj_db_data th:not(:first-child)');
+    var colNames = [];
+    cols.forEach(function(th) { colNames.push(th.textContent.trim()); });
+
+    var filtered = rows.filter(function(row) {
+      if (!keyword) return true;
+      return colNames.some(function(n) {
+        return String(row[n] || '').toLowerCase().indexOf(keyword) !== -1;
+      });
+    });
+
+    // 重新渲染
+    card._lwj_filtered = filtered;
+    // 只换 tbody
+    var tbody = card.querySelector('.lwj_db_data tbody');
+    if (!tbody) return;
+    tbody.innerHTML = filtered.map(function(row, idx) {
+      return '<tr><td>' + (idx + 1) + '</td>' + colNames.map(function(n) {
+        var val = row[n];
+        if (val === null || val === undefined) val = '<em style="color:#94a3b8;">NULL</em>';
+        else val = String(val);
+        return '<td title="' + val.replace(/"/g, '&quot;') + '">' + (val.length > 80 ? val.slice(0,80)+'...' : val) + '</td>';
+      }).join('') + '</tr>';
+    }).join('') || '<tr><td colspan="' + (colNames.length + 1) + '" style="text-align:center; padding:20px; color:#94a3b8;">无匹配数据</td></tr>';
+  }
+
+  // 自动加载
+  lwjLoadDB();
+  </script>
+</body>
+</html>

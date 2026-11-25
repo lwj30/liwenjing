@@ -120,6 +120,7 @@
     .lwj_badge--kefu { background: linear-gradient(150deg, #10b981, #059669); }
     .lwj_badge--food { background: linear-gradient(150deg, #dc2626, #b91c1c); }
     .lwj_badge--lab { background: linear-gradient(150deg, #6366f1, #4338ca); }
+    .lwj_badge--api { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
 
     .lwj_card h2 {
       font-size: 25px;
@@ -166,6 +167,7 @@
     .lwj_tags--kefu span { background: #d1fae5; color: #047857; }
     .lwj_tags--food span { background: #fee2e2; color: #b91c1c; }
     .lwj_tags--lab span { background: #e0e7ff; color: #4338ca; }
+    .lwj_tags--api span { background: #e0f2fe; color: #0369a1; }
 
     .lwj_card-link {
       display: inline-flex;
@@ -189,6 +191,7 @@
     .lwj_card-link--kefu { color: #059669; }
     .lwj_card-link--food { color: #b91c1c; }
     .lwj_card-link--lab { color: #4338ca; }
+    .lwj_card-link--api { color: #0369a1; }
     .lwj_card-link:hover { text-decoration: underline; }
 
     /* ====== 页脚 ====== */
@@ -478,6 +481,25 @@
           <span>控制台日志</span>
         </div>
         <a href="frontend/llm-lab.html" class="lwj_card-link lwj_card-link--lab">打开项目 →</a>
+      </section>
+
+      <!-- 作品十五：接口与数据浏览 -->
+      <section class="lwj_card">
+        <div class="lwj_badge lwj_badge--api">API</div>
+        <h2>接口与数据浏览</h2>
+        <div class="lwj_card-sub">后端接口文档 · MySQL 数据表实时查看</div>
+        <p class="lwj_card-desc">
+          教学演示页面：上半部分列出所有后端 API 接口，点击"试一下"直接调用查看 JSON 返回；
+          下半部分展示 MySQL 数据库中的所有表（lwj_news / lwj_gallery），支持展开查看每条数据、关键词筛选。
+          让老师和同学一目了然看到"数据存在数据库表里、网页实时显示接口链接和数据"。
+        </p>
+        <div class="lwj_tags lwj_tags--api">
+          <span>Express API</span>
+          <span>MySQL 实时</span>
+          <span>接口文档</span>
+          <span>数据浏览</span>
+        </div>
+        <a href="frontend/api.html" class="lwj_card-link lwj_card-link--api">打开项目 →</a>
       </section>
 
     </main>
