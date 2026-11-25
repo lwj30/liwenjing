@@ -3,11 +3,8 @@
   创建时间：2026-11-09 10:35
   使用模型：DeepSeek-V4.1-Flash
   功能：课堂作品集首页，集中展示 Swiper 光影展、Swiper 11 本地组件库、汽车导购 Tab、新闻 Tab、
-<<<<<<< HEAD
-        Font Awesome 图标、Lucide 图标、抓小球游戏与移动端触摸交互项目八个项目的入口卡片。
-=======
-        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互与 AI 聊天九个项目的入口卡片。
->>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
+        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互、全栈后端项目、
+        AI 聊天（通用 / 客服两个版本）十二个项目的入口卡片。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -118,12 +115,9 @@
     .lwj_badge--lu { background: linear-gradient(150deg, #1f97b8, #0f5468); }
     .lwj_badge--game { background: linear-gradient(150deg, #b04a8f, #6d2454); }
     .lwj_badge--mobile { background: linear-gradient(150deg, #9ecb3f, #4c7a1f); }
-<<<<<<< HEAD
     .lwj_badge--fs { background: linear-gradient(150deg, #5b3fff, #1e40af); }
-    .lwj_badge--ai { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
-=======
     .lwj_badge--ai { background: linear-gradient(150deg, #6f8cff, #4a2fb0); }
->>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
+    .lwj_badge--kefu { background: linear-gradient(150deg, #10b981, #059669); }
 
     .lwj_card h2 {
       font-size: 25px;
@@ -165,12 +159,9 @@
     .lwj_tags--lu span { background: #e6f6fa; color: #116b84; }
     .lwj_tags--game span { background: #fbeaf3; color: #8f3a6b; }
     .lwj_tags--mobile span { background: #f1f8e5; color: #557a1c; }
-<<<<<<< HEAD
     .lwj_tags--fs span { background: #eef2ff; color: #3730a3; }
-    .lwj_tags--ai span { background: #e0f2fe; color: #0369a1; }
-=======
     .lwj_tags--ai span { background: #eceefe; color: #4a35b8; }
->>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
+    .lwj_tags--kefu span { background: #d1fae5; color: #047857; }
 
     .lwj_card-link {
       display: inline-flex;
@@ -189,12 +180,9 @@
     .lwj_card-link--lu { color: #116b84; }
     .lwj_card-link--game { color: #8f3a6b; }
     .lwj_card-link--mobile { color: #4c7a1f; }
-<<<<<<< HEAD
     .lwj_card-link--fs { color: #3730a3; }
-    .lwj_card-link--ai { color: #0369a1; }
-=======
     .lwj_card-link--ai { color: #4a35b8; }
->>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
+    .lwj_card-link--kefu { color: #059669; }
     .lwj_card-link:hover { text-decoration: underline; }
 
     /* ====== 页脚 ====== */
@@ -224,11 +212,7 @@
       </div>
       <h1>课堂作品集</h1>
       <p>高级网页设计 · 2026-2027-1 · 李汶静</p>
-<<<<<<< HEAD
-      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端 · AI 聊天</div>
-=======
-      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端</div>
->>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
+      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端 · AI 聊天 · 在线客服</div>
     </header>
 
     <!-- ====== 作品卡片 ====== -->
@@ -431,6 +415,25 @@
           <span>后端代理</span>
         </div>
         <a href="frontend/chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a>
+      </section>
+
+      <!-- 作品十二：在线客服（七牛 AI） -->
+      <section class="lwj_card">
+        <div class="lwj_badge lwj_badge--kefu">客</div>
+        <h2>在线客服</h2>
+        <div class="lwj_card-sub">AI 客服 · 七牛 AI 免费模型</div>
+        <p class="lwj_card-desc">
+          基于七牛云 AI 平台的在线客服"小汶"，固定客服 System Prompt，
+          解答作品集相关问题。支持多轮上下文、快捷 FAQ 按钮、客服头像在线状态。
+          后端通过 Express 代理转发，Key 隔离在 .env。
+        </p>
+        <div class="lwj_tags lwj_tags--kefu">
+          <span>七牛 AI</span>
+          <span>qiniu/conatus-free</span>
+          <span>客服 System Prompt</span>
+          <span>FAQ 快捷按钮</span>
+        </div>
+        <a href="frontend/kefu.html" class="lwj_card-link lwj_card-link--kefu">打开项目 →</a>
       </section>
 
     </main>

@@ -1,45 +1,56 @@
 /*
  * 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
- * 功能：硅基流动（SiliconFlow）API 调用封装
- *       用 Node.js 原生 https 模块，无需新增 npm 依赖
- *       API key 从 backend/.env 读取（SILICONFLOW_API_KEY）
+ * 功能：AI API 调用封装 —— 支持多 provider（硅基流动 / 七牛）
+ *       用 Node.js 原生 https，无需新增依赖
  */
 const lwj_https = require('https');
 require('dotenv').config({ path: require('path').join(__dirname, '..', '.env') });
 
-const lwj_API_KEY = process.env.SILICONFLOW_API_KEY;
-const lwj_BASE_URL = (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/$/, '');
-const lwj_API_URL = lwj_BASE_URL + '/chat/completions';
-// 可选模型列表：https://docs.siliconflow.cn/docs/模型列表
-const lwj_DEFAULT_MODEL = process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash';
-const lwj_MAX_HISTORY = 6; // 只保留最近 6 轮对话，省 token
+// ========== Provider 配置 ==========
+const lwj_PROVIDERS = {
+  siliconflow: {
+    apiKey: process.env.SILICONFLOW_API_KEY,
+    baseUrl: (process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1').replace(/\/$/, ''),
+    model: process.env.SILICONFLOW_MODEL || 'deepseek-ai/DeepSeek-V4-Flash'
+  },
+  qiniu: {
+    apiKey: process.env.QINIU_API_KEY,
+    baseUrl: (process.env.QINIU_BASE_URL || 'https://api.qnaigc.com/v1').replace(/\/$/, ''),
+    model: process.env.QINIU_MODEL || 'qiniu/conatus-free'
+  }
+};
+
+const lwj_MAX_HISTORY = 8;
 
 /**
- * 调用硅基流动 chat completions 接口
+ * 调用 AI chat completions 接口（OpenAI 兼容格式）
  * @param {Array<{role:string, content:string}>} lwj_messages 消息历史
- * @returns {Promise<{text: string, model: string}>} AI 回复
+ * @param {{ provider?: string, temperature?: number, max_tokens?: number }} lwj_opts
+ * @returns {Promise<{text: string, model: string}>}
  */
-function lwj_callAI(lwj_messages) {
+function lwj_callAI(lwj_messages, lwj_opts) {
+  lwj_opts = lwj_opts || {};
+  const lwj_providerKey = lwj_opts.provider || 'siliconflow';
+  const lwj_provider = lwj_PROVIDERS[lwj_providerKey];
+
   return new Promise(function lwj_executor(lwj_resolve, lwj_reject) {
-    if (!lwj_API_KEY) {
-      return lwj_reject(new Error('后端未配置 SILICONFLOW_API_KEY 环境变量'));
+    if (!lwj_provider || !lwj_provider.apiKey) {
+      return lwj_reject(new Error('后端未配置 ' + lwj_providerKey + ' API Key'));
     }
     if (!Array.isArray(lwj_messages) || lwj_messages.length === 0) {
       return lwj_reject(new Error('消息列表不能为空'));
     }
 
-    // 保留最近 N 轮，避免 token 爆
     const lwj_trimmed = lwj_messages.slice(-lwj_MAX_HISTORY);
-
     const lwj_payload = JSON.stringify({
-      model: lwj_DEFAULT_MODEL,
+      model: lwj_provider.model,
       messages: lwj_trimmed,
-      temperature: 0.7,
-      max_tokens: 1024,
+      temperature: typeof lwj_opts.temperature === 'number' ? lwj_opts.temperature : 0.7,
+      max_tokens: lwj_opts.max_tokens || 1024,
       stream: false
     });
 
-    const lwj_url = new URL(lwj_API_URL);
+    const lwj_url = new URL(lwj_provider.baseUrl + '/chat/completions');
     const lwj_options = {
       hostname: lwj_url.hostname,
       port: 443,
@@ -47,7 +58,7 @@ function lwj_callAI(lwj_messages) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': 'Bearer ' + lwj_API_KEY,
+        'Authorization': 'Bearer ' + lwj_provider.apiKey,
         'Content-Length': Buffer.byteLength(lwj_payload)
       },
       timeout: 60000
@@ -62,7 +73,8 @@ function lwj_callAI(lwj_messages) {
           if (lwj_res.statusCode === 200 && lwj_json.choices && lwj_json.choices[0]) {
             lwj_resolve({
               text: lwj_json.choices[0].message.content || '',
-              model: lwj_json.model || lwj_DEFAULT_MODEL
+              model: lwj_json.model || lwj_provider.model,
+              provider: lwj_providerKey
             });
           } else {
             const lwj_errMsg = lwj_json && lwj_json.error
@@ -77,7 +89,7 @@ function lwj_callAI(lwj_messages) {
     });
 
     lwj_req.on('timeout', function lwj_timeout() {
-      lwj_req.destroy(new Error('硅基流动 API 请求超时（60s）'));
+      lwj_req.destroy(new Error('AI API 请求超时（60s）'));
     });
     lwj_req.on('error', function lwj_reqErr(lwj_e) { lwj_reject(lwj_e); });
 
@@ -86,14 +98,20 @@ function lwj_callAI(lwj_messages) {
   });
 }
 
-/**
- * 获取可用模型列表（简单返回默认模型信息）
- */
-function lwj_getModelInfo() {
-  return {
-    model: lwj_DEFAULT_MODEL,
-    apiKeyConfigured: !!lwj_API_KEY
-  };
+function lwj_getAllModelInfo() {
+  const lwj_result = {};
+  Object.keys(lwj_PROVIDERS).forEach(function (lwj_k) {
+    lwj_result[lwj_k] = {
+      model: lwj_PROVIDERS[lwj_k].model,
+      apiKeyConfigured: !!lwj_PROVIDERS[lwj_k].apiKey
+    };
+  });
+  return lwj_result;
 }
 
-module.exports = { lwj_callAI, lwj_getModelInfo };
+// 向后兼容
+function lwj_getModelInfo() {
+  return lwj_getAllModelInfo().siliconflow || { model: '', apiKeyConfigured: false };
+}
+
+module.exports = { lwj_callAI, lwj_getModelInfo, lwj_getAllModelInfo };
