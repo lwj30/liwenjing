@@ -135,3 +135,56 @@ Api-key：sk-qnqyutyljehmypifvnpxcufaavcftrrctteowwpzxlqewjta
 - **历史裁剪**：后端只保留最近 6 轮对话，省 token；
 - **前端通过 `lwj_fetchApi`**：GitHub Pages 无后端时自动降级 mock；
 - **可选两种请求体**：完整 `lwj_messages` 数组，或单条 `lwj_user_input` 字符串。
+
+---
+
+## 2026-11-25 AI 聊天完整功能（后端 `/api/chat` + 前端聊天页 + 多轮验证）
+
+> 使用模型：Tencent Hunyuan Hy
+> 这是「端到端实测 + 提示词记录」的一次完整闭环
+
+### 一、原始提示词（原文）
+
+```
+让 Trae 写后端接口 /api/chat
+接口要做三件事：收前端发来的 messages 数组 → 带上 Key 转发给硅基流动 → 把模型的回答原样返回给前端。
+
+写聊天页面
+一个输入框 + 一个发送按钮 + 一块消息区。发送后把"用户的话"先显示出来，再等接口返回追加"AI 的回答"，等待期间显示"正在思考…"。
+
+多轮对话怎么实现
+模型本身不记事。所谓"记得上文"，是因为每次请求都把之前的全部对话一起发过去。所以要维护一个 messages 数组，每轮把用户消息和 AI 回复都 push 进去。
+
+测试 + 记录
+先在页面上问"你好"，再问"我刚才问了什么"——能答上来，说明多轮对话通了。
+把这次用的提示词和遇到的问题记进 liwenjing_prompt.md。
+
+调参数小抄：temperature 越高回答越发散（0.7 适合聊天，0.2 适合查资料）；max_tokens 限制回答长度，设太小会出现"话说到一半断了"。
+```
+
+### 二、实测结果（PowerShell 调 Express 接口）
+
+**第一轮**：发送 `[{ role: 'system', ... }, { role: 'user', content: '你好' }]`
+```json
+{ "code": 0, "data": { "lwj_reply": "你好呀！很高兴见到你！有什么我可以帮你的吗？", "lwj_model": "deepseek-ai/DeepSeek-V4-Flash" } }
+```
+
+**第二轮**：带上完整历史（system + 你好 + AI回复 + 我刚才问了什么）
+```json
+{ "code": 0, "data": { "lwj_reply": "你刚才说的是"你好"，我回复了...", "lwj_model": "deepseek-ai/DeepSeek-V4-Flash" } }
+```
+✅ **多轮对话通过**：AI 准确回忆起上一轮用户输入。
+
+### 三、后端接口清单
+
+| 接口 | 方法 | 请求体 | 返回 |
+|---|---|---|---|
+| `/api/ai/chat` | POST | `{ lwj_messages: [...], lwj_user_input?: string }` | `{ code, msg, data: { lwj_reply, lwj_model } }` |
+| `/api/ai/info` | GET | 无 | `{ code, data: { model, apiKeyConfigured } }` |
+
+### 四、本次踩到的问题
+
+1. **`.env` 变量不要加引号/反引号**：`SILICONFLOW_BASE_URL=https://api.siliconflow.cn/v1` 是对的，用反引号会导致值被当成字面符；
+2. **模型名要跟 Key 实际权限对齐**：Key 能调 `DeepSeek-V4-Flash` 不代表能调 `DeepSeek-V3`；
+3. **Key 泄露风险**：`.env` 必须在 `.gitignore`，不要在 PowerShell 历史、console.log、错误栈里打印完整 Key；
+4. **GitHub Pages 无后端**：前端用 `lwj_fetchApi` 自动降级 mock，后端代理模式只在 Express 运行时可用。
