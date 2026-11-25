@@ -4,7 +4,7 @@
  */
 const lwj_aiModel = require('../models/lwj_aiModel');
 
-const Lwj_VISION_MODEL = process.env.QINIU_VISION_MODEL || 'qwen3-vl-30b-a3b-thinking';
+const Lwj_VISION_MODEL = process.env.QINIU_VISION_MODEL || 'doubao-1.5-vision-pro';
 const Lwj_ASR_MODEL = process.env.QINIU_ASR_MODEL || 'qwen/audio-3.0-asr-flash';
 
 // ========== 图像识别 ==========

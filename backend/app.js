@@ -15,7 +15,9 @@ const lwj_corsOrigin = process.env.CORS_ORIGIN
   : '*';
 lwj_app.use(lwj_cors({ origin: lwj_corsOrigin }));
 lwj_app.use(lwj_express.json({ limit: '20mb' }));
-lwj_app.use(lwj_express.static(lwj_path.join(__dirname, '..', 'frontend')));
+// 静态资源：同时支持根路径（作品集首页）和 /frontend/ 前缀
+lwj_app.use(lwj_express.static(lwj_path.join(__dirname, '..')));
+lwj_app.use('/frontend', lwj_express.static(lwj_path.join(__dirname, '..', 'frontend')));
 
 lwj_app.use('/api', require('./routes/lwj_health'));
 lwj_app.use('/api/database', require('./routes/lwj_database'));

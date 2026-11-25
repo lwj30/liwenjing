@@ -248,15 +248,22 @@
           </div>
         </div>
 
-        <!-- Tab 4: ASR -->
+        <!-- Tab 4: ASR（全栈：浏览器原生 + 后端备选） -->
         <div class="lwj_lab_panel" data-panel="asr">
           <div class="lwj_lab_box">
-            <h3>🎙️ 语音识别（七牛 ASR）</h3>
-            <p>点击开始录音 → 说话 → 停止 → AI 把语音转成文字</p>
+            <h3>🎙️ 语音识别（全栈版）</h3>
+            <p><strong>方式一（推荐）：</strong>浏览器原生 Web Speech API（零后端、零 Key，Chrome/Edge 直接用）<br><strong>方式二：</strong>上传音频文件 → Express 后端转发给七牛 ASR</p>
             <div class="lwj_lab_record">
-              <button class="lwj_lab_btn--red lwj_lab_btn" id="lwj_lab_asr_start">🎤 开始录音</button>
-              <button class="lwj_lab_btn--green lwj_lab_btn" id="lwj_lab_asr_stop" disabled>⏹️ 停止并发送</button>
+              <button class="lwj_lab_btn--red lwj_lab_btn" id="lwj_lab_asr_start">🎤 开始实时识别</button>
+              <button class="lwj_lab_btn--green lwj_lab_btn" id="lwj_lab_asr_stop" disabled>⏹️ 停止</button>
               <span class="lwj_lab_status" id="lwj_lab_asr_status">就绪</span>
+            </div>
+            <div style="margin-top:14px;">
+              <label style="font-size:12px; color:#64748b; font-weight:700;">📁 方式二：上传音频文件（走后端七牛 ASR）</label>
+              <div class="lwj_lab_file" style="margin-top:6px;">
+                <input type="file" id="lwj_lab_asr_file" accept="audio/*">
+                <button class="lwj_lab_btn" id="lwj_lab_asr_upload" style="margin-left:auto;">🔍 上传识别</button>
+              </div>
             </div>
             <div class="lwj_lab_result" id="lwj_lab_asr_result" style="display:none;">
               <label>识别结果</label>
@@ -458,54 +465,91 @@
       visionSend.disabled = false;
     });
 
-    // ========== ASR ==========
+    // ========== ASR（全栈版：Web Speech API + 后端备选）==========
     const asrStart = document.getElementById('lwj_lab_asr_start');
     const asrStop = document.getElementById('lwj_lab_asr_stop');
     const asrStatus = document.getElementById('lwj_lab_asr_status');
     const asrText = document.getElementById('lwj_lab_asr_text');
     const asrResult = document.getElementById('lwj_lab_asr_result');
-    let mediaRecorder = null, audioChunks = [];
+    const asrFile = document.getElementById('lwj_lab_asr_file');
+    const asrUpload = document.getElementById('lwj_lab_asr_upload');
 
-    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-      asrStatus.textContent = '⚠️ 浏览器不支持录音'; asrStart.disabled = true;
-    } else {
-      asrStart.addEventListener('click', async function(){
-        try {
-          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-          mediaRecorder = new MediaRecorder(stream);
-          audioChunks = [];
-          mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
-          mediaRecorder.onstop = async function(){
-            stream.getTracks().forEach(t => t.stop());
-            const blob = new Blob(audioChunks, { type: 'audio/wav' });
-            const reader = new FileReader();
-            reader.onload = async function(ev){
-              const b64 = ev.target.result;
-              log('req', '→ POST /api/asr audio_size=' + b64.length + ' chars (base64)');
-              asrStatus.textContent = '识别中...';
-              try {
-                const r = await window.lwj_fetchApi('/api/asr', {
-                  method:'POST', headers:{'Content-Type':'application/json'},
-                  body: JSON.stringify({ lwj_audio_base64: b64 })
-                });
-                asrStatus.textContent = '就绪';
-                asrText.textContent = r.code === 0 ? r.data.lwj_text : ('❌ ' + r.msg);
-                asrResult.style.display = 'block';
-              } catch(e) { asrStatus.textContent = '就绪'; asrText.textContent = '❌ ' + e.message; asrResult.style.display = 'block'; }
-            };
-            reader.readAsDataURL(blob);
-          };
-          mediaRecorder.start();
-          asrStatus.textContent = '🔴 录音中...'; asrStatus.classList.add('recording');
-          asrStart.disabled = true; asrStop.disabled = false;
-        } catch(e) { alert('麦克风权限被拒: ' + e.message); }
-      });
-      asrStop.addEventListener('click', function(){
-        if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    // Web Speech API（Chrome 带 webkit 前缀）
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+
+    if (SpeechRecognition) {
+      recognition = new SpeechRecognition();
+      recognition.lang = 'zh-CN';
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      let finalTranscript = '';
+
+      recognition.onresult = function(event) {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          } else {
+            interim += event.results[i][0].transcript;
+          }
+        }
+        // 实时显示 interim + final
+        asrResult.style.display = 'block';
+        asrText.textContent = finalTranscript + interim;
+      };
+      recognition.onerror = function(e) {
+        asrStatus.textContent = '❌ 错误: ' + e.error;
         asrStatus.classList.remove('recording');
         asrStart.disabled = false; asrStop.disabled = true;
+        console.error('Web Speech Error:', e.error);
+      };
+      recognition.onend = function() {
+        asrStatus.textContent = '已停止 · 识别完成';
+        asrStatus.classList.remove('recording');
+        asrStart.disabled = false; asrStop.disabled = true;
+      };
+
+      asrStart.addEventListener('click', function() {
+        finalTranscript = '';
+        asrText.textContent = '';
+        asrResult.style.display = 'block';
+        try {
+          recognition.start();
+          asrStatus.textContent = '🔴 正在听...';
+          asrStatus.classList.add('recording');
+          asrStart.disabled = true; asrStop.disabled = false;
+        } catch(e) { alert('启动失败: ' + e.message); }
       });
+      asrStop.addEventListener('click', function() {
+        if (recognition) recognition.stop();
+      });
+    } else {
+      asrStart.disabled = true; asrStop.disabled = true;
+      asrStatus.textContent = '⚠️ 当前浏览器不支持 Web Speech API，请用 Chrome/Edge';
     }
+
+    // 方式二：上传音频文件走后端
+    asrUpload.addEventListener('click', async function() {
+      if (!asrFile.files[0]) { alert('请先选音频文件'); return; }
+      const file = asrFile.files[0];
+      const reader = new FileReader();
+      reader.onload = async function(ev) {
+        const b64 = ev.target.result;
+        asrUpload.disabled = true; asrStatus.textContent = '上传中...';
+        log('req', '→ POST /api/asr 文件=' + file.name + '(' + Math.round(file.size/1024) + 'KB)');
+        try {
+          const r = await window.lwj_fetchApi('/api/asr', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({ lwj_audio_base64: b64 })
+          });
+          asrText.textContent = r.code === 0 ? r.data.lwj_text : ('❌ ' + r.msg);
+          asrResult.style.display = 'block';
+        } catch(e) { asrText.textContent = '❌ ' + e.message; asrResult.style.display = 'block'; }
+        asrUpload.disabled = false; asrStatus.textContent = '就绪';
+      };
+      reader.readAsDataURL(file);
+    });
   })();
   </script>
 </body>
