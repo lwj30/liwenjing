@@ -28,7 +28,7 @@
   window.lwj_fetchApi = function lwj_fetchApi(lwj_path, lwj_options) {
     const lwj_cleanPath = String(lwj_path).replace(/^\//, '');
     const lwj_fullUrl = lwj_base + '/' + lwj_cleanPath;
-    const lwj_timeoutMs = 4000;
+    const lwj_timeoutMs = 15000;
 
     return new Promise(function lwj_executor(lwj_resolve) {
       let lwj_settled = false;

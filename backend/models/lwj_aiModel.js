@@ -24,15 +24,44 @@ const lwj_MAX_HISTORY = 8;
 
 /**
  * 调用 AI chat completions 接口（OpenAI 兼容格式）
+ * 自动降级：当请求的 provider 返回限流/500/超时，自动切到另一个 provider 重试一次
  * @param {Array<{role:string, content:string}>} lwj_messages 消息历史
  * @param {{ provider?: string, temperature?: number, max_tokens?: number }} lwj_opts
- * @returns {Promise<{text: string, model: string}>}
+ * @returns {Promise<{text: string, model: string, provider: string, fallback?: string}>}
  */
-function lwj_callAI(lwj_messages, lwj_opts) {
+async function lwj_callAI(lwj_messages, lwj_opts) {
   lwj_opts = lwj_opts || {};
-  const lwj_providerKey = lwj_opts.provider || 'siliconflow';
-  const lwj_provider = lwj_PROVIDERS[lwj_providerKey];
+  const lwj_preferred = lwj_opts.provider || 'siliconflow';
+  const lwj_fallback = lwj_preferred === 'siliconflow' ? 'qiniu' : 'siliconflow';
 
+  // 主尝试
+  try {
+    return await lwj_doCall(lwj_messages, lwj_preferred, lwj_opts);
+  } catch (lwj_err1) {
+    // 如果是限流 / 500 / 超时 → 自动降级
+    const lwj_msg = lwj_err1.message || '';
+    const lwj_shouldFallback =
+      lwj_msg.indexOf('Too many requests') !== -1 ||
+      lwj_msg.indexOf('timeout') !== -1 ||
+      lwj_msg.indexOf('500') !== -1 ||
+      lwj_msg.indexOf('502') !== -1 ||
+      lwj_msg.indexOf('503') !== -1 ||
+      lwj_msg.indexOf('ECONNREFUSED') !== -1 ||
+      lwj_msg.indexOf('network') !== -1;
+
+    if (lwj_shouldFallback && lwj_PROVIDERS[lwj_fallback] && lwj_PROVIDERS[lwj_fallback].apiKey) {
+      console.warn('[lwj_callAI]', lwj_preferred, '失败（', lwj_msg.slice(0, 80), '）→ 降级到', lwj_fallback);
+      const lwj_result = await lwj_doCall(lwj_messages, lwj_fallback, lwj_opts);
+      lwj_result.fallback = '已从 ' + lwj_preferred + ' 降级到 ' + lwj_fallback;
+      return lwj_result;
+    }
+    throw lwj_err1;
+  }
+}
+
+// 单次实际调用
+function lwj_doCall(lwj_messages, lwj_providerKey, lwj_opts) {
+  const lwj_provider = lwj_PROVIDERS[lwj_providerKey];
   return new Promise(function lwj_executor(lwj_resolve, lwj_reject) {
     if (!lwj_provider || !lwj_provider.apiKey) {
       return lwj_reject(new Error('后端未配置 ' + lwj_providerKey + ' API Key'));

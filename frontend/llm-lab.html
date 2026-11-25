@@ -392,7 +392,7 @@
       log('req', '→ POST /api/kb/upload (multipart) file=' + kbFile.files[0].name);
       kbUpload.disabled = true;
       try {
-        const r = await fetch('http://localhost:8030/api/kb/upload', { method:'POST', body: fd });
+        const r = await fetch(window.lwj_getApiUrl('/api/kb/upload'), { method:'POST', body: fd });
         const j = await r.json();
         log('res', '← ' + JSON.stringify(j));
         if (j.code === 0) { alert('✅ 上传成功！分块数: ' + j.data.chunks); loadKB(); }

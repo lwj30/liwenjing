@@ -52,17 +52,61 @@ function lwj_chunkText(lwj_text, lwj_chunkSize) {
 }
 
 // ========== 工具：关键词检索（简单 TF 匹配） ==========
+// 同义词扩展词典（让检索更智能）
+const lwj_SYNONYMS = {
+  '项目': ['内容', '介绍', '详情', '简介'],
+  '内容': ['项目', '介绍', '功能'],
+  '介绍': ['项目', '内容', '详情'],
+  '谁': ['作者', '姓名', '负责人', '学号'],
+  '作者': ['谁', '姓名', '学号'],
+  '姓名': ['作者', '谁'],
+  '学号': ['作者', '谁', '编号'],
+  '技术': ['栈', '框架', '实现'],
+  '栈': ['技术', '框架'],
+  '框架': ['技术', '栈'],
+  '端口': ['网址', '地址', 'URL'],
+  '地址': ['端口', '网址'],
+  '后端': ['服务器', 'API', '接口'],
+  '前端': ['页面', 'UI', '界面'],
+  'AI': ['人工智能', '智能', '大模型'],
+  '聊天': ['对话', '交互'],
+  '客服': ['问答', '服务'],
+  '知识': ['文档', '内容', '信息'],
+  '如何': ['怎么', '怎样', '方法'],
+  '怎么': ['如何', '怎样'],
+  '什么': ['哪种', '哪些'],
+  '哪些': ['什么'],
+  'GitHub': ['代码', '仓库', '开源'],
+  '代码': ['GitHub', '仓库']
+};
+
 function lwj_searchChunks(lwj_query, lwj_chunks, lwj_topK) {
   lwj_topK = lwj_topK || 3;
-  const lwj_queryWords = lwj_query.toLowerCase().split(/[\s，。？！,.;:!?]+/).filter(Boolean);
+  // 1. 分词
+  const lwj_rawWords = lwj_query.toLowerCase().split(/[\s，。？！,.;:!?的了是请问一下知道告诉我]/).filter(function (w) { return w.length >= 1; });
+  // 2. 扩展同义词
+  const lwj_expanded = new Set(lwj_rawWords);
+  lwj_rawWords.forEach(function (w) {
+    if (lwj_SYNONYMS[w]) {
+      lwj_SYNONYMS[w].forEach(function (s) { lwj_expanded.add(s); });
+    }
+    // 反向：如果某个同义词的 key 包含这个词
+    Object.keys(lwj_SYNONYMS).forEach(function (k) {
+      if (lwj_SYNONYMS[k].indexOf(w) !== -1) lwj_expanded.add(k);
+    });
+  });
+  const lwj_words = Array.from(lwj_expanded).filter(function (w) { return w.length >= 1; });
+
   const lwj_scored = lwj_chunks.map(function (lwj_chunk) {
     const lwj_lower = lwj_chunk.toLowerCase();
     let lwj_score = 0;
-    lwj_queryWords.forEach(function (lwj_w) {
-      if (lwj_w.length >= 2 && lwj_lower.indexOf(lwj_w) !== -1) {
-        lwj_score += lwj_w.length; // 长词匹配权重更高
+    lwj_words.forEach(function (lwj_w) {
+      if (lwj_w.length >= 1 && lwj_lower.indexOf(lwj_w) !== -1) {
+        lwj_score += lwj_w.length >= 2 ? lwj_w.length : 0.5;
       }
     });
+    // 额外：如果问题里有高频关键词如"项目"，给包含"#"标题的 chunk 加分
+    if (lwj_lower.indexOf('#') !== -1) lwj_score += 2;
     return { chunk: lwj_chunk, score: lwj_score };
   });
   lwj_scored.sort(function (a, b) { return b.score - a.score; });
@@ -131,15 +175,18 @@ async function lwj_qa(lwj_req, lwj_res) {
     const lwj_hits = lwj_searchChunks(lwj_question, lwj_allChunks.map(function (c) { return c.text; }), 3);
 
     let lwj_context;
+    let lwj_isFallback = false;
     if (lwj_hits.length > 0) {
       lwj_context = lwj_hits.map(function (h) { return h.chunk; }).join('\n\n---\n\n');
     } else {
-      lwj_context = lwj_allChunks.slice(0, 3).map(function (c) { return c.text; }).join('\n\n');
+      // 检索 0 结果时，回退到所有 chunks（让 AI 自己从完整知识里找）
+      lwj_context = lwj_allChunks.map(function (c) { return c.text; }).join('\n\n---\n\n');
+      lwj_isFallback = true;
     }
 
     const lwj_messages = [
-      { role: 'system', content: '你是一个基于知识库回答问题的助手。只根据下面提供的"知识库内容"回答，不要编造。如果知识库里找不到答案，就说"知识库中暂时没有相关信息"。' },
-      { role: 'user', content: '【知识库内容】\n' + lwj_context + '\n\n【问题】\n' + lwj_question }
+      { role: 'system', content: '你是一个基于知识库回答问题的助手。请仔细阅读下面提供的"知识库内容"，尽可能从中找到答案来回答用户的问题。如果知识库中确实没有相关内容，也请告诉用户知识库里有什么，引导用户换个问法。' },
+      { role: 'user', content: '【知识库内容】\n' + lwj_context + '\n\n【问题】\n' + lwj_question + '\n\n请基于知识库内容回答问题，尽量准确完整。' }
     ];
 
     // ========== 控制台打印发送给大模型的数据 ==========
