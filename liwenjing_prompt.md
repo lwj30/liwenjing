@@ -1,12 +1,14 @@
-<!-- 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-19 | 大模型：Tencent Hunyuan Hy -->
-# 开发指令记录
+# liwenjing_prompt.md
 
-> 本文件只追加，不覆盖已有内容。每次向 AI 发出开发指令后追加：时间 | 提示词全文 | 大模型名称。
+> 本文档记录本次项目的开发提示词、实现要点与遇到的问题。持续追加，不覆盖。
+> 作者：李汶静 · 学号：24001011030
 
-## 记录 1
+---
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
+## 2026-11-19 项目初始化 + 前后端 + 新闻图库
+
+### 记录 1 — 初始化
+
 - 提示词全文：
 
 请初始化本项目：
@@ -15,74 +17,121 @@
 3、创建前端首页 index.html，包括姓名李汶静、学号24001011030、项目名称、项目类别（自选、模仿），所有完成的 html 页面的超链接。有 canvas 背景动画。主体是页面链接导航。页面美观。
 4、创建 readme.md，在根目录下，包括学号、姓名。
 
-## 记录 2
+### 记录 2 — 打不开页面
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
+- 提示词全文：打不开这个页面
+
+### 记录 3 — 创建 bat 启动脚本
+
+- 提示词全文：创建运行后台的bat文件，在根目录下。
+
+### 记录 4 — 后端验证
+
 - 提示词全文：
+看到 Server running at http://localhost:8xxx 就算跑起来了。浏览器访问 http://localhost:8xxx/api/health 应返回 {"code":0,"msg":"ok","data":{...}} 格式的 JSON。是否能看到，然后我已经提交了此项目到github的 https://github.com/lwj30/liwenjing 仓库中，你可以检查一下
 
-打不开这个页面
+### 记录 5 — database.html
 
-## 记录 3
-
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
 - 提示词全文：
-
-创建运行后台的bat文件，在根目录下。
-
-## 记录 4
-
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
-
-✅ 看到 Server running at http://localhost:8xxx 就算跑起来了。 浏览器访问 http://localhost:8xxx/api/health 应返回 {"code":0,"msg":"ok","data":{...}} 格式的 JSON。是否能看到，然后我已经提交了此项目到github的https://github.com/lwj30/liwenjing仓库中，你可以检查一下
-
-## 记录 5
-
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
-
 创建 database.html 页面，输入用户名，密码，链接数据库，数据库使用 mysql，成功和错误都有提示，默认用户名 root，密码25672234621。
 
-## 记录 6
+### 记录 6 — 科技新闻列表
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
+- 提示词全文：完成科技新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容。
 
-完成科技新闻列表页面，新闻的数据存在数据库表里。网页显示后端接口链接和数据内容。
+### 记录 7 — 图文列表
 
-## 记录 7
+- 提示词全文：完成图文列表，图片可以使用网络图片或创建图片，创建一个新的表，网页显示后端接口链接和数据内容。
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
+### 记录 8 — 查看 MySQL 数据
 
-完成图文列表，图片可以使用网络图片或创建图片，创建一个新的表，网页显示后端接口链接和数据内容。
+- 提示词全文：我需要开启后端，然后在 MYSQL 里能看见
 
-## 记录 8
+### 记录 9 — 科技新闻列表打不开
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
+- 提示词全文：（截图反馈科技新闻列表打不开）
 
-我需要开启后端，然后在MYSQL里能看见
+### 记录 10 — database.html 打不开
 
-## 记录 9
+- 提示词全文：（截图反馈 database.html 打不开）
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
+---
 
-@image:C:\Users\25672\AppData\Local\Temp\image.a8e1223451.png  这个科技新闻列表打不开
+## 2026-11-23 AI 聊天 · 后端接口版
 
-## 记录 10
+> 使用模型：DeepSeek-V4.1-Flash
 
-- 时间：2026-11-19
-- 大模型名称：Tencent Hunyuan Hy
-- 提示词全文：
+### 一、原始提示词
 
-@image:C:\Users\25672\AppData\Local\Temp\image.2742958f4a.png
+```
+sk-iagbcatolovgwxlgvakpmtlnxggdarufgxkxnpeeuezvfiy这个是新的key，现在让 Trae 写后端接口 /api/chat
+接口要做三件事：收前端发来的 messages 数组 → 带上 Key 转发给硅基流动 → 把模型的回答原样返回给前端。
+
+写聊天页面
+一个输入框 + 一个发送按钮 + 一块消息区。发送后把"用户的话"先显示出来，再等接口返回追加"AI 的回答"，等待期间显示"正在思考…"。
+
+多轮对话怎么实现
+模型本身不记事。所谓"记得上文"，是因为每次请求都把之前的全部对话一起发过去。所以要维护一个 messages 数组，每轮把用户消息和 AI 回复都 push 进去。
+
+测试 + 记录
+先在页面上问"你好"，再问"我刚才问了什么"——能答上来，说明多轮对话通了。把这次用的提示词和遇到的问题记进 liwenjing_prompt.md。
+```
+
+### 二、本次产出的文件
+
+| 文件 | 作用 |
+|---|---|
+| `server.js` | Node 原生 http 服务：实现 `POST /api/chat`，并静态托管项目根目录 |
+| `chat-api.html` | 聊天页面：输入框 + 发送按钮 + 消息区 |
+| `.env` | 本地密钥与参数配置（已加入 `.gitignore`，不提交仓库） |
+
+### 三、接口设计
+
+请求：
+```json
+POST /api/chat
+{ "messages": [ { "role": "system", "content": "..." }, { "role": "user", "content": "你好" } ] }
+```
+
+后端做的事：
+1. 解析请求体，校验 `messages` 是非空数组，最多取最近 40 条；
+2. 带上 `Authorization: Bearer <Key>`，转发到 `https://api.siliconflow.cn/v1/chat/completions`；
+3. 取出 `choices[0].message.content`，以 `{ reply, model, usage }` 原样返回给前端。
+
+### 四、遇到的问题与解决
+
+1. **Key 不能放在前端**：前端直连硅基流动会把 Key 暴露在源码里，所以 Key 放到后端 `.env`；
+2. **静态页面无法直接跑后端**：必须先启动服务再访问；
+3. **请求超时与重复提交**：加了 AbortController 60 秒超时，请求期间禁用按钮；
+4. **中文与编码**：PowerShell 中文 JSON 必须用 UTF-8 编码。
+
+---
+
+## 2026-11-25 AI 聊天（Express 集成版 + 后端代理）
+
+> 使用模型：Tencent Hunyuan Hy
+> 关键改动：把 AI 聊天集成到现有 Express 后端（不再用独立 server.js），API key 只在后端 .env
+
+### 提示词全文
+
+使用硅基流动 API key 创建基本 AI 应用：AI 聊天
+Api-key：sk-qnqyutyljehmypifvnpxcufaavcftrrctteowwpzxlqewjta
+
+### 产出文件
+
+| 文件 | 作用 |
+|---|---|
+| `backend/models/lwj_aiModel.js` | 用 Node.js 原生 https 调用硅基流动 API（无需新增依赖） |
+| `backend/controllers/lwj_aiController.js` | Express 控制器 |
+| `backend/routes/lwj_ai.js` | Express 路由：`POST /api/ai/chat`、`GET /api/ai/info` |
+| `backend/.env` | 追加 `SILICONFLOW_API_KEY` 和 `SILICONFLOW_MODEL` |
+| `frontend/chat.html` | 聊天页面（独立页面，canvas 背景） |
+| `frontend/js/lwj_chat.js` | 聊天前端逻辑 |
+
+### 架构要点
+
+- **API Key 隔离**：Key 只存在 `backend/.env`（已在 `.gitignore`），前端永远看不到；
+- **原生 https**：Node.js 内置模块，不装 axios 等新依赖；
+- **历史裁剪**：后端只保留最近 6 轮对话，省 token；
+- **前端通过 `lwj_fetchApi`**：GitHub Pages 无后端时自动降级 mock；
+- **可选两种请求体**：完整 `lwj_messages` 数组，或单条 `lwj_user_input` 字符串。

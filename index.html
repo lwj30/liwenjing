@@ -3,7 +3,11 @@
   创建时间：2026-11-09 10:35
   使用模型：DeepSeek-V4.1-Flash
   功能：课堂作品集首页，集中展示 Swiper 光影展、Swiper 11 本地组件库、汽车导购 Tab、新闻 Tab、
+<<<<<<< HEAD
         Font Awesome 图标、Lucide 图标、抓小球游戏与移动端触摸交互项目八个项目的入口卡片。
+=======
+        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互与 AI 聊天九个项目的入口卡片。
+>>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -114,8 +118,12 @@
     .lwj_badge--lu { background: linear-gradient(150deg, #1f97b8, #0f5468); }
     .lwj_badge--game { background: linear-gradient(150deg, #b04a8f, #6d2454); }
     .lwj_badge--mobile { background: linear-gradient(150deg, #9ecb3f, #4c7a1f); }
+<<<<<<< HEAD
     .lwj_badge--fs { background: linear-gradient(150deg, #5b3fff, #1e40af); }
     .lwj_badge--ai { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
+=======
+    .lwj_badge--ai { background: linear-gradient(150deg, #6f8cff, #4a2fb0); }
+>>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
 
     .lwj_card h2 {
       font-size: 25px;
@@ -157,8 +165,12 @@
     .lwj_tags--lu span { background: #e6f6fa; color: #116b84; }
     .lwj_tags--game span { background: #fbeaf3; color: #8f3a6b; }
     .lwj_tags--mobile span { background: #f1f8e5; color: #557a1c; }
+<<<<<<< HEAD
     .lwj_tags--fs span { background: #eef2ff; color: #3730a3; }
     .lwj_tags--ai span { background: #e0f2fe; color: #0369a1; }
+=======
+    .lwj_tags--ai span { background: #eceefe; color: #4a35b8; }
+>>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
 
     .lwj_card-link {
       display: inline-flex;
@@ -177,8 +189,12 @@
     .lwj_card-link--lu { color: #116b84; }
     .lwj_card-link--game { color: #8f3a6b; }
     .lwj_card-link--mobile { color: #4c7a1f; }
+<<<<<<< HEAD
     .lwj_card-link--fs { color: #3730a3; }
     .lwj_card-link--ai { color: #0369a1; }
+=======
+    .lwj_card-link--ai { color: #4a35b8; }
+>>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
     .lwj_card-link:hover { text-decoration: underline; }
 
     /* ====== 页脚 ====== */
@@ -208,7 +224,11 @@
       </div>
       <h1>课堂作品集</h1>
       <p>高级网页设计 · 2026-2027-1 · 李汶静</p>
+<<<<<<< HEAD
       <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端 · AI 聊天</div>
+=======
+      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端</div>
+>>>>>>> 759d1463e0295016f8b8179ed270bfeb415a20d4
     </header>
 
     <!-- ====== 作品卡片 ====== -->
@@ -375,7 +395,26 @@
         <a href="frontend/index.html" class="lwj_card-link lwj_card-link--fs">打开项目 →</a>
       </section>
 
-      <!-- 作品十：AI 智能聊天 -->
+      <!-- 作品十：AI 聊天应用（流式 SSE） -->
+      <section class="lwj_card">
+        <div class="lwj_badge lwj_badge--ai">AI</div>
+        <h2>AI 聊天应用</h2>
+        <div class="lwj_card-sub">大模型应用 · 硅基流动 API</div>
+        <p class="lwj_card-desc">
+          基于硅基流动 Chat Completions 接口的多轮对话应用：支持 SSE 流式逐字输出、停止生成、
+          多个模型切换、温度与系统提示词调节，以及本地历史记录与一键清空；
+          回答按轻量 Markdown 渲染，代码块与行内代码都能正确显示。
+        </p>
+        <div class="lwj_tags lwj_tags--ai">
+          <span>流式 SSE</span>
+          <span>fetch + ReadableStream</span>
+          <span>AbortController</span>
+          <span>localStorage</span>
+        </div>
+        <a href="ai-chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a>
+      </section>
+
+      <!-- 作品十一：AI 智能聊天（后端代理版） -->
       <section class="lwj_card">
         <div class="lwj_badge lwj_badge--ai">AI</div>
         <h2>AI 智能聊天</h2>
