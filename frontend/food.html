@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<!--
+姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>中华美食街 · 在线客服</title>
+  <link rel="stylesheet" href="css/lwj_style.css">
+  <style>
+    .lwj_food_wrap {
+      max-width: 760px; margin: 0 auto;
+      display: flex; flex-direction: column;
+      height: calc(100vh - 280px); min-height: 520px;
+    }
+    .lwj_food_header {
+      display: flex; align-items: center; gap: 14px;
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      border-radius: 14px 14px 0 0; color: #fff;
+      box-shadow: 0 4px 14px rgba(220,38,38,0.28);
+    }
+    .lwj_food_avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      flex-shrink: 0;
+    }
+    .lwj_food_meta h3 { font-size: 16px; margin: 0; font-weight: 700; }
+    .lwj_food_meta p { margin: 2px 0 0; font-size: 12px; opacity: 0.85; }
+
+    .lwj_food_msgs {
+      flex: 1; overflow-y: auto;
+      padding: 20px 14px;
+      background: linear-gradient(180deg, #fef2f2, #fff7ed);
+      border-left: 1px solid rgba(220,38,38,0.15);
+      border-right: 1px solid rgba(220,38,38,0.15);
+      display: flex; flex-direction: column; gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .lwj_food_msgs::-webkit-scrollbar { width: 6px; }
+    .lwj_food_msgs::-webkit-scrollbar-thumb { background: rgba(220,38,38,0.25); border-radius: 3px; }
+
+    .lwj_food_msg { max-width: 78%; display: flex; gap: 8px; align-items: flex-end; }
+    .lwj_food_msg--shop { align-self: flex-start; }
+    .lwj_food_msg--user { align-self: flex-end; flex-direction: row-reverse; }
+    .lwj_food_msg-avatar {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 800; flex-shrink: 0;
+    }
+    .lwj_food_msg--user .lwj_food_msg-avatar { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+    .lwj_food_msg-bubble {
+      padding: 11px 15px; border-radius: 14px;
+      font-size: 14px; line-height: 1.7;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .lwj_food_msg--shop .lwj_food_msg-bubble {
+      background: #fff; color: #7f1d1d;
+      border: 1px solid rgba(220,38,38,0.2);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 6px rgba(220,38,38,0.06);
+    }
+    .lwj_food_msg--user .lwj_food_msg-bubble {
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      color: #fff; border-bottom-right-radius: 4px;
+    }
+    .lwj_food_typing .lwj_food_msg-bubble { display: flex; gap: 4px; padding: 14px 18px; }
+    .lwj_food_typing .lwj_food_msg-bubble span {
+      width: 7px; height: 7px; background: #dc2626; border-radius: 50%;
+      animation: lwj_dot 1.4s infinite;
+    }
+    .lwj_food_typing .lwj_food_msg-bubble span:nth-child(2) { animation-delay: 0.2s; }
+    .lwj_food_typing .lwj_food_msg-bubble span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes lwj_dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    .lwj_food_faq {
+      padding: 12px 16px; background: #fff;
+      border-left: 1px solid rgba(220,38,38,0.15);
+      border-right: 1px solid rgba(220,38,38,0.15);
+    }
+    .lwj_food_faq-label { font-size: 11px; color: #991b1b; letter-spacing: 0.05em; margin-bottom: 8px; }
+    .lwj_food_faq-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lwj_food_faq-btn {
+      background: #fef2f2; color: #b91c1c;
+      border: 1px solid #fecaca; border-radius: 999px;
+      padding: 6px 14px; font-size: 12.5px; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lwj_food_faq-btn:hover { background: #dc2626; color: #fff; border-color: #dc2626; }
+
+    .lwj_food_input {
+      border-radius: 0 0 14px 14px; background: #fff;
+      border: 1px solid rgba(220,38,38,0.2); border-top: none;
+      padding: 10px; display: flex; gap: 10px; align-items: flex-end;
+    }
+    .lwj_food_input textarea {
+      flex: 1; resize: none; border: none; outline: none;
+      font-family: inherit; font-size: 14px;
+      padding: 8px 4px; max-height: 120px; min-height: 38px;
+      color: #1a2340;
+    }
+    .lwj_food_input textarea::placeholder { color: #9ca3af; }
+    .lwj_food_send {
+      background: linear-gradient(135deg, #dc2626, #b91c1c);
+      color: #fff; border: none; border-radius: 10px;
+      padding: 9px 20px; font-size: 13.5px; font-weight: 700; cursor: pointer;
+    }
+    .lwj_food_send:hover:not(:disabled) { box-shadow: 0 4px 12px rgba(220,38,38,0.35); }
+    .lwj_food_send:disabled { background: #c5cede; cursor: not-allowed; }
+
+    @media (max-width: 600px) {
+      .lwj_food_wrap { height: calc(100vh - 320px); }
+      .lwj_food_msg { max-width: 88%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lwj_canvas" class="lwj_canvas" aria-hidden="true"></canvas>
+
+  <div class="lwj_page">
+    <header class="lwj_hero lwj_hero--compact">
+      <div class="lwj_hero-glow"></div>
+      <span class="lwj_badge">🍜 FOOD</span>
+      <h1 class="lwj_title">中华美食街</h1>
+      <p class="lwj_subtitle">只回答营业时间 / 招牌菜 / 配送范围 —— 其他礼貌引导留言</p>
+    </header>
+
+    <main class="lwj_main">
+      <section class="lwj_section">
+        <div class="lwj_section-head">
+          <div>
+            <h2 class="lwj_section-title">美食街咨询</h2>
+            <p class="lwj_section-desc">营业时间、招牌菜、配送范围 —— 这三类问题小食秒答！</p>
+          </div>
+          <a class="lwj_back" href="index.html">返回首页</a>
+        </div>
+
+        <div class="lwj_food_wrap">
+          <div class="lwj_food_header">
+            <div class="lwj_food_avatar">🍜</div>
+            <div class="lwj_food_meta">
+              <h3>小食 · 中华美食街</h3>
+              <p>🔥 在线 · 只回答营业时间 / 招牌菜 / 配送范围</p>
+            </div>
+          </div>
+
+          <div class="lwj_food_msgs" id="lwj_food_msgs">
+            <div class="lwj_food_msg lwj_food_msg--shop" id="lwj_food_welcome">
+              <div class="lwj_food_msg-avatar">🍜</div>
+              <div class="lwj_food_msg-bubble">
+                欢迎光临中华美食街！我是小食 😋 有三个问题我能帮你：
+                🕐 营业时间 / 🍜 招牌菜 / 📦 配送范围
+                其他问题请拨打 400-888-8888 咨询哦～
+              </div>
+            </div>
+          </div>
+
+          <div class="lwj_food_faq" id="lwj_food_faq">
+            <div class="lwj_food_faq-label">📌 试试这些问题</div>
+            <div class="lwj_food_faq-btns">
+              <button class="lwj_food_faq-btn" data-q="你们几点开门？">几点开门？</button>
+              <button class="lwj_food_faq-btn" data-q="有什么招牌菜推荐？">招牌菜？</button>
+              <button class="lwj_food_faq-btn" data-q="我家在5公里外能送吗？">能送多远？</button>
+              <button class="lwj_food_faq-btn" data-q="明天北京会下雨吗？">明天天气？</button>
+              <button class="lwj_food_faq-btn" data-q="1+1等于几？">1+1=？</button>
+            </div>
+          </div>
+
+          <div class="lwj_food_input">
+            <textarea id="lwj_food_input" placeholder="输入问题... (Enter 发送)" rows="1"></textarea>
+            <button class="lwj_food_send" id="lwj_food_send" type="button">发送</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lwj_footer">
+      <span>李汶静 · 24001011030</span>
+      <span>七牛 AI · 只答三类问题 · 提示词工程作业</span>
+    </footer>
+  </div>
+
+  <script src="js/lwj_canvas.js?v=2"></script>
+  <script src="js/lwj_mock.js?v=2"></script>
+  <script src="js/lwj_config.js?v=2"></script>
+  <script>
+  (function(){
+    var msgs = document.getElementById('lwj_food_msgs');
+    var input = document.getElementById('lwj_food_input');
+    var send = document.getElementById('lwj_food_send');
+    var faq = document.getElementById('lwj_food_faq');
+    var hist = []; var sending = false;
+
+    function scrollB() { msgs.scrollTop = msgs.scrollHeight; }
+    function mk(cls, avatar, bubble) {
+      var d = document.createElement('div');
+      d.className = 'lwj_food_msg ' + cls;
+      d.innerHTML = '<div class="lwj_food_msg-avatar">' + avatar + '</div><div class="lwj_food_msg-bubble"></div>';
+      d.querySelector('.lwj_food_msg-bubble').textContent = bubble;
+      msgs.appendChild(d); scrollB(); return d;
+    }
+    function typing() {
+      var d = document.createElement('div');
+      d.className = 'lwj_food_msg lwj_food_msg--shop lwj_food_typing';
+      d.innerHTML = '<div class="lwj_food_msg-avatar">🍜</div><div class="lwj_food_msg-bubble"><span></span><span></span><span></span></div>';
+      msgs.appendChild(d); scrollB(); return d;
+    }
+
+    async function doSend(text) {
+      if (sending) return;
+      var content = (text || input.value).trim();
+      if (!content) return;
+      var w = document.getElementById('lwj_food_welcome'); if (w) w.remove();
+      if (faq) faq.style.display = 'none';
+      hist.push({ role: 'user', content: content });
+      mk('lwj_food_msg--user', '我', content);
+      input.value = ''; input.style.height = 'auto';
+
+      sending = true; send.disabled = true;
+      var t = typing();
+
+      try {
+        var r = await window.lwj_fetchApi('/api/ai/food', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ lwj_messages: hist })
+        });
+        t.remove();
+        if (r.code === 0 && r.data && r.data.lwj_reply) {
+          hist.push({ role: 'assistant', content: r.data.lwj_reply });
+          mk('lwj_food_msg--shop', '🍜', r.data.lwj_reply);
+        } else {
+          mk('lwj_food_msg--shop', '🍜', '抱歉，小食没听清 🙈 你再说一遍？');
+        }
+      } catch (e) {
+        console.error('[lwj_food]', e); t.remove();
+        mk('lwj_food_msg--shop', '🍜', '网络好像不太好 📶 稍后再试哦～');
+      } finally { sending = false; send.disabled = false; input.focus(); }
+    }
+
+    send.addEventListener('click', function(){ doSend(); });
+    input.addEventListener('input', function(){ input.style.height = 'auto'; input.style.height = Math.min(input.scrollHeight, 120) + 'px'; });
+    input.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); doSend(); }
+    });
+    if (faq) faq.addEventListener('click', function(e){
+      var b = e.target.closest('.lwj_food_faq-btn'); if (b) doSend(b.dataset.q);
+    });
+  })();
+  </script>
+</body>
+</html>

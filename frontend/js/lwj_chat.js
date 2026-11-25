@@ -8,6 +8,7 @@
   const lwj_sendEl = document.getElementById('lwj_chat_send');
   const lwj_clearEl = document.getElementById('lwj_chat_clear');
   const lwj_modelEl = document.getElementById('lwj_chat_model');
+  const lwj_providerEl = document.getElementById('lwj_chat_provider');
 
   // 消息历史：前端只记录 role + content，发送给后端由后端转发给 AI
   let lwj_history = [];
@@ -93,10 +94,11 @@
     const lwj_typing = lwj_appendTyping();
 
     try {
+      const lwj_provider = lwj_providerEl ? lwj_providerEl.value : 'siliconflow';
       const lwj_result = await window.lwj_fetchApi('/api/ai/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ lwj_messages: lwj_history })
+        body: JSON.stringify({ lwj_messages: lwj_history, lwj_provider: lwj_provider })
       });
 
       console.log('[lwj_chat] AI 响应', lwj_result);

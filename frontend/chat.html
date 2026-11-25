@@ -174,6 +174,19 @@
     }
     .lwj_chat_clear:hover { color: #d8424f; border-color: #d8424f; }
 
+    /* Provider 下拉框 */
+    .lwj_chat_provider {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: #7e8ba3;
+    }
+    .lwj_chat_provider select {
+      border: 1px solid #dfe6f2; border-radius: 8px;
+      padding: 4px 8px; font-size: 12px; color: #1a2340;
+      background: #fff; cursor: pointer; outline: none;
+      font-weight: 600;
+    }
+    .lwj_chat_provider select:focus { border-color: #2f6fd0; }
+
     @media (max-width: 600px) {
       .lwj_chat_wrap { height: calc(100vh - 300px); }
       .lwj_msg { max-width: 88%; }
@@ -203,7 +216,16 @@
 
         <div class="lwj_chat_wrap">
           <div class="lwj_chat_meta">
-            <span class="lwj_chat_model">当前模型：<span id="lwj_chat_model">加载中...</span></span>
+            <div style="display:flex; gap:18px; align-items:center;">
+              <span class="lwj_chat_model">当前模型：<span id="lwj_chat_model">加载中...</span></span>
+              <span class="lwj_chat_provider">
+                平台切换：
+                <select id="lwj_chat_provider">
+                  <option value="siliconflow">硅基流动 DeepSeek-V4-Flash</option>
+                  <option value="qiniu">七牛 conatus-free</option>
+                </select>
+              </span>
+            </div>
             <button class="lwj_chat_clear" id="lwj_chat_clear" type="button">清空对话</button>
           </div>
 
