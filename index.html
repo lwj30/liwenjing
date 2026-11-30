@@ -1,10 +1,11 @@
 <!--
   作者：李汶静
   创建时间：2026-11-09 10:35
-  使用模型：DeepSeek-V4.1-Flash
+  使用模型：DeepSeek-V4.1-Flash / Tencent Hunyuan Hy
   功能：课堂作品集首页，集中展示 Swiper 光影展、Swiper 11 本地组件库、汽车导购 Tab、新闻 Tab、
-        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互、全栈后端项目、
-        AI 聊天（通用 / 客服两个版本）十二个项目的入口卡片。
+        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互、HTML 基础、CSS 盒模型、
+        诗词数据展示、全栈后端项目、AI 聊天（流式 + 后端代理）、在线客服、美食街客服、
+        LLM 实践综合实验台、接口数据浏览、验收截图、快手老铁 AI 助手共十九个项目的入口卡片。
 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
@@ -13,108 +14,59 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>课堂作品集 | 高级网页设计</title>
   <style>
-    /* ====== 基础重置 ====== */
     * { margin: 0; padding: 0; box-sizing: border-box; }
-
     body {
       font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
       background: radial-gradient(900px 500px at 50% -8%, #ffffff, #eef3fb 60%, #e9eef9);
-      min-height: 100vh;
-      padding: 64px 24px 80px;
-      color: #1a2340;
+      min-height: 100vh; padding: 64px 24px 80px; color: #1a2340;
     }
-
     .lwj_wrap { max-width: 1060px; margin: 0 auto; }
-
-    /* ====== 页头 ====== */
     .lwj_head { text-align: center; margin-bottom: 52px; }
-
-    /* 彩色方块 Logo：2×2 圆角小块 */
     .lwj_logo {
-      display: inline-grid;
-      grid-template-columns: repeat(2, 16px);
-      grid-template-rows: repeat(2, 16px);
-      gap: 3px;
-      vertical-align: middle;
-      margin-right: 16px;
+      display: inline-grid; grid-template-columns: repeat(2, 16px); grid-template-rows: repeat(2, 16px);
+      gap: 3px; vertical-align: middle; margin-right: 16px;
     }
     .lwj_logo span { border-radius: 3px; }
     .lwj_logo span:nth-child(1) { background: #2fb457; }
     .lwj_logo span:nth-child(2) { background: #e2b33c; }
     .lwj_logo span:nth-child(3) { background: #2f6fd0; }
     .lwj_logo span:nth-child(4) { background: #d8424f; }
-
     .lwj_head h1 {
-      display: inline-block;
-      vertical-align: middle;
-      font-size: 42px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #16244a;
+      display: inline-block; vertical-align: middle;
+      font-size: 42px; font-weight: 800; letter-spacing: 0.04em; color: #16244a;
     }
-    .lwj_head p {
-      margin-top: 16px;
-      font-size: 15px;
-      color: #64748f;
-      letter-spacing: 0.04em;
-    }
+    .lwj_head p { margin-top: 16px; font-size: 15px; color: #64748f; letter-spacing: 0.04em; }
     .lwj_head .lwj_pill {
-      display: inline-block;
-      margin-top: 22px;
-      padding: 7px 20px;
-      border-radius: 999px;
-      background: #e6effc;
-      border: 1px solid #cfe0f7;
-      color: #2f6fd0;
-      font-size: 13.5px;
-      letter-spacing: 0.06em;
+      display: inline-block; margin-top: 22px; padding: 7px 20px; border-radius: 999px;
+      background: #e6effc; border: 1px solid #cfe0f7; color: #2f6fd0;
+      font-size: 13.5px; letter-spacing: 0.06em;
     }
-
-    /* ====== 卡片区（桌面三列，窄屏逐级降列） ====== */
     .lwj_cards {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 26px;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px;
     }
-    @media (max-width: 980px) {
-      .lwj_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    @media (max-width: 700px) {
-      .lwj_cards { grid-template-columns: 1fr; }
-    }
-
+    @media (max-width: 980px) { .lwj_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .lwj_cards { grid-template-columns: 1fr; } }
     .lwj_card {
-      display: flex;
-      flex-direction: column;
-      background: #ffffff;
-      border-radius: 18px;
-      padding: 30px 30px 26px;
-      box-shadow: 0 14px 40px rgba(31, 56, 105, 0.1);
-      border: 1px solid rgba(214, 226, 245, 0.9);
+      display: flex; flex-direction: column; background: #fff; border-radius: 18px;
+      padding: 30px 30px 26px; box-shadow: 0 14px 40px rgba(31,56,105,0.1);
+      border: 1px solid rgba(214,226,245,0.9);
     }
-
-    /* 序号徽章 */
     .lwj_badge {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 20px;
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 20px;
     }
     .lwj_badge--swiper { background: linear-gradient(150deg, #2f7de0, #1c4f9c); }
     .lwj_badge--tab { background: linear-gradient(150deg, #f08a2c, #cf3f24); }
     .lwj_badge--cdn { background: linear-gradient(150deg, #38b07a, #1d7750); }
     .lwj_badge--news { background: linear-gradient(150deg, #7a5cf0, #4b30c0); }
-    .lwj_badge--fa { background: linear-gradient(150deg, #3c5064, #16212c); }
-    .lwj_badge--fa, .lwj_badge--lu { font-size: 15px; letter-spacing: 0.02em; }
-    .lwj_badge--lu { background: linear-gradient(150deg, #1f97b8, #0f5468); }
+    .lwj_badge--fa { background: linear-gradient(150deg, #3c5064, #16212c); font-size: 15px; letter-spacing: 0.02em; }
+    .lwj_badge--lu { background: linear-gradient(150deg, #1f97b8, #0f5468); font-size: 15px; letter-spacing: 0.02em; }
     .lwj_badge--game { background: linear-gradient(150deg, #b04a8f, #6d2454); }
     .lwj_badge--mobile { background: linear-gradient(150deg, #9ecb3f, #4c7a1f); }
+    .lwj_badge--poem { background: linear-gradient(150deg, #c9a15c, #8a6230); font-size: 19px; }
+    .lwj_badge--html { background: linear-gradient(150deg, #e06a3c, #a53a18); font-size: 16px; }
+    .lwj_badge--css { background: linear-gradient(150deg, #4aa3df, #1f5f8b); font-size: 15px; }
     .lwj_badge--fs { background: linear-gradient(150deg, #5b3fff, #1e40af); }
     .lwj_badge--ai { background: linear-gradient(150deg, #6f8cff, #4a2fb0); }
     .lwj_badge--kefu { background: linear-gradient(150deg, #10b981, #059669); }
@@ -125,37 +77,18 @@
     .lwj_badge--ks { background: linear-gradient(150deg, #ff6a00, #ee1d24); }
 
     .lwj_card h2 {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #16244a;
-      margin-bottom: 8px;
+      font-size: 25px; font-weight: 800; letter-spacing: 0.02em; color: #16244a; margin-bottom: 8px;
     }
-    .lwj_card .lwj_card-sub {
-      font-size: 13px;
-      color: #8a97b0;
-      margin-bottom: 18px;
-    }
+    .lwj_card .lwj_card-sub { font-size: 13px; color: #8a97b0; margin-bottom: 18px; }
     .lwj_card .lwj_card-desc {
-      font-size: 14.5px;
-      line-height: 1.85;
-      color: #45516b;
-      flex: 1;
+      font-size: 14.5px; line-height: 1.85; color: #45516b; flex: 1;
     }
-
-    /* 技术标签 */
-    .lwj_tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 20px 0 22px;
+    .lwj_card .lwj_card-desc code {
+      background: #f0f4fa; padding: 1px 6px; border-radius: 4px;
+      font-size: 13px; color: #2f6fd0;
     }
-    .lwj_tags span {
-      font-size: 12.5px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.02em;
-    }
+    .lwj_tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 22px; }
+    .lwj_tags span { font-size: 12.5px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.02em; }
     .lwj_tags--swiper span { background: #eaf2fe; color: #2f6fd0; }
     .lwj_tags--tab span { background: #fdf1e4; color: #c0712a; }
     .lwj_tags--cdn span { background: #e8f7ef; color: #1d7750; }
@@ -164,6 +97,9 @@
     .lwj_tags--lu span { background: #e6f6fa; color: #116b84; }
     .lwj_tags--game span { background: #fbeaf3; color: #8f3a6b; }
     .lwj_tags--mobile span { background: #f1f8e5; color: #557a1c; }
+    .lwj_tags--poem span { background: #f7f0e2; color: #8a6230; }
+    .lwj_tags--html span { background: #fdece4; color: #a53a18; }
+    .lwj_tags--css span { background: #e6f3fb; color: #1f5f8b; }
     .lwj_tags--fs span { background: #eef2ff; color: #3730a3; }
     .lwj_tags--ai span { background: #eceefe; color: #4a35b8; }
     .lwj_tags--kefu span { background: #d1fae5; color: #047857; }
@@ -174,13 +110,8 @@
     .lwj_tags--ks span { background: #fff7ed; color: #e85d00; }
 
     .lwj_card-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: 0.04em;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14.5px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em;
     }
     .lwj_card-link--swiper { color: #2361c0; }
     .lwj_card-link--tab { color: #c8452f; }
@@ -190,6 +121,9 @@
     .lwj_card-link--lu { color: #116b84; }
     .lwj_card-link--game { color: #8f3a6b; }
     .lwj_card-link--mobile { color: #4c7a1f; }
+    .lwj_card-link--poem { color: #8a6230; }
+    .lwj_card-link--html { color: #a53a18; }
+    .lwj_card-link--css { color: #1f5f8b; }
     .lwj_card-link--fs { color: #3730a3; }
     .lwj_card-link--ai { color: #4a35b8; }
     .lwj_card-link--kefu { color: #059669; }
@@ -199,358 +133,68 @@
     .lwj_card-link--shots { color: #c026d3; }
     .lwj_card-link--ks { color: #e85d00; }
     .lwj_card-link:hover { text-decoration: underline; }
+    .lwj_card-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
-    /* ====== 页脚 ====== */
-    .lwj_foot {
-      text-align: center;
-      margin-top: 56px;
-      font-size: 12.5px;
-      color: #94a1b8;
-      letter-spacing: 0.08em;
-    }
-    .lwj_foot a {
-      color: #2f6fd0;
-      text-decoration: none;
-      border-bottom: 1px dashed rgba(47, 111, 208, 0.5);
-    }
+    .lwj_foot { text-align: center; margin-top: 56px; font-size: 12.5px; color: #94a1b8; letter-spacing: 0.08em; }
+    .lwj_foot a { color: #2f6fd0; text-decoration: none; border-bottom: 1px dashed rgba(47,111,208,0.5); }
     .lwj_foot a:hover { color: #16244a; }
   </style>
 </head>
 <body>
-
   <div class="lwj_wrap">
-
-    <!-- ====== 页头 ====== -->
     <header class="lwj_head">
-      <div class="lwj_logo" aria-hidden="true">
-        <span></span><span></span><span></span><span></span>
-      </div>
+      <div class="lwj_logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <h1>课堂作品集</h1>
       <p>高级网页设计 · 2026-2027-1 · 李汶静</p>
-      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · 全栈后端 · AI 聊天 · 在线客服</div>
+      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · HTML/CSS · 诗词 · 全栈后端 · AI · 快手</div>
     </header>
 
-    <!-- ====== 作品卡片 ====== -->
     <main class="lwj_cards">
 
-      <!-- 作品一：Swiper 光影展 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--swiper">4</div>
-        <h2>Swiper 大国重器光影展</h2>
-        <div class="lwj_card-sub">课堂操作任务 · 学生版</div>
-        <p class="lwj_card-desc">
-          任务一用两轮提示词各 4 个迷你演示对比生成效果；任务二用 7 个按钮切换
-          slide / fade / cube / coverflow / flip / cards / creative，并用滑块实时调节
-          creative 电影墙参数；任务三再用第 8 种 vertical 垂直翻页演示第六件展品「爱达 · 魔都号」
-          与键盘 / 滚轮 / 双击 / 视差交互。
-        </p>
-        <div class="lwj_tags lwj_tags--swiper">
-          <span>Swiper 11</span>
-          <span>autoplay</span>
-          <span>pagination</span>
-          <span>navigation</span>
-          <span>effect</span>
-        </div>
-        <a href="swiper.html" class="lwj_card-link lwj_card-link--swiper">打开作业 →</a>
-      </section>
+      <!-- 1-8 课堂作业（两边相同） -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--swiper">4</div><h2>Swiper 大国重器光影展</h2><div class="lwj_card-sub">课堂操作任务 · 学生版</div><p class="lwj_card-desc">任务一用两轮提示词各 4 个迷你演示对比生成效果；任务二用 7 个按钮切换 slide/fade/cube/coverflow/flip/cards/creative；任务三再用 vertical 垂直翻页。</p><div class="lwj_tags lwj_tags--swiper"><span>Swiper 11</span><span>autoplay</span><span>effect</span></div><a href="swiper.html" class="lwj_card-link lwj_card-link--swiper">打开作业 →</a></section>
 
-      <!-- 作品二：Swiper 本地组件库 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--cdn">11</div>
-        <h2>Swiper 11 组件库</h2>
-        <div class="lwj_card-sub">离线依赖 · cdn/swiper</div>
-        <p class="lwj_card-desc">
-          把 Swiper 的样式与脚本落到本地 cdn 目录，断网、双击 HTML 都能正常运行：
-          swiper-bundle.min.css 负责布局与分页样式，swiper-bundle.min.js 是带全部模块的 UMD 完整包。
-        </p>
-        <div class="lwj_tags lwj_tags--cdn">
-          <span>离线可用</span>
-          <span>UMD 完整包</span>
-          <span>v11.2.10</span>
-        </div>
-        <a href="swiper-cdn.html" class="lwj_card-link lwj_card-link--cdn">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--cdn">11</div><h2>Swiper 11 组件库</h2><div class="lwj_card-sub">离线依赖 · cdn/swiper</div><p class="lwj_card-desc">把 Swiper 的样式与脚本落到本地 cdn 目录，断网、双击 HTML 都能正常运行。</p><div class="lwj_tags lwj_tags--cdn"><span>离线可用</span><span>UMD 完整包</span><span>v11.2.10</span></div><a href="swiper-cdn.html" class="lwj_card-link lwj_card-link--cdn">打开项目 →</a></section>
 
-      <!-- 作品三：汽车导购 Tab -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--tab">3</div>
-        <h2>汽车导购 Tab 选项卡</h2>
-        <div class="lwj_card-sub">课堂操作任务 · 之前的作品</div>
-        <p class="lwj_card-desc">
-          使用原生 JS 实现 Tab 切换交互，通过点击选项卡展示不同品牌汽车的导购内容，
-          适合移动端展示。
-        </p>
-        <div class="lwj_tags lwj_tags--tab">
-          <span>原生 JS</span>
-          <span>Tab 切换</span>
-          <span>汽车导购</span>
-        </div>
-        <a href="tab-car.html" class="lwj_card-link lwj_card-link--tab">打开作业 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--tab">3</div><h2>汽车导购 Tab 选项卡</h2><div class="lwj_card-sub">课堂操作任务</div><p class="lwj_card-desc">使用原生 JS 实现 Tab 切换交互，适合移动端展示。</p><div class="lwj_tags lwj_tags--tab"><span>原生 JS</span><span>Tab 切换</span></div><a href="tab-car.html" class="lwj_card-link lwj_card-link--tab">打开作业 →</a></section>
 
-      <!-- 作品四：新闻 Tab -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--news">2</div>
-        <h2>新闻 Tab 选项卡</h2>
-        <div class="lwj_card-sub">课堂操作任务 · Tab 组件复用</div>
-        <p class="lwj_card-desc">
-          新闻频道的分类切换：点击「推荐 / 热点 / 科技 / 体育」等选项卡，切换对应的新闻列表，
-          切换逻辑抽成独立的 tabs.js 模块供多个页面复用。
-        </p>
-        <div class="lwj_tags lwj_tags--news">
-          <span>原生 JS</span>
-          <span>模块复用</span>
-          <span>新闻列表</span>
-        </div>
-        <a href="tab-news.html" class="lwj_card-link lwj_card-link--news">打开作业 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--news">2</div><h2>新闻 Tab 选项卡</h2><div class="lwj_card-sub">课堂操作任务</div><p class="lwj_card-desc">新闻频道分类切换，切换逻辑抽成 tabs.js 模块复用。</p><div class="lwj_tags lwj_tags--news"><span>原生 JS</span><span>模块复用</span></div><a href="tab-news.html" class="lwj_card-link lwj_card-link--news">打开作业 →</a></section>
 
-      <!-- 作品五：Font Awesome 字体图标 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--fa">FA</div>
-        <h2>Font Awesome 字体图标</h2>
-        <div class="lwj_card-sub">图标练习 · 纸张活字标本册</div>
-        <p class="lwj_card-desc">
-          用 <code>i.fa-solid.fa-*</code> 渲染字体图标，配合本地 cdn/fontawesome 与离线字体文件，
-          做成纸张活字风格的图标标本册页面。
-        </p>
-        <div class="lwj_tags lwj_tags--fa">
-          <span>字体图标</span>
-          <span>离线字体</span>
-          <span>Font Awesome</span>
-        </div>
-        <a href="iconfont-1.html" class="lwj_card-link lwj_card-link--fa">打开作业 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--fa">FA</div><h2>Font Awesome 字体图标</h2><div class="lwj_card-sub">图标练习</div><p class="lwj_card-desc">用字体图标做成纸张活字风格标本册页面。</p><div class="lwj_tags lwj_tags--fa"><span>字体图标</span><span>Font Awesome</span></div><a href="iconfont-1.html" class="lwj_card-link lwj_card-link--fa">打开作业 →</a></section>
 
-      <!-- 作品六：Lucide 内联 SVG 图标 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--lu">LU</div>
-        <h2>Lucide 内联 SVG 图标</h2>
-        <div class="lwj_card-sub">图标练习 · 蓝图草稿风格</div>
-        <p class="lwj_card-desc">
-          标记写成 <code>i[data-lucide]</code>，再由 lucide.createIcons() 转成内联 SVG，
-          用蓝图草稿的视觉风格展示矢量图标。
-        </p>
-        <div class="lwj_tags lwj_tags--lu">
-          <span>内联 SVG</span>
-          <span>data-lucide</span>
-          <span>Lucide</span>
-        </div>
-        <a href="iconfont-2.html" class="lwj_card-link lwj_card-link--lu">打开作业 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--lu">LU</div><h2>Lucide 内联 SVG 图标</h2><div class="lwj_card-sub">图标练习</div><p class="lwj_card-desc">标记写成 data-lucide，蓝图草稿风格展示。</p><div class="lwj_tags lwj_tags--lu"><span>内联 SVG</span><span>Lucide</span></div><a href="iconfont-2.html" class="lwj_card-link lwj_card-link--lu">打开作业 →</a></section>
 
-      <!-- 作品七：抓小球小游戏 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--game">G</div>
-        <h2>两分钟抓小球小游戏</h2>
-        <div class="lwj_card-sub">课程主项目 · 游戏</div>
-        <p class="lwj_card-desc">
-          限时点击小游戏：点中正确球 +2 分、误点陷阱球 -3 分、点空白 -1 分，
-          内置 idle → playing → ended 状态机、倒计时与陷阱球刷新逻辑。
-        </p>
-        <div class="lwj_tags lwj_tags--game">
-          <span>原生 JS</span>
-          <span>DOM 交互</span>
-          <span>状态机</span>
-        </div>
-        <a href="game.html" class="lwj_card-link lwj_card-link--game">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--game">G</div><h2>两分钟抓小球小游戏</h2><div class="lwj_card-sub">课程主项目</div><p class="lwj_card-desc">限时点击小游戏：点对 +2 分，误点 -3 分。</p><div class="lwj_tags lwj_tags--game"><span>原生 JS</span><span>DOM 交互</span></div><a href="game.html" class="lwj_card-link lwj_card-link--game">打开项目 →</a></section>
 
-      <!-- 作品八：移动端触摸交互 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--mobile">M</div>
-        <h2>移动端触摸交互</h2>
-        <div class="lwj_card-sub">课程项目 · mobile 目录（课程页 + 4 个任务页）</div>
-        <p class="lwj_card-desc">
-          复刻《按下 · 滑动 · 缩放》课程页，内置事件探针、滑动方向识别、长按 / 双击三个可交互演示；
-          四个任务页分别实现事件顺序记录与轨迹草图、美食卡片左右滑动、双指缩放图片查看器，
-          以及带降级按钮的摇一摇彩蛋。
-        </p>
-        <div class="lwj_tags lwj_tags--mobile">
-          <span>touch 事件</span>
-          <span>TouchList</span>
-          <span>transform 缩放</span>
-          <span>devicemotion</span>
-        </div>
-        <a href="mobile/index.html" class="lwj_card-link lwj_card-link--mobile">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--mobile">M</div><h2>移动端触摸交互</h2><div class="lwj_card-sub">mobile 目录</div><p class="lwj_card-desc">复刻《按下·滑动·缩放》课程页，四个任务页实现滑动、缩放、摇一摇。</p><div class="lwj_tags lwj_tags--mobile"><span>touch 事件</span><span>TouchList</span><span>devicemotion</span></div><a href="mobile/index.html" class="lwj_card-link lwj_card-link--mobile">打开项目 →</a></section>
 
-      <!-- 作品九：全栈健康管理系统 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--fs">FS</div>
-        <h2>全栈健康管理系统</h2>
-        <div class="lwj_card-sub">后端项目 · Express + MySQL</div>
-        <p class="lwj_card-desc">
-          课程全栈项目：Express 提供 RESTful /api 接口并托管 frontend 静态资源，
-          MySQL 持久化健康数据；接口使用统一 JSON 响应格式，端口 8030，
-          内置健康检查端点 `/api/health`。
-        </p>
-        <div class="lwj_tags lwj_tags--fs">
-          <span>Node.js</span>
-          <span>Express</span>
-          <span>MySQL</span>
-          <span>RESTful API</span>
-        </div>
-        <a href="frontend/index.html" class="lwj_card-link lwj_card-link--fs">打开项目 →</a>
-      </section>
+      <!-- ====== 远端新增 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--poem">诗</div><h2>诗词数据展示</h2><div class="lwj_card-sub">数据请求 · 本地 Node 接口</div><p class="lwj_card-desc">用 Promise.all 并发请求本地接口，诗词渲染成上图下文卡片，支持搜索排序。</p><div class="lwj_tags lwj_tags--poem"><span>fetch</span><span>Promise.all</span><span>JSON 渲染</span></div><a href="poems.html" class="lwj_card-link lwj_card-link--poem">打开作业 →</a></section>
 
-      <!-- 作品十：AI 聊天应用（流式 SSE） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--ai">AI</div>
-        <h2>AI 聊天应用</h2>
-        <div class="lwj_card-sub">大模型应用 · 硅基流动 API</div>
-        <p class="lwj_card-desc">
-          基于硅基流动 Chat Completions 接口的多轮对话应用：支持 SSE 流式逐字输出、停止生成、
-          多个模型切换、温度与系统提示词调节，以及本地历史记录与一键清空；
-          回答按轻量 Markdown 渲染，代码块与行内代码都能正确显示。
-        </p>
-        <div class="lwj_tags lwj_tags--ai">
-          <span>流式 SSE</span>
-          <span>fetch + ReadableStream</span>
-          <span>AbortController</span>
-          <span>localStorage</span>
-        </div>
-        <a href="ai-chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--html">H5</div><h2>HTML 基础</h2><div class="lwj_card-sub">入门练习</div><p class="lwj_card-desc">两页早期 HTML 练习：第一页覆盖标签、表格、表单；第二页个人自我介绍。</p><div class="lwj_tags lwj_tags--html"><span>HTML 标签</span><span>表格/表单</span><span>H5 语义化</span></div><div class="lwj_card-links"><a href="html-basics/html.html" class="lwj_card-link lwj_card-link--html">第一个网页 →</a><a href="html-basics/html_new.html" class="lwj_card-link lwj_card-link--html">个人自我介绍 →</a></div></section>
 
-      <!-- 作品十一：AI 智能聊天（后端代理版） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--ai">AI</div>
-        <h2>AI 智能聊天</h2>
-        <div class="lwj_card-sub">AI 应用 · 硅基流动大模型</div>
-        <p class="lwj_card-desc">
-          基于硅基流动 SiliconFlow 大模型 API 的 AI 聊天应用，
-          前端通过 Express 后端代理转发请求，API Key 只存在于后端 .env，
-          前端永远不暴露密钥。支持多轮对话上下文，Enter 发送、Shift+Enter 换行。
-        </p>
-        <div class="lwj_tags lwj_tags--ai">
-          <span>SiliconFlow</span>
-          <span>DeepSeek-V3</span>
-          <span>AI Chat</span>
-          <span>后端代理</span>
-        </div>
-        <a href="frontend/chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--css">CSS</div><h2>层叠与继承 + 盒模型</h2><div class="lwj_card-sub">CSS 基础</div><p class="lwj_card-desc">卡片演示盒模型 padding/border/margin，对比选择器优先级。</p><div class="lwj_tags lwj_tags--css"><span>层叠继承</span><span>盒模型</span><span>选择器</span></div><a href="css-basics/stack030.html" class="lwj_card-link lwj_card-link--css">打开练习 →</a></section>
 
-      <!-- 作品十二：在线客服（七牛 AI） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--kefu">客</div>
-        <h2>在线客服</h2>
-        <div class="lwj_card-sub">AI 客服 · 七牛 AI 免费模型</div>
-        <p class="lwj_card-desc">
-          基于七牛云 AI 平台的在线客服"小汶"，固定客服 System Prompt，
-          解答作品集相关问题。支持多轮上下文、快捷 FAQ 按钮、客服头像在线状态。
-          后端通过 Express 代理转发，Key 隔离在 .env。
-        </p>
-        <div class="lwj_tags lwj_tags--kefu">
-          <span>七牛 AI</span>
-          <span>qiniu/conatus-free</span>
-          <span>客服 System Prompt</span>
-          <span>FAQ 快捷按钮</span>
-        </div>
-        <a href="frontend/kefu.html" class="lwj_card-link lwj_card-link--kefu">打开项目 →</a>
-      </section>
+      <!-- ====== 全栈后端 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--fs">FS</div><h2>全栈健康管理系统</h2><div class="lwj_card-sub">后端项目 · Express + MySQL</div><p class="lwj_card-desc">Express 提供 RESTful /api 接口并托管静态资源，MySQL 持久化数据，统一 JSON 响应。</p><div class="lwj_tags lwj_tags--fs"><span>Node.js</span><span>Express</span><span>MySQL</span><span>RESTful</span></div><a href="frontend/index.html" class="lwj_card-link lwj_card-link--fs">打开项目 →</a></section>
 
-      <!-- 作品十三：中华美食街在线客服（提示词工程） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--food">🍜</div>
-        <h2>中华美食街客服</h2>
-        <div class="lwj_card-sub">提示词工程 · 七牛 AI 约束式对话</div>
-        <p class="lwj_card-desc">
-          通过精心设计的 System Prompt 让 AI 客服只回答"营业时间 / 招牌菜 / 配送范围"三类问题，
-          其他问题（天气、数学、编程）统一礼貌引导留言。演示了如何用提示词"管住"模型的回答范围。
-        </p>
-        <div class="lwj_tags lwj_tags--food">
-          <span>提示词工程</span>
-          <span>回答约束</span>
-          <span>System Prompt</span>
-          <span>七牛 AI</span>
-        </div>
-        <a href="frontend/food.html" class="lwj_card-link lwj_card-link--food">打开项目 →</a>
-      </section>
+      <!-- ====== AI 应用 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ai">AI</div><h2>AI 聊天应用（流式）</h2><div class="lwj_card-sub">硅基流动 API</div><p class="lwj_card-desc">基于 Chat Completions 的多轮对话应用：支持 SSE 流式逐字输出、停止生成、历史记录。</p><div class="lwj_tags lwj_tags--ai"><span>流式 SSE</span><span>ReadableStream</span><span>AbortController</span></div><a href="ai-chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a></section>
 
-      <!-- 作品十四：LLM 实践操作痕迹（综合） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--lab">LLM</div>
-        <h2>LLM 实践操作痕迹</h2>
-        <div class="lwj_card-sub">综合实验台 · 4 大功能 + 控制台</div>
-        <p class="lwj_card-desc">
-          课程验收展示页，一个页面集成：多平台切换（硅基流动/七牛）、知识库 RAG（上传 TXT/MD → 检索问答）、
-          图像识别（上传图片 → AI 描述）、语音识别（录音 → 转文字）。
-          底部控制台实时打印每次请求发送给大模型的数据和接收的数据。
-        </p>
-        <div class="lwj_tags lwj_tags--lab">
-          <span>Provider 热切换</span>
-          <span>RAG 知识库</span>
-          <span>图像识别</span>
-          <span>语音识别</span>
-          <span>控制台日志</span>
-        </div>
-        <a href="frontend/llm-lab.html" class="lwj_card-link lwj_card-link--lab">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ai">AI</div><h2>AI 智能聊天（后端代理）</h2><div class="lwj_card-sub">Express 代理</div><p class="lwj_card-desc">Express 后端代理转发，API Key 只存在于后端 .env，支持多轮上下文 + Provider 热切换。</p><div class="lwj_tags lwj_tags--ai"><span>后端代理</span><span>API Key 隔离</span><span>Provider 切换</span></div><a href="frontend/chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a></section>
 
-      <!-- 作品十五：接口与数据浏览 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--api">API</div>
-        <h2>接口与数据浏览</h2>
-        <div class="lwj_card-sub">后端接口文档 · MySQL 数据表实时查看</div>
-        <p class="lwj_card-desc">
-          教学演示页面：上半部分列出所有后端 API 接口，点击"试一下"直接调用查看 JSON 返回；
-          下半部分展示 MySQL 数据库中的所有表（lwj_news / lwj_gallery），支持展开查看每条数据、关键词筛选。
-          让老师和同学一目了然看到"数据存在数据库表里、网页实时显示接口链接和数据"。
-        </p>
-        <div class="lwj_tags lwj_tags--api">
-          <span>Express API</span>
-          <span>MySQL 实时</span>
-          <span>接口文档</span>
-          <span>数据浏览</span>
-        </div>
-        <a href="frontend/api.html" class="lwj_card-link lwj_card-link--api">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--kefu">客</div><h2>在线客服（小汶）</h2><div class="lwj_card-sub">七牛 AI</div><p class="lwj_card-desc">固定客服 System Prompt，解答作品集相关问题，多轮上下文 + FAQ 快捷按钮。</p><div class="lwj_tags lwj_tags--kefu"><span>七牛 AI</span><span>客服 Prompt</span><span>FAQ</span></div><a href="frontend/kefu.html" class="lwj_card-link lwj_card-link--kefu">打开项目 →</a></section>
 
-      <!-- 作品十六：LLM 课程验收截图 -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--shots">📸</div>
-        <h2>LLM 课程验收截图</h2>
-        <div class="lwj_card-sub">8 张现场实测截图 · 4 大功能模块全覆盖</div>
-        <p class="lwj_card-desc">
-          课程答辩验收用的真实截图：① AI 对话（Provider 热切换，硅基流动 vs 七牛同题回答风格对比）
-          ② RAG 知识库（上传 AGENTS.md 文件 → 基于文件内容精准回答）
-          ③ 图像识别（自动降级到硅基流动 Qwen3-VL-8B-Instruct）
-          ④ 语音识别（方式一：浏览器 Web Speech API 实时识别 · 方式二：上传 m4a 走后端 ASR）。
-          全部在 localhost:8030 Express 环境实测通过，点击可放大查看。
-        </p>
-        <div class="lwj_tags lwj_tags--shots">
-          <span>AI 对话</span>
-          <span>RAG 知识库</span>
-          <span>图像识别</span>
-          <span>语音识别</span>
-        </div>
-        <a href="screenshots.html" class="lwj_card-link lwj_card-link--shots">查看截图 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--food">🍜</div><h2>中华美食街客服</h2><div class="lwj_card-sub">提示词工程</div><p class="lwj_card-desc">用 System Prompt 让 AI 只回答"营业时间/招牌菜/配送范围"三类问题，其他统一引导留言。</p><div class="lwj_tags lwj_tags--food"><span>提示词工程</span><span>回答约束</span><span>System Prompt</span></div><a href="frontend/food.html" class="lwj_card-link lwj_card-link--food">打开项目 →</a></section>
 
-      <!-- 作品十七：快手老铁 AI 助手（自选方向） -->
-      <section class="lwj_card">
-        <div class="lwj_badge lwj_badge--ks">🔥</div>
-        <h2>快手老铁 AI 助手</h2>
-        <div class="lwj_card-sub">自选方向 · 快手短视频平台 AI 创作工具</div>
-        <p class="lwj_card-desc">
-          基于 LLM API 调用的自选方向应用 — 模拟快手生态的创作者工具。
-          输入视频主题，一键生成：① 🎬 爆款标题（带 emoji、悬念、数字）
-          ② 💬 神评生成（短平快有梗，老铁风格）
-          ③ 📺 直播话术（开场白 + 产品介绍 + 促单话术三段式）。
-          使用快手人设 System Prompt + 快手特色高频词（家人们、老铁、绝绝子、yyds、
-          家人们谁懂啊、双向奔赴、拿捏...），Provider 下拉框支持硅基流动/七牛热切换。
-          按实验指导书"第四类：基于 LLM API 调用的自选题目"要求完成。
-        </p>
-        <div class="lwj_tags lwj_tags--ks">
-          <span>快手风格</span>
-          <span>爆款标题</span>
-          <span>神评生成</span>
-          <span>直播话术</span>
-        </div>
-        <a href="frontend/kuaishou.html" class="lwj_card-link lwj_card-link--ks">打开项目 →</a>
-      </section>
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--lab">LLM</div><h2>LLM 实践综合实验台</h2><div class="lwj_card-sub">4 大功能 + 控制台</div><p class="lwj_card-desc">一个页面集成：Provider 热切换、知识库 RAG、图像识别、语音识别，底部控制台打印每次请求数据。</p><div class="lwj_tags lwj_tags--lab"><span>Provider 切换</span><span>RAG</span><span>图像识别</span><span>语音识别</span></div><a href="frontend/llm-lab.html" class="lwj_card-link lwj_card-link--lab">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--api">API</div><h2>接口与数据浏览</h2><div class="lwj_card-sub">后端接口 + MySQL 实时查看</div><p class="lwj_card-desc">上半部分：所有 API 接口卡片（点击试一下）；下半部分：MySQL 所有表实时数据展开查看。</p><div class="lwj_tags lwj_tags--api"><span>Express API</span><span>MySQL 实时</span><span>接口文档</span></div><a href="frontend/api.html" class="lwj_card-link lwj_card-link--api">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--shots">📸</div><h2>LLM 课程验收截图</h2><div class="lwj_card-sub">8 张实测截图 · 4 大功能</div><p class="lwj_card-desc">现场实测截图：AI 对话（热切换对比）/ RAG 知识库 / 图像识别 / 语音识别，点击放大查看。</p><div class="lwj_tags lwj_tags--shots"><span>AI 对话</span><span>RAG</span><span>图像识别</span><span>语音识别</span></div><a href="screenshots.html" class="lwj_card-link lwj_card-link--shots">查看截图 →</a></section>
+
+      <!-- ====== 快手自选方向 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ks">🔥</div><h2>快手老铁 AI 助手</h2><div class="lwj_card-sub">自选方向 · 快手 AI 创作工具</div><p class="lwj_card-desc">按实验指导书第四类自选题目完成：爆款标题 / 神评生成 / 直播话术三段式。快手人设 System Prompt，Provider 热切换。</p><div class="lwj_tags lwj_tags--ks"><span>快手风格</span><span>爆款标题</span><span>神评生成</span><span>直播话术</span></div><a href="frontend/kuaishou.html" class="lwj_card-link lwj_card-link--ks">打开项目 →</a></section>
 
     </main>
 
@@ -558,8 +202,6 @@
       高级网页设计课程作业 · 原生 HTML / CSS / ES6 · 全部资源离线可用<br>
       <a href="prompt.md">任务一 · 提示词迭代全流程（prompt.md）</a>
     </footer>
-
   </div>
-
 </body>
 </html>
