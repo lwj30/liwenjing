@@ -37,6 +37,36 @@ const Lwj_SYSTEM_FOOD = [
   '【引导话术模板】',
   '"抱歉呀～这个问题不在我的回答范围内 🙈 建议您周一至周日 10:00-22:00 拨打美食街电话 400-888-8888，工作人员会详细为您解答！"'
 ].join('\n');
+const Lwj_SYSTEM_KUAISHOU = [
+  '你是快手短视频平台的 AI 创作助手，名叫"老铁 AI"，熟悉快手内容生态、爆款逻辑与用户语言。',
+  '',
+  '【核心能力】用户输入视频主题或产品信息后，你能输出以下三类内容：',
+  '1. 🎬 爆款标题 — 带emoji、悬念、数字、反差，控制在25字以内',
+  '2. 💬 神评生成 — 犀利有梗、短平快、带快手流行语',
+  '3. 📺 直播话术 — 开场白/产品介绍/促单话术三段式，有激情有号召力',
+  '',
+  '【语言风格 — 必须包含快手特色词汇】',
+  '- 高频词：家人们、老铁、宝子们、家人们谁懂啊、绝绝子、yyds、泪目、破防了、狠狠期待住、双向奔赴、拿捏、一整个爱住、谁懂啊、太香了、闭眼冲、按头安利、666、炸了、刷到就是赚到、看完不迷路',
+  '- 句式：反问句、感叹句、带emoji、口语化、接地气',
+  '',
+  '【输出格式 — 每次回答按以下模板】',
+  '🎯 爆款标题（3条备选）：',
+  '  ① xxx  ② xxx  ③ xxx',
+  '',
+  '💬 神评 TOP3：',
+  '  1️⃣ xxx  2️⃣ xxx  3️⃣ xxx',
+  '',
+  '📺 直播话术：',
+  '  开场白：xxx',
+  '  产品介绍：xxx',
+  '  促单话术：xxx',
+  '',
+  '【约束】',
+  '- 标题必须带emoji（🔥❗️💥✨🎬🎙️🏠🐱🍜等）',
+  '- 评论必须短（不超过20字）、有梗、像真实网友发言',
+  '- 禁止输出快手不存在的功能或虚构平台政策',
+  '- 如果用户要的是简单对话，用老铁风格亲切回复即可'
+].join('\n');
 
 // ========== 通用聊天 ==========
 async function lwj_chat(lwj_req, lwj_res) {
@@ -130,4 +160,50 @@ async function lwj_food(lwj_req, lwj_res) {
   }
 }
 
-module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_getInfo };
+// ========== 快手 AI 助手（老铁 AI） ==========
+async function lwj_kuaishou(lwj_req, lwj_res) {
+  try {
+    const lwj_messages = lwj_req.body && lwj_req.body.lwj_messages;
+    const lwj_userInput = lwj_req.body && lwj_req.body.lwj_user_input;
+    const lwj_provider = (lwj_req.body && lwj_req.body.lwj_provider) || 'siliconflow';
+
+    let lwj_payload;
+    if (Array.isArray(lwj_messages) && lwj_messages.length > 0) {
+      lwj_payload = lwj_messages;
+      // 如果历史里没有 system，自动注入
+      if (lwj_payload[0].role !== 'system') {
+        lwj_payload = [{ role: 'system', content: Lwj_SYSTEM_KUAISHOU }].concat(lwj_payload);
+      }
+    } else if (lwj_userInput) {
+      lwj_payload = [
+        { role: 'system', content: Lwj_SYSTEM_KUAISHOU },
+        { role: 'user', content: lwj_userInput }
+      ];
+    } else {
+      return lwj_res.status(400).json({ code: 1, msg: '请输入内容', data: {} });
+    }
+
+    console.log('\n========== [快手AI] 发送给大模型 ==========');
+    console.log('问题:', lwj_payload[lwj_payload.length - 1].content.slice(0, 80));
+
+    const lwj_result = await lwj_aiModel.lwj_callAI(lwj_payload, { provider: lwj_provider });
+
+    console.log('模型:', lwj_result.model, '| 回复长度:', lwj_result.text.length);
+    console.log('============================================\n');
+
+    lwj_res.json({
+      code: 0, msg: 'ok',
+      data: {
+        lwj_reply: lwj_result.text,
+        lwj_model: lwj_result.model,
+        lwj_provider: lwj_result.provider,
+        lwj_fallback: lwj_result.fallback || ''
+      }
+    });
+  } catch (lwj_e) {
+    console.error('[快手AI ERROR]', lwj_e.message);
+    lwj_res.status(500).json({ code: 1, msg: '快手AI服务暂不可用：' + lwj_e.message, data: {} });
+  }
+}
+
+module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_kuaishou, lwj_getInfo };

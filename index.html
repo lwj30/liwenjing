@@ -122,6 +122,7 @@
     .lwj_badge--lab { background: linear-gradient(150deg, #6366f1, #4338ca); }
     .lwj_badge--api { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
     .lwj_badge--shots { background: linear-gradient(150deg, #e879f9, #a21caf); }
+    .lwj_badge--ks { background: linear-gradient(150deg, #ff6a00, #ee1d24); }
 
     .lwj_card h2 {
       font-size: 25px;
@@ -170,6 +171,7 @@
     .lwj_tags--lab span { background: #e0e7ff; color: #4338ca; }
     .lwj_tags--api span { background: #e0f2fe; color: #0369a1; }
     .lwj_tags--shots span { background: #fae8ff; color: #a21caf; }
+    .lwj_tags--ks span { background: #fff7ed; color: #e85d00; }
 
     .lwj_card-link {
       display: inline-flex;
@@ -195,6 +197,7 @@
     .lwj_card-link--lab { color: #4338ca; }
     .lwj_card-link--api { color: #0369a1; }
     .lwj_card-link--shots { color: #c026d3; }
+    .lwj_card-link--ks { color: #e85d00; }
     .lwj_card-link:hover { text-decoration: underline; }
 
     /* ====== 页脚 ====== */
@@ -524,6 +527,29 @@
           <span>语音识别</span>
         </div>
         <a href="screenshots.html" class="lwj_card-link lwj_card-link--shots">查看截图 →</a>
+      </section>
+
+      <!-- 作品十七：快手老铁 AI 助手（自选方向） -->
+      <section class="lwj_card">
+        <div class="lwj_badge lwj_badge--ks">🔥</div>
+        <h2>快手老铁 AI 助手</h2>
+        <div class="lwj_card-sub">自选方向 · 快手短视频平台 AI 创作工具</div>
+        <p class="lwj_card-desc">
+          基于 LLM API 调用的自选方向应用 — 模拟快手生态的创作者工具。
+          输入视频主题，一键生成：① 🎬 爆款标题（带 emoji、悬念、数字）
+          ② 💬 神评生成（短平快有梗，老铁风格）
+          ③ 📺 直播话术（开场白 + 产品介绍 + 促单话术三段式）。
+          使用快手人设 System Prompt + 快手特色高频词（家人们、老铁、绝绝子、yyds、
+          家人们谁懂啊、双向奔赴、拿捏...），Provider 下拉框支持硅基流动/七牛热切换。
+          按实验指导书"第四类：基于 LLM API 调用的自选题目"要求完成。
+        </p>
+        <div class="lwj_tags lwj_tags--ks">
+          <span>快手风格</span>
+          <span>爆款标题</span>
+          <span>神评生成</span>
+          <span>直播话术</span>
+        </div>
+        <a href="frontend/kuaishou.html" class="lwj_card-link lwj_card-link--ks">打开项目 →</a>
       </section>
 
     </main>
