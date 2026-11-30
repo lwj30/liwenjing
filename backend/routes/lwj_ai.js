@@ -8,6 +8,8 @@ lwj_router.post('/chat', lwj_aiController.lwj_chat);
 lwj_router.post('/kefu', lwj_aiController.lwj_kefu);
 lwj_router.post('/food', lwj_aiController.lwj_food);
 lwj_router.post('/kuaishou', lwj_aiController.lwj_kuaishou);
+lwj_router.post('/kuaishou-video', lwj_aiController.lwj_kuaishouVideo);
+lwj_router.post('/image-gen', lwj_aiController.lwj_imageGen);
 lwj_router.get('/info', lwj_aiController.lwj_getInfo);
 
 module.exports = lwj_router;

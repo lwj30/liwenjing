@@ -216,6 +216,40 @@
     }
     .lwj_ks_clear button:hover { color: var(--ks-red); }
 
+    /* 新增：视频方案和封面图 */
+    .lwj_ks_big_btn {
+      padding: 14px 20px;
+      border: none; border-radius: 12px; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: #fff;
+      transition: all 0.18s; text-align: center; flex: 1;
+      min-width: 200px;
+    }
+    .lwj_ks_big_btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .lwj_ks_big_btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .lwj_ks_big_btn--video { background: linear-gradient(135deg, #ff6a00, #ee1d24); }
+    .lwj_ks_big_btn--cover { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+
+    .lwj_ks_cover_wrap {
+      margin-top: 14px; padding: 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #faf5ff, #fff);
+      border: 1px solid #e9d5ff;
+    }
+    .lwj_ks_cover_wrap h4 {
+      font-size: 13px; font-weight: 800; color: #7c3aed; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .lwj_ks_cover_wrap img {
+      max-width: 100%; border-radius: 8px; display: block;
+    }
+    .lwj_ks_cover_wrap a {
+      display: inline-block; margin-top: 8px; font-size: 12px;
+      color: #7c3aed; text-decoration: none;
+    }
+    .lwj_ks_cover_wrap a:hover { text-decoration: underline; }
+
     @keyframes lwjPop {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
@@ -269,6 +303,16 @@
             <button class="lwj_ks_quick_btn" id="lwj_ks_q3">
               📺 直播话术
               <span>输入带货产品 → 三段式话术</span>
+            </button>
+          </div>
+
+          <!-- 🔥 融合：一键爆款视频方案 + 封面图 -->
+          <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <button class="lwj_ks_big_btn lwj_ks_big_btn--video" id="lwj_ks_video">
+              🔥 一键生成爆款视频方案
+            </button>
+            <button class="lwj_ks_big_btn lwj_ks_big_btn--cover" id="lwj_ks_cover">
+              🖼️ 用 AI 生成封面图
             </button>
           </div>
 
@@ -424,6 +468,93 @@
         history = [];
         msgsEl.innerHTML = '';
         addMsg('ai', '老铁 AI：家人们清空啦！重新开整 💪');
+      });
+
+      // ===== 新增：一键爆款视频方案 =====
+      const videoBtn = document.getElementById('lwj_ks_video');
+      videoBtn.addEventListener('click', async () => {
+        const topic = inputEl.value.trim() || '农村赶海';
+        addMsg('user', '老铁！帮我给"' + topic + '"生成完整爆款视频方案！');
+        history.push({ role: 'user', content: '帮我给"' + topic + '"生成完整爆款视频方案' });
+
+        const typing = addTyping();
+        videoBtn.disabled = true;
+
+        try {
+          const r = await window.lwj_fetchApi('/api/ai/kuaishou-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lwj_user_input: topic,
+              lwj_provider: providerEl.value
+            })
+          });
+          typing.remove();
+          if (r.code === 0) {
+            addMsg('ai', r.data.lwj_reply);
+            history.push({ role: 'assistant', content: r.data.lwj_reply });
+            console.log('[快手视频方案] ✅ 完成');
+          } else {
+            addMsg('ai', '❌ ' + (r.msg || '未知错误'));
+          }
+        } catch(e) {
+          typing.remove();
+          addMsg('ai', '😅 老铁导演暂时掉线了: ' + e.message);
+        }
+        videoBtn.disabled = false;
+      });
+
+      // ===== 新增：AI 生成封面图 =====
+      const coverBtn = document.getElementById('lwj_ks_cover');
+      coverBtn.addEventListener('click', async () => {
+        // 1. 先生成/获取封面图 prompt（从历史最后一条 AI 回复里找 "封面图 Prompt" 段落）
+        let prompt = '快手风格爆款短视频封面，农村赶海主题，霓虹蓝紫色调，大标题醒目，抓眼球，1024x1024';
+
+        // 找最近的视频方案里的封面 prompt
+        for (let i = history.length - 1; i >= 0; i--) {
+          const t = history[i].content;
+          const idx = t.indexOf('封面图 Prompt');
+          if (idx !== -1) {
+            const endIdx = t.indexOf('\n', idx + 10);
+            prompt = t.slice(idx + 10, endIdx > 0 ? endIdx : idx + 150).trim();
+            break;
+          }
+        }
+
+        // 如果没找到，让用户自己输入
+        const customPrompt = prompt;
+
+        addMsg('user', '🖼️ AI 生成封面图：' + customPrompt.slice(0, 60) + (customPrompt.length > 60 ? '...' : ''));
+        const typing = addTyping();
+        coverBtn.disabled = true;
+
+        try {
+          const r = await window.lwj_fetchApi('/api/ai/image-gen', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lwj_prompt: customPrompt, lwj_size: '1024x1024' })
+          });
+          typing.remove();
+          if (r.code === 0 && r.data.lwj_image_url) {
+            // 渲染图片
+            const div = document.createElement('div');
+            div.className = 'lwj_ks_msg lwj_ks_msg--ai';
+            div.innerHTML = '<div class="lwj_ks_cover_wrap">' +
+              '<h4>🖼️ AI 生成封面图 ✅（Tongyi-MAI/Z-Image）</h4>' +
+              '<img src="' + r.data.lwj_image_url + '" alt="封面图" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'block\'">' +
+              '<a href="' + r.data.lwj_image_url + '" target="_blank">点击查看大图 / 下载 🔗</a>' +
+              '</div>';
+            msgsEl.appendChild(div);
+            scrollBottom();
+            console.log('[图像生成] ✅ URL:', r.data.lwj_image_url.slice(0, 80));
+          } else {
+            addMsg('ai', '❌ ' + (r.msg || '图像生成失败'));
+          }
+        } catch(e) {
+          typing.remove();
+          addMsg('ai', '😅 图像生成失败: ' + e.message);
+        }
+        coverBtn.disabled = false;
       });
     })();
   </script>

@@ -1,8 +1,9 @@
 /*
- * 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
- * 功能：AI 聊天控制器 —— 通用聊天 + 在线客服
+ * 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+ * 功能：AI 聊天控制器 —— 通用聊天 + 在线客服 + 快手视频方案生成
  */
 const lwj_aiModel = require('../models/lwj_aiModel');
+const lwj_https = require('https');
 
 // ========== 预设 System Prompt ==========
 const Lwj_SYSTEM_COMMON = '你是一个友好的中文 AI 助手，回答简洁准确。';
@@ -206,4 +207,146 @@ async function lwj_kuaishou(lwj_req, lwj_res) {
   }
 }
 
-module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_kuaishou, lwj_getInfo };
+// ========== 快手爆款视频方案生成 ==========
+const Lwj_SYSTEM_KUAISHOU_VIDEO = [
+  '你是快手爆款视频创作 AI，名叫"老铁导演"，融合标题+神评+话术，直接产出可落地的完整视频方案。',
+  '',
+  '【输出模板 — 必须按此结构，每个板块都要有】',
+  '',
+  '🎯 第一部分：3 条爆款标题（备选）',
+  '  格式同之前：带 emoji、悬念、数字、反差',
+  '',
+  '🎬 第二部分：视频脚本（分镜）',
+  '  每个镜头一行，格式：',
+  '  镜头1（0-3s）：画面描述 | 配音/字幕',
+  '  镜头2（3-7s）：画面描述 | 配音/字幕',
+  '  镜头3（7-12s）：画面描述 | 配音/字幕',
+  '  镜头4（12-15s）：画面描述 | 配音/字幕',
+  '',
+  '🖼️ 第三部分：封面图 Prompt（给 AI 图像生成用）',
+  '  一段 30-50 字的英文 prompt，描述画面、色调、风格',
+  '',
+  '💬 第四部分：Top5 神评（预留在评论区）',
+  '',
+  '📺 第五部分：直播带货话术（如果是带货类）',
+  '  开场白 / 产品介绍 / 促单话术',
+  '',
+  '🎵 第六部分：BGM 推荐（快手热歌，歌名+关键词）',
+  '',
+  '【风格要求】快手老铁风，全程高频词：家人们、老铁、绝绝子、yyds、家人们谁懂啊、闭眼冲、刷到就是赚到',
+  '分镜画面要具体，能直接拍出来，不要写抽象描述'
+].join('\n');
+
+async function lwj_kuaishouVideo(lwj_req, lwj_res) {
+  try {
+    const lwj_userInput = lwj_req.body && lwj_req.body.lwj_user_input;
+    const lwj_provider = (lwj_req.body && lwj_req.body.lwj_provider) || 'siliconflow';
+
+    if (!lwj_userInput) return lwj_res.status(400).json({ code: 1, msg: '请输入视频主题', data: {} });
+
+    const lwj_messages = [
+      { role: 'system', content: Lwj_SYSTEM_KUAISHOU_VIDEO },
+      { role: 'user', content: '老铁！帮我给"' + lwj_userInput + '"生成一个完整的爆款视频方案！从标题到分镜脚本到封面到神评到 BGM，全套整！' }
+    ];
+
+    console.log('\n========== [快手视频方案] 发送给大模型 ==========');
+    console.log('主题:', lwj_userInput);
+
+    const lwj_result = await lwj_aiModel.lwj_callAI(lwj_messages, { provider: lwj_provider });
+
+    console.log('模型:', lwj_result.model, '| 回复长度:', lwj_result.text.length);
+    console.log('==================================================\n');
+
+    lwj_res.json({
+      code: 0, msg: 'ok',
+      data: {
+        lwj_reply: lwj_result.text,
+        lwj_model: lwj_result.model,
+        lwj_provider: lwj_result.provider,
+        lwj_topic: lwj_userInput
+      }
+    });
+  } catch (lwj_e) {
+    console.error('[快手视频方案 ERROR]', lwj_e.message);
+    lwj_res.status(500).json({ code: 1, msg: '视频方案生成失败：' + lwj_e.message, data: {} });
+  }
+}
+
+// ========== 图像生成（硅基流动 /v1/images/generations）==========
+async function lwj_imageGen(lwj_req, lwj_res) {
+  try {
+    const lwj_prompt = (lwj_req.body && lwj_req.body.lwj_prompt || '').trim();
+    const lwj_size = (lwj_req.body && lwj_req.body.lwj_size) || '1024x1024';
+
+    if (!lwj_prompt) return lwj_res.status(400).json({ code: 1, msg: '请输入图像描述 Prompt', data: {} });
+
+    const lwj_apiKey = process.env.SILICONFLOW_API_KEY;
+    if (!lwj_apiKey) return lwj_res.status(500).json({ code: 1, msg: '未配置硅基流动 API Key', data: {} });
+
+    const lwj_model = process.env.SILICONFLOW_IMAGE_MODEL || 'Tongyi-MAI/Z-Image';
+    const lwj_baseUrl = process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1';
+
+    console.log('\n========== [图像生成] 发送请求 ==========');
+    console.log('Prompt:', lwj_prompt.slice(0, 100));
+    console.log('Model:', lwj_model, '| Size:', lwj_size);
+
+    const lwj_payload = JSON.stringify({
+      model: lwj_model,
+      prompt: lwj_prompt,
+      n: 1,
+      size: lwj_size
+    });
+
+    const lwj_url = new URL(lwj_baseUrl + '/images/generations');
+    const lwj_result = await new Promise((resolve, reject) => {
+      const lwj_req2 = lwj_https.request({
+        hostname: lwj_url.hostname, port: 443, path: lwj_url.pathname, method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + lwj_apiKey,
+          'Content-Length': Buffer.byteLength(lwj_payload)
+        }, timeout: 45000
+      }, (lwj_res2) => {
+        let lwj_body = '';
+        lwj_res2.on('data', (c) => lwj_body += c);
+        lwj_res2.on('end', () => {
+          try { resolve({ status: lwj_res2.statusCode, body: JSON.parse(lwj_body) }); }
+          catch { resolve({ status: lwj_res2.statusCode, body: lwj_body.slice(0, 500) }); }
+        });
+      });
+      lwj_req2.on('timeout', () => lwj_req2.destroy(new Error('图像生成超时')));
+      lwj_req2.on('error', reject);
+      lwj_req2.write(lwj_payload); lwj_req2.end();
+    });
+
+    if (lwj_result.status !== 200) {
+      const lwj_err = (lwj_result.body && lwj_result.body.error)
+        ? (lwj_result.body.error.message || JSON.stringify(lwj_result.body.error))
+        : (typeof lwj_result.body === 'string' ? lwj_result.body.slice(0, 200) : '未知错误');
+      console.error('[图像生成失败] HTTP', lwj_result.status, lwj_err);
+      return lwj_res.status(500).json({ code: 1, msg: '图像生成失败：' + lwj_err, data: {} });
+    }
+
+    // 兼容两种返回格式
+    const lwj_url2 = (lwj_result.body.data && lwj_result.body.data[0] && lwj_result.body.data[0].url)
+      || (lwj_result.body.images && lwj_result.body.images[0] && lwj_result.body.images[0].url)
+      || '';
+
+    console.log('✅ 图像生成成功！URL 长度:', lwj_url2.length);
+    console.log('==========================================\n');
+
+    lwj_res.json({
+      code: 0, msg: 'ok',
+      data: {
+        lwj_image_url: lwj_url2,
+        lwj_model: lwj_model,
+        lwj_revised_prompt: (lwj_result.body.data && lwj_result.body.data[0] && lwj_result.body.data[0].revised_prompt) || null
+      }
+    });
+  } catch (lwj_e) {
+    console.error('[图像生成 ERROR]', lwj_e.message);
+    lwj_res.status(500).json({ code: 1, msg: '图像生成失败：' + lwj_e.message, data: {} });
+  }
+}
+
+module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_kuaishou, lwj_kuaishouVideo, lwj_imageGen, lwj_getInfo };
