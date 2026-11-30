@@ -349,4 +349,159 @@ async function lwj_imageGen(lwj_req, lwj_res) {
   }
 }
 
-module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_kuaishou, lwj_kuaishouVideo, lwj_imageGen, lwj_getInfo };
+// ========== 视频生成 — 异步任务 ==========
+async function lwj_videoSubmit(lwj_req, lwj_res) {
+  try {
+    const lwj_prompt = (lwj_req.body && lwj_req.body.lwj_prompt || '').trim();
+    const lwj_topic = (lwj_req.body && lwj_req.body.lwj_topic || '').trim();
+    const lwj_duration = (lwj_req.body && lwj_req.body.lwj_duration) || 5;
+    const lwj_resolution = (lwj_req.body && lwj_req.body.lwj_resolution) || '480p';
+    const lwj_ratio = (lwj_req.body && lwj_req.body.lwj_ratio) || '9:16'; // 快手竖屏
+
+    if (!lwj_prompt && !lwj_topic) {
+      return lwj_res.status(400).json({ code: 1, msg: '请输入视频描述或主题', data: {} });
+    }
+
+    // 如果只给了主题，补成完整描述
+    const lwj_finalPrompt = lwj_prompt || ('快手风格爆款短视频，' + lwj_topic + '，节奏快，画面精美，抓眼球');
+
+    const lwj_apiKey = process.env.SILICONFLOW_API_KEY;
+    if (!lwj_apiKey) return lwj_res.status(500).json({ code: 1, msg: '未配置硅基流动 API Key', data: {} });
+
+    const lwj_model = process.env.SILICONFLOW_VIDEO_MODEL || 'MiniMaxAI/MiniMax-H3';
+    const lwj_baseUrl = process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1';
+
+    console.log('\n========== [视频生成] 提交任务 ==========');
+    console.log('Prompt:', lwj_finalPrompt.slice(0, 120));
+    console.log('Model:', lwj_model, '| Duration:', lwj_duration + 's', '| Resolution:', lwj_resolution, '| Ratio:', lwj_ratio);
+
+    const lwj_payload = JSON.stringify({
+      model: lwj_model,
+      prompt: lwj_finalPrompt,
+      duration: Number(lwj_duration),
+      resolution: lwj_resolution,
+      ratio: lwj_ratio,
+      watermark: false
+    });
+
+    const lwj_url = new URL(lwj_baseUrl + '/video/submit');
+    const lwj_result = await new Promise((resolve, reject) => {
+      const lwj_req2 = lwj_https.request({
+        hostname: lwj_url.hostname, port: 443, path: lwj_url.pathname, method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + lwj_apiKey,
+          'Content-Length': Buffer.byteLength(lwj_payload)
+        }, timeout: 30000
+      }, (lwj_res2) => {
+        let lwj_body = '';
+        lwj_res2.on('data', (c) => lwj_body += c);
+        lwj_res2.on('end', () => {
+          try { resolve({ status: lwj_res2.statusCode, body: JSON.parse(lwj_body) }); }
+          catch { resolve({ status: lwj_res2.statusCode, body: lwj_body.slice(0, 500) }); }
+        });
+      });
+      lwj_req2.on('timeout', () => lwj_req2.destroy(new Error('视频提交超时')));
+      lwj_req2.on('error', reject);
+      lwj_req2.write(lwj_payload); lwj_req2.end();
+    });
+
+    if (lwj_result.status !== 200 && lwj_result.status !== 202) {
+      const lwj_err = (lwj_result.body && lwj_result.body.error)
+        ? (lwj_result.body.error.message || JSON.stringify(lwj_result.body.error))
+        : (typeof lwj_result.body === 'string' ? lwj_result.body.slice(0, 200) : '未知错误');
+      console.error('[视频提交失败] HTTP', lwj_result.status, lwj_err);
+      return lwj_res.status(500).json({ code: 1, msg: '视频提交失败：' + lwj_err, data: {} });
+    }
+
+    const lwj_requestId = lwj_result.body.requestId || '';
+    console.log('✅ 任务已提交！requestId:', lwj_requestId);
+    console.log('========================================\n');
+
+    lwj_res.json({
+      code: 0, msg: '任务已提交',
+      data: {
+        lwj_request_id: lwj_requestId,
+        lwj_model: lwj_model,
+        lwj_prompt: lwj_finalPrompt
+      }
+    });
+  } catch (lwj_e) {
+    console.error('[视频提交 ERROR]', lwj_e.message);
+    lwj_res.status(500).json({ code: 1, msg: '视频提交失败：' + lwj_e.message, data: {} });
+  }
+}
+
+// ========== 查询视频生成状态 ==========
+async function lwj_videoStatus(lwj_req, lwj_res) {
+  try {
+    const lwj_requestId = (lwj_req.body && lwj_req.body.lwj_request_id || '').trim();
+    if (!lwj_requestId) {
+      return lwj_res.status(400).json({ code: 1, msg: '缺少 request_id', data: {} });
+    }
+
+    const lwj_apiKey = process.env.SILICONFLOW_API_KEY;
+    if (!lwj_apiKey) return lwj_res.status(500).json({ code: 1, msg: '未配置硅基流动 API Key', data: {} });
+
+    const lwj_baseUrl = process.env.SILICONFLOW_BASE_URL || 'https://api.siliconflow.cn/v1';
+
+    const lwj_payload = JSON.stringify({ requestId: lwj_requestId });
+
+    const lwj_url = new URL(lwj_baseUrl + '/video/status');
+    const lwj_result = await new Promise((resolve, reject) => {
+      const lwj_req2 = lwj_https.request({
+        hostname: lwj_url.hostname, port: 443, path: lwj_url.pathname, method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + lwj_apiKey,
+          'Content-Length': Buffer.byteLength(lwj_payload)
+        }, timeout: 30000
+      }, (lwj_res2) => {
+        let lwj_body = '';
+        lwj_res2.on('data', (c) => lwj_body += c);
+        lwj_res2.on('end', () => {
+          try { resolve({ status: lwj_res2.statusCode, body: JSON.parse(lwj_body) }); }
+          catch { resolve({ status: lwj_res2.statusCode, body: lwj_body.slice(0, 500) }); }
+        });
+      });
+      lwj_req2.on('timeout', () => lwj_req2.destroy(new Error('状态查询超时')));
+      lwj_req2.on('error', reject);
+      lwj_req2.write(lwj_payload); lwj_req2.end();
+    });
+
+    if (lwj_result.status !== 200) {
+      const lwj_err = (lwj_result.body && lwj_result.body.error)
+        ? (lwj_result.body.error.message || JSON.stringify(lwj_result.body.error))
+        : (typeof lwj_result.body === 'string' ? lwj_result.body.slice(0, 200) : '未知错误');
+      return lwj_res.status(500).json({ code: 1, msg: '状态查询失败：' + lwj_err, data: {} });
+    }
+
+    // 解析返回
+    const lwj_status = lwj_result.body.status || 'Unknown';
+    const lwj_videos = (lwj_result.body.results && lwj_result.body.results.videos) || [];
+    const lwj_videoUrl = lwj_videos[0] ? lwj_videos[0].url : '';
+    const lwj_coverUrl = lwj_videos[0] ? (lwj_videos[0].coverImageUrl || '') : '';
+    const lwj_usage = lwj_result.body.usage || null;
+
+    console.log('\n========== [视频状态]', lwj_requestId, '==========');
+    console.log('状态:', lwj_status, '| 视频:', lwj_videoUrl ? '有 ✅' : '无');
+    console.log('inferenceSeconds:', lwj_result.body.inferenceSeconds || '-');
+    console.log('==========================================\n');
+
+    lwj_res.json({
+      code: 0, msg: 'ok',
+      data: {
+        lwj_status: lwj_status,
+        lwj_video_url: lwj_videoUrl,
+        lwj_cover_url: lwj_coverUrl,
+        lwj_inference_seconds: lwj_result.body.inferenceSeconds || null,
+        lwj_request_id: lwj_requestId
+      }
+    });
+  } catch (lwj_e) {
+    console.error('[视频状态 ERROR]', lwj_e.message);
+    lwj_res.status(500).json({ code: 1, msg: '状态查询失败：' + lwj_e.message, data: {} });
+  }
+}
+
+module.exports = { lwj_chat, lwj_kefu, lwj_food, lwj_kuaishou, lwj_kuaishouVideo, lwj_imageGen, lwj_videoSubmit, lwj_videoStatus, lwj_getInfo };

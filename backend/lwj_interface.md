@@ -216,3 +216,74 @@
   }
   ```
 - 修改时间：2026-11-25
+
+## 2026-11-30 新增接口（视频生成）
+
+- 接口路径：`/api/ai/video-submit`
+- HTTP 方法：POST
+- 请求参数（JSON）：
+  `json
+  {
+    "lwj_topic": "农村赶海挖螃蟹，快手风格",
+    "lwj_prompt": "",
+    "lwj_duration": 5,
+    "lwj_ratio": "9:16",
+    "lwj_resolution": "480p"
+  }
+  `
+  | 字段 | 类型 | 必填 | 说明 |
+  |---|---|---|---|
+  | lwj_topic | string | 是（和lwj_prompt二选一） | 视频主题，会自动补全为完整prompt |
+  | lwj_prompt | string | 是（和lwj_topic二选一） | 完整视频描述prompt |
+  | lwj_duration | number | 否 | 时长（秒），默认5，可选10 |
+  | lwj_ratio | string | 否 | 比例，默认9:16（快手竖屏），可选16:9 |
+  | lwj_resolution | string | 否 | 清晰度，默认480p，可选720p/1080p |
+- 响应格式（成功）：
+  `json
+  {
+    "code": 0,
+    "msg": "任务已提交",
+    "data": {
+      "lwj_request_id": "o0k5uhnsg58g",
+      "lwj_model": "MiniMaxAI/MiniMax-H3",
+      "lwj_prompt": "Aerial shot of beautiful tropical beach..."
+    }
+  }
+  `
+- 响应格式（失败）：
+  `json
+  { "code": 1, "msg": "视频提交失败：错误信息", "data": {} }
+  `
+- 修改时间：2026-11-30
+
+---
+
+- 接口路径：`/api/ai/video-status`
+- HTTP 方法：POST
+- 请求参数（JSON）：
+  `json
+  { "lwj_request_id": "o0k5uhnsg58g" }
+  `
+  | 字段 | 类型 | 必填 | 说明 |
+  |---|---|---|---|
+  | lwj_request_id | string | 是 | video-submit 返回的任务 ID |
+- 响应格式（四种状态）：
+  `json
+  {
+    "code": 0,
+    "msg": "ok",
+    "data": {
+      "lwj_status": "Succeed",
+      "lwj_video_url": "https://s3.siliconflow.cn/temporary/...mp4?X-Amz-...",
+      "lwj_cover_url": "",
+      "lwj_inference_seconds": null,
+      "lwj_request_id": "o0k5uhnsg58g"
+    }
+  }
+  `
+  **四种 lwj_status 值**：
+  - `InQueue` — 排队中
+  - `InProgress` — 生成中（平均 15-90 秒）
+  - `Succeed` — 成功，lwj_video_url 有值
+  - `Failed` — 失败
+- 修改时间：2026-11-30
