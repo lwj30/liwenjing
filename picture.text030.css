@@ -1,0 +1,65 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    width: 100%;
+    border: none;
+}
+
+.container {
+    width: 1200px;
+    margin: 40px auto;
+}
+
+h2 {
+    margin: 20px 0;
+    font-size: 22px;
+}
+
+/* 两种布局共用的列表基础 */
+.list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.list li {
+    width: 150px;
+}
+
+/* 上图下文：a 只包住图片，p 在 a 外面 */
+.list-bottom-text li a {
+    display: block;
+}
+
+.list-bottom-text p {
+    text-align: center;
+    margin-top: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+/* 图上文字：a 做 relative 容器，p 绝对定位叠在图片底部 */
+.list-overlay-text li a {
+    position: relative;
+    display: block;
+}
+
+.list-overlay-text p {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 6px 0;
+    text-align: center;
+    color: #fff;
+    font-size: 14px;
+    letter-spacing: 2px;
+    background-color: rgba(0, 0, 0, 0.45);
+}
