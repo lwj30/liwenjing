@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520">
+  <defs>
+    <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a5563"/>
+      <stop offset="1" stop-color="#1d232b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="520" fill="url(#room)"/>
+
+  <g fill="#93a6b6" opacity="0.45">
+    <rect x="330" y="42" width="230" height="250"/>
+  </g>
+  <g stroke="#2c3742" stroke-width="6">
+    <path d="M445 42v250M330 167h230"/>
+  </g>
+
+  <g>
+    <ellipse cx="252" cy="196" rx="66" ry="78" fill="#17181c"/>
+    <ellipse cx="252" cy="212" rx="46" ry="54" fill="#e9c4a6"/>
+    <path d="M206 176q46-40 92 0l-8-26q-38-22-76 0z" fill="#17181c"/>
+    <ellipse cx="234" cy="208" rx="5" ry="6" fill="#3d2b22"/>
+    <ellipse cx="270" cy="208" rx="5" ry="6" fill="#3d2b22"/>
+    <path d="M240 240q12 8 24 0" fill="none" stroke="#b98873" stroke-width="4" stroke-linecap="round"/>
+    <path d="M170 300q82-40 164 0l14 76H156z" fill="#26313d"/>
+    <path d="M236 300l16 34 16-34" fill="none" stroke="#f2f2f2" stroke-width="6"/>
+  </g>
+
+  <rect x="0" y="352" width="600" height="168" fill="#12171c"/>
+  <rect x="0" y="352" width="600" height="12" fill="#39434e"/>
+
+  <g>
+    <ellipse cx="300" cy="356" rx="9" ry="7" fill="#0c1014"/>
+    <path d="M300 356v-24" stroke="#0c1014" stroke-width="4"/>
+    <path d="M330 372h70l-14 24h-56z" fill="#e8e8e4"/>
+  </g>
+
+  <rect x="36" y="356" width="128" height="54" fill="#f3f3ee"/>
+  <text x="100" y="394" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="700" letter-spacing="2" fill="#20242a">JAPAN</text>
+</svg>
