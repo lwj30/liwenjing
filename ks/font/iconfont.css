@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "iconfont";
+  src: url("iconfont.woff2") format("woff2"),
+       url("iconfont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+.iconfont {
+  font-family: "iconfont" !important;
+  display: inline-block;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-home::before {
+  content: "\f02dc";
+}
+
+.icon-discover::before {
+  content: "\f018b";
+}
+
+.icon-message::before {
+  content: "\f0369";
+}
+
+.icon-user::before {
+  content: "\f0004";
+}

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 930">
+  <defs>
+    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9142f"/>
+      <stop offset="0.55" stop-color="#a50f26"/>
+      <stop offset="1" stop-color="#750818"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="930" fill="url(#red)"/>
+  <rect x="16" y="16" width="568" height="898" fill="none" stroke="#f3c9a0" stroke-opacity="0.45" stroke-width="2"/>
+
+  <g font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle">
+    <text x="300" y="132" font-size="46" font-weight="700" fill="#ffffff">2027年男兵征集启动</text>
+    <text x="300" y="228" font-size="52" font-weight="700" fill="#ffd766">今天开始报名！</text>
+  </g>
+  <path d="M150 268h300" stroke="#f3c9a0" stroke-width="2" opacity="0.6"/>
+
+  <g font-family="Microsoft YaHei,PingFang SC,sans-serif" text-anchor="middle" fill="#ffe9e9">
+    <text x="300" y="336" font-size="25">2027年中国征兵网（男兵）</text>
+    <text x="300" y="386" font-size="25">网上登记报名于</text>
+    <text x="300" y="446" font-size="30" font-weight="700" fill="#ffffff">2026年12月1日开始</text>
+    <text x="300" y="512" font-size="25">全国广大适龄男青年可登录</text>
+    <text x="300" y="566" font-size="30" font-weight="700" fill="#ffd766">中国征兵网</text>
+    <text x="300" y="626" font-size="25">进行兵役登记和应征报名</text>
+    <text x="300" y="676" font-size="25">之后根据兵役机关安排</text>
+  </g>
+
+  <g opacity="0.3">
+    <circle cx="92" cy="800" r="34" fill="none" stroke="#ffd766" stroke-width="3"/>
+    <circle cx="508" cy="790" r="26" fill="none" stroke="#ffd766" stroke-width="3"/>
+    <path d="M60 860h140M400 862h150" stroke="#ffd766" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

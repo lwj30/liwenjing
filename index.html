@@ -1,12 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=picture.text030.html">
-    <title>重定向中...</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>李汶静 · 高级网页设计 I 作品集</title>
+  <style>
+    :root {
+      --ink: #1d1f22;
+      --muted: #7b8090;
+      --line: #e8e9ee;
+      --accent: #ff2d55;
+      --paper: #f7f7f9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.6 "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+
+    .head { margin-bottom: 34px; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .head h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .head p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(20, 24, 40, 0.05);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(20, 24, 40, 0.1);
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #eceef3;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .thumb img { transform: scale(1.03); }
+
+    .badge {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 4px 9px;
+      border-radius: 99px;
+      background: rgba(20, 22, 30, 0.72);
+      color: #fff;
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+    }
+
+    .body {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 18px 20px 20px;
+    }
+
+    .body h2 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .body p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tags span {
+      padding: 3px 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #fafafc;
+      color: #666c7a;
+      font-size: 11px;
+    }
+
+    .enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 6px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .enter::after { content: "→"; transition: transform 0.2s ease; }
+    .card:hover .enter::after { transform: translateX(4px); }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: #9aa0ad;
+      font-size: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .wrap { padding: 36px 16px 56px; }
+      .head h1 { font-size: 28px; }
+    }
+  </style>
 </head>
 <body>
-    <p>正在跳转到 <a href="picture.text030.html">picture.text030.html</a>...</p>
-    <script>location.href = 'picture.text030.html';</script>
+  <div class="wrap">
+    <header class="head">
+      <p class="eyebrow">Portfolio · 2026</p>
+      <h1>李汶静 · 高级网页设计 I 作品集</h1>
+      <p>24001011030 · 大连东软信息学院 · 网页元素设计实验与三级项目成果</p>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="ks/index.html">
+        <span class="thumb">
+          <img src="covers/ks-home.png" alt="快手关注频道首页截图">
+          <span class="badge">三级项目</span>
+        </span>
+        <div class="body">
+          <h2>快手 · 关注频道首页</h2>
+          <p>移动端 480px 布局：频道 tab 导航、常看的人浮层、双列瀑布流卡片与底部 tab 栏。</p>
+          <div class="tags"><span>导航 Tab</span><span>瀑布流列表</span><span>底部 Tab</span></div>
+          <span class="enter">打开项目</span>
+        </div>
+      </a>
+
+      <a class="card" href="picture.text030.html">
+        <span class="thumb">
+          <img src="covers/elements.png" alt="上图下文与图上文字效果截图">
+          <span class="badge">网页元素设计</span>
+        </span>
+        <div class="body">
+          <h2>网页元素设计 · 上图下文 / 图上文字</h2>
+          <p>同一个列表的两种图文排布：图片在上文字在下，以及文字以半透明底色叠加在图片之上。</p>
+          <div class="tags"><span>上图下文</span><span>图上文字</span><span>Flex 布局</span></div>
+          <span class="enter">打开项目</span>
+        </div>
+      </a>
+    </main>
+
+    <footer>© 2026 李汶静 · 高级网页设计 I 课程作业</footer>
+  </div>
 </body>
 </html>
