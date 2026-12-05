@@ -7,9 +7,8 @@ const lwj_cors = require('cors');
 require('dotenv').config({ path: lwj_path.join(__dirname, '.env') });
 
 const lwj_app = lwj_express();
-const lwj_PORT = process.env.PORT || 8030;
-
-// Render 云端从 process.env.PORT 读取；本地 fallback 到 8030
+// 端口固定为 8030（学号后三位），按 AGENTS.md 与实验指导书约定
+const lwj_PORT = 8030;
 const lwj_corsOrigin = process.env.CORS_ORIGIN
   ? process.env.CORS_ORIGIN.split(',').map(s => s.trim())
   : '*';
