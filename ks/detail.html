@@ -1,3 +1,106 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>作品详情 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="detail"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a href="category.html">发现</a><a href="message.html">消息</a><a href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a class="li-icon-btn" href="search.html" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></a><a href="profile.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人主页"></a></div></header><main class="li-page" data-detail></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：detail.html 内容页面（三级页面）· 视频详情 + 评论区
+  说明：数据由 data/detail.json、data/comments.json 通过 fetch 渲染
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容详情 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="li_page--detail">
+  <div class="li_detail">
+
+    <!-- ===================== 视频播放区 ===================== -->
+    <section class="li_detail_video">
+      <img id="liDetailCover" src="img/cover-ally.jpg" alt="视频封面">
+      <div class="li_detail_mask"></div>
+
+      <header class="li_detail_top">
+        <a href="index.html" aria-label="返回">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+        </a>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.6" fill="#fff" stroke="none" />
+          <circle cx="12" cy="12" r="1.6" fill="#fff" stroke="none" />
+          <circle cx="19" cy="12" r="1.6" fill="#fff" stroke="none" />
+        </svg>
+      </header>
+
+      <!-- 右侧互动栏 -->
+      <aside class="li_rail">
+        <div class="li_rail_avatar">
+          <img id="liRailAvatar" src="img/avatar-1.svg" alt="作者头像">
+          <button class="li_rail_follow" id="liBtnFollow" type="button" aria-label="关注作者">+</button>
+        </div>
+
+        <button class="li_rail_btn" id="liBtnLike" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" />
+          </svg>
+          <span id="liLikeCount">1.4万</span>
+        </button>
+
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3.5c-4.9 0-8.5 3.4-8.5 7.6 0 2.3 1.1 4.3 3 5.7l-.8 3.9 4.3-2.2c.6.1 1.3.2 2 .2 4.9 0 8.5-3.4 8.5-7.6S16.9 3.5 12 3.5Z" />
+          </svg>
+          <span id="liCommentCount">286</span>
+        </button>
+
+        <button class="li_rail_btn" id="liBtnFav" type="button">
+          <svg class="li_rail_star" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9Z" />
+          </svg>
+          <span id="liFavCount">1024</span>
+        </button>
+
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 12v7h16v-7" />
+            <path d="M12 16V4M7.5 8.5 12 4l4.5 4.5" />
+          </svg>
+          <span id="liShareCount">356</span>
+        </button>
+      </aside>
+
+      <!-- 底部文案 -->
+      <div class="li_detail_caption">
+        <p class="li_detail_author" id="liDetailAuthor">@Ally(分享版)</p>
+        <p class="li_detail_text" id="liDetailText">「ally看自己恋综被气到了」姐妹我今天我看第三期</p>
+        <p class="li_detail_music">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" /><circle cx="6.5" cy="18" r="2.5" /></svg>
+          <span id="liDetailMusic">原声 - Ally(分享版)</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 评论区 ===================== -->
+    <section class="li_comments">
+      <div class="li_comments_head">
+        <strong>评论 <span id="liCommentTotal">286</span></strong>
+        <span>按热度排序 ▾</span>
+      </div>
+      <ul id="liCommentList"></ul>
+    </section>
+
+    <!-- 底部评论输入栏（静态） -->
+    <form class="li_comment_bar" onsubmit="return false">
+      <span class="li_comment_input">说点什么...</span>
+      <div class="li_comment_icons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.8c4.5 0 8-3.2 8-7.2s-3.5-7.2-8-7.2-8 3.2-8 7.2" /><path d="M8.4 18.4 5 20l1-3.6" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" /></svg>
+      </div>
+    </form>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

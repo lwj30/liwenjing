@@ -1,0 +1,74 @@
+{
+  "stats": {
+    "total": 128,
+    "pending": 6,
+    "plays": "52.6万",
+    "fans": "2.3万"
+  },
+  "list": [
+    {
+      "id": 1,
+      "cover": "img/cover-ally.jpg",
+      "title": "「ally看自己恋综被气到了」姐妹我今天我看第三期",
+      "author": "Ally(分享版)",
+      "time": "2026-11-28 14:10",
+      "status": "pass"
+    },
+    {
+      "id": 2,
+      "cover": "img/u-01.jpg",
+      "title": "提车日记｜今天把新车开回家",
+      "author": "静丫头",
+      "time": "2026-11-29 18:22",
+      "status": "wait"
+    },
+    {
+      "id": 3,
+      "cover": "img/cover-costume.jpg",
+      "title": "那个占据我身体10年的穿越女",
+      "author": "半包薯条娱乐站",
+      "time": "2026-11-30 09:05",
+      "status": "pass"
+    },
+    {
+      "id": 4,
+      "cover": "img/u-13.jpg",
+      "title": "生活小妙招：橙子加蜡烛",
+      "author": "阿汶",
+      "time": "2026-12-01 10:40",
+      "status": "wait"
+    },
+    {
+      "id": 5,
+      "cover": "img/u-11.jpg",
+      "title": "猫猫：对不起我的事以后少干",
+      "author": "密奥APP",
+      "time": "2026-12-02 16:18",
+      "status": "pass"
+    },
+    {
+      "id": 6,
+      "cover": "img/u-04.jpg",
+      "title": "街拍｜路边的黑色轿跑",
+      "author": "小鹿同学",
+      "time": "2026-12-03 20:33",
+      "status": "down"
+    },
+    {
+      "id": 7,
+      "cover": "img/u-15.jpg",
+      "title": "手工木雕，细节太治愈了",
+      "author": "半包薯条娱乐站",
+      "time": "2026-12-04 07:12",
+      "status": "pass"
+    },
+    {
+      "id": 8,
+      "cover": "img/u-03.jpg",
+      "title": "商业街的傍晚，人间烟火气",
+      "author": "小鹿同学",
+      "time": "2026-12-05 11:26",
+      "status": "wait"
+    }
+  ]
+}

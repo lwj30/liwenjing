@@ -2,538 +2,17 @@
 <!-- ============================================================
   项目：快手 APP 页面仿写（高级网页设计 I 期末题）
   作者：24001011030 李汶静
-  页面：首页（发现频道 · 双列瀑布流）静态视觉还原
-  说明：原生 HTML5 + 原生 CSS，单文件原型，无 JavaScript、无动画、
-        无第三方库；图片均为本地内联 SVG 占位图，不使用网络资源。
-  命名：布局选择器统一使用姓名拼音前缀 li_（.li_main / .li_nav / .li_card ...）
+  页面：index.html 网站首页（一级页面）· 发现频道双列瀑布流
+  说明：原生 HTML5 + 原生 CSS，数据由 data/feed.json 通过 fetch 渲染
 ============================================================ -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>首页 - 快手 · 24001011030 李汶静</title>
-  <style>
-    /* ==========================================================
-       一、全局公共 CSS 重置样式
-    ========================================================== */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html,
-    body {
-      width: 100%;
-    }
-
-    body {
-      background: #dfe1e4;
-      color: #16181c;
-      font: 14px/1.5 "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    ul,
-    ol {
-      list-style: none;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    img,
-    svg {
-      display: block;
-    }
-
-    button {
-      font: inherit;
-      color: inherit;
-      background: none;
-      border: 0;
-      cursor: default;
-    }
-
-    /* 仅供屏幕阅读器的标题 */
-    .li_sr {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
-    /* ==========================================================
-       二、手机屏幕容器（480px 视口）
-    ========================================================== */
-    .li_app {
-      position: relative;
-      max-width: 480px;
-      min-height: 100vh;
-      margin: 0 auto;
-      background: #f1f2f3;
-      box-shadow: 0 0 30px rgba(0, 0, 0, 0.18);
-      overflow: hidden;
-    }
-
-    /* ==========================================================
-       三、顶部系统状态栏
-    ========================================================== */
-    .li_statusbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 32px;
-      padding: 0 14px;
-      background: #000;
-      color: #fff;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .li_status_left,
-    .li_status_right {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .li_status_dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-    }
-
-    .li_status_dot--wechat { background: #4dbb4d; }
-    .li_status_dot--mail   { background: #ff5a4e; }
-    .li_status_dot--short  { background: #2b2b2b; border: 1px solid #555; }
-
-    .li_status_right svg {
-      height: 12px;
-      width: auto;
-    }
-
-    .li_status_5g {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .li_status_battery {
-      display: flex;
-      align-items: center;
-    }
-
-    .li_status_battery span {
-      min-width: 30px;
-      padding: 1px 4px;
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 14px;
-      text-align: center;
-      color: #ffd04c;
-    }
-
-    .li_status_battery i {
-      width: 2px;
-      height: 6px;
-      margin-left: 1px;
-      border-radius: 0 1px 1px 0;
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    /* ==========================================================
-       四、顶部频道导航栏
-    ========================================================== */
-    .li_nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      height: 50px;
-      padding: 0 12px;
-      background: #fff;
-    }
-
-    .li_menu {
-      position: relative;
-      flex: none;
-      width: 26px;
-      height: 26px;
-      margin-right: 16px;
-    }
-
-    .li_menu svg {
-      width: 22px;
-      height: 22px;
-      stroke: #16181c;
-      stroke-width: 2;
-      stroke-linecap: round;
-      fill: none;
-    }
-
-    .li_menu_badge {
-      position: absolute;
-      top: -4px;
-      right: -7px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border: 2px solid #fff;
-      border-radius: 9px;
-      background: #ff2d4d;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      line-height: 12px;
-      text-align: center;
-    }
-
-    .li_tabs {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      min-width: 0;
-    }
-
-    .li_tab {
-      flex: none;
-      margin-right: 21px;
-      font-size: 16px;
-      color: #16181c;
-      white-space: nowrap;
-    }
-
-    .li_tab--active {
-      position: relative;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .li_tab--active::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: -7px;
-      width: 30px;
-      height: 3px;
-      border-radius: 2px;
-      background: #16181c;
-      transform: translateX(-50%);
-    }
-
-    .li_nav_icon {
-      flex: none;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-left: 10px;
-    }
-
-    .li_nav_icon svg {
-      width: 20px;
-      height: 20px;
-      stroke: #16181c;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    /* ==========================================================
-       五、信息流区域（双列瀑布流 = 一左一右典型模块）
-    ========================================================== */
-    .li_main {
-      min-height: calc(100vh - 82px);
-    }
-
-    .li_feed {
-      position: relative;
-      display: flex;
-      gap: 8px;
-      padding: 24px 8px 46px;
-    }
-
-    .li_col {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* 浮动红包活动组件（悬浮于信息流左侧） */
-    .li_float {
-      position: absolute;
-      left: 8px;
-      top: 118px;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .li_float_close {
-      display: grid;
-      place-items: center;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      color: #7a7a7a;
-      font-size: 11px;
-      line-height: 1;
-    }
-
-    .li_float_packet {
-      width: 32px;
-      height: 32px;
-      margin: 4px 0 0 26px;
-      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
-    }
-
-    /* ---------- 卡片公共结构（上图下文典型模块） ---------- */
-    .li_card {
-      overflow: hidden;
-      border-radius: 10px;
-      background: #fff;
-    }
-
-    .li_cover {
-      position: relative;
-      aspect-ratio: 224 / 370;
-      background: #e5e2dc;
-    }
-
-    .li_cover img,
-    .li_cover svg {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .li_cover--tall {
-      aspect-ratio: 224 / 470;
-    }
-
-    /* 封面字幕（图上文字） */
-    .li_subtitle {
-      position: absolute;
-      right: 10px;
-      left: 10px;
-      color: #fff;
-      font-weight: 700;
-      text-shadow:
-        1px 1px 0 #1c1c1c,
-        -1px 1px 0 #1c1c1c,
-        1px -1px 0 #1c1c1c,
-        -1px -1px 0 #1c1c1c,
-        0 2px 5px rgba(0, 0, 0, 0.55);
-    }
-
-    .li_subtitle--mid {
-      top: 51%;
-      font-size: 15px;
-      line-height: 22px;
-    }
-
-    .li_subtitle--low {
-      bottom: 11%;
-      font-size: 17px;
-      line-height: 24px;
-    }
-
-    .li_subtitle_cyan {
-      color: #56e3f2;
-    }
-
-    /* ---------- 卡片底部作者行（左图右文典型模块） ---------- */
-    .li_author {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 9px 8px;
-    }
-
-    .li_author_avatar {
-      flex: none;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      overflow: hidden;
-    }
-
-    .li_author_avatar svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .li_author_name {
-      flex: 1;
-      min-width: 0;
-      overflow: hidden;
-      font-size: 13px;
-      color: #2a2a2a;
-      white-space: nowrap;
-      text-overflow: ellipsis;
-    }
-
-    .li_author_ops {
-      flex: none;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: #8c8c8c;
-      font-size: 12px;
-    }
-
-    .li_author_ops svg {
-      width: 16px;
-      height: 16px;
-      stroke: #9b9b9b;
-      stroke-width: 1.7;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      fill: none;
-    }
-
-    .li_author_op {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-    }
-
-    /* ---------- 绿色文字引用卡（纯文字卡片） ---------- */
-    .li_quote {
-      display: flex;
-      flex-direction: column;
-      min-height: 296px;
-      padding: 18px 22px 14px;
-      border-radius: 10px;
-      background: #e2efcf;
-    }
-
-    .li_quote_mark {
-      font: 700 46px/0.9 Georgia, "Times New Roman", serif;
-      color: #3f7a46;
-    }
-
-    .li_quote_text {
-      margin-top: 16px;
-      font-size: 16px;
-      line-height: 30px;
-      font-weight: 600;
-      color: #33603a;
-    }
-
-    .li_mark_pink {
-      padding: 0 2px;
-      border-radius: 2px;
-      background: #f6bcd4;
-      color: inherit;
-    }
-
-    .li_mark_purple {
-      padding: 0 2px;
-      border-radius: 2px;
-      background: #cdb9ef;
-      color: inherit;
-    }
-
-    .li_quote_dash {
-      margin-top: auto;
-      padding-top: 12px;
-      color: #7fae85;
-      font-size: 16px;
-      font-weight: 700;
-      text-align: right;
-    }
-
-    /* ---------- 文字预览卡 ---------- */
-    .li_textbody {
-      padding: 12px 12px 6px;
-      font-size: 15px;
-      line-height: 24px;
-      color: #1b1b1b;
-    }
-
-    /* ==========================================================
-       六、底部标签栏（fixed 悬浮 + 中央发布按钮）
-    ========================================================== */
-    .li_tabbar {
-      position: fixed;
-      left: 50%;
-      bottom: 0;
-      z-index: 30;
-      width: min(480px, 100%);
-      background: #fff;
-      transform: translateX(-50%);
-    }
-
-    .li_tabbar_row {
-      display: flex;
-      align-items: center;
-      height: 56px;
-      border-top: 1px solid #efefef;
-    }
-
-    .li_tabbar_item {
-      flex: 1;
-      font-size: 15px;
-      color: #16181c;
-      text-align: center;
-    }
-
-    .li_tabbar_publish {
-      position: relative;
-      flex: 1;
-      height: 100%;
-    }
-
-    .li_publish_btn {
-      position: absolute;
-      left: 50%;
-      top: -15px;
-      display: grid;
-      place-items: center;
-      width: 48px;
-      height: 48px;
-      border: 2px solid #16181c;
-      border-radius: 50%;
-      background: #fff;
-      box-shadow: 0 0 0 7px #fff;
-      transform: translateX(-50%);
-    }
-
-    .li_publish_btn svg {
-      width: 20px;
-      height: 20px;
-      stroke: #16181c;
-      stroke-width: 2.2;
-      stroke-linecap: round;
-    }
-
-    .li_indicator {
-      height: 14px;
-      background: #fff;
-    }
-
-    .li_indicator::after {
-      content: "";
-      display: block;
-      width: 120px;
-      height: 5px;
-      margin: 0 auto;
-      border-radius: 3px;
-      background: #111;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body data-page="home">
   <div class="li_app">
 
     <!-- ===================== 系统状态栏 ===================== -->
@@ -545,16 +24,13 @@
         <span class="li_status_dot li_status_dot--short"></span>
       </div>
       <div class="li_status_right">
-        <!-- 静音图标 -->
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
           <path d="M6 9h4l5-4v14l-5-4H6z" />
           <path d="M19 5 5 19" />
         </svg>
-        <!-- 蓝牙图标 -->
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 7.5 17 16.5 12 21V3l5 4.5L7 16.5" />
         </svg>
-        <!-- 信号强度图标 -->
         <svg viewBox="0 0 24 20" fill="#fff">
           <rect x="2" y="13" width="3.4" height="5" rx="0.8" />
           <rect x="7.6" y="9" width="3.4" height="9" rx="0.8" />
@@ -575,26 +51,25 @@
         <span class="li_menu_badge">2</span>
       </button>
 
-      <!-- 频道 Tab：商城 / 关注 / 发现（当前）/ 同城 / 热门 -->
       <nav class="li_tabs" aria-label="频道切换">
-        <span class="li_tab">商城</span>
-        <span class="li_tab">关注</span>
-        <span class="li_tab li_tab--active">发现</span>
-        <span class="li_tab">同城</span>
-        <span class="li_tab">热门</span>
+        <a class="li_tab" href="shop.html">商城</a>
+        <a class="li_tab" href="follow.html">关注</a>
+        <a class="li_tab li_tab--active" href="index.html">发现</a>
+        <a class="li_tab" href="category.html">同城</a>
+        <a class="li_tab" href="hot.html">热门</a>
       </nav>
 
       <div class="li_nav_icon">
-        <!-- 静音喇叭图标 -->
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
           <path d="M16.5 9.5 21 14M21 9.5 16.5 14" />
         </svg>
-        <!-- 搜索图标 -->
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <circle cx="10.8" cy="10.8" r="6.6" />
-          <path d="m15.8 15.8 4.4 4.4" />
-        </svg>
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6" />
+            <path d="m15.8 15.8 4.4 4.4" />
+          </svg>
+        </a>
       </div>
     </header>
 
@@ -603,11 +78,9 @@
       <h1 class="li_sr">快手发现频道推荐信息流</h1>
 
       <section class="li_feed">
-
         <!-- 浮动红包活动组件 -->
         <div class="li_float">
           <span class="li_float_close">×</span>
-          <!-- 红包图标 -->
           <svg class="li_float_packet" viewBox="0 0 40 40" aria-hidden="true">
             <circle cx="20" cy="20" r="19" fill="#ff4443" stroke="#e23630" stroke-width="1.5" />
             <path d="M4 15h32v10H4z" fill="#ffd98e" opacity="0.95" />
@@ -616,139 +89,34 @@
           </svg>
         </div>
 
-        <!-- ============ 左列（一左一右模块 · 左） ============ -->
-        <div class="li_col">
-          <!-- 视频卡片 1：上图下文（封面在上，作者信息在下） -->
-          <article class="li_card">
-            <figure class="li_cover">
-              <!-- 封面：暖色厨房内的白衣长发女生（裁剪自参考素材的干净照片区域） -->
-              <img src="img/cover-ally.jpg" alt="视频封面：白衣长发女生">
-              <!-- 封面字幕（图上文字） -->
-              <figcaption class="li_subtitle li_subtitle--mid">「ally看自己恋综被气到了」</figcaption>
-              <p class="li_subtitle li_subtitle--low">姐妹我今天我看<span class="li_subtitle_cyan">第三期</span></p>
-            </figure>
-            <!-- 作者行：左图右文 -->
-            <div class="li_author">
-              <span class="li_author_avatar">
-                <svg viewBox="0 0 40 40" role="img" aria-label="Ally 头像占位图">
-                  <rect width="40" height="40" fill="#efe7dc" />
-                  <circle cx="20" cy="16" r="8" fill="#ecc7a5" />
-                  <path d="M8 40 Q10 26 20 25 Q30 26 32 40 Z" fill="#5b4330" />
-                </svg>
-              </span>
-              <span class="li_author_name">Ally(分享版)</span>
-              <span class="li_author_ops">
-                <span class="li_author_op">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" />
-                  </svg>
-                  1.4万
-                </span>
-              </span>
-            </div>
-          </article>
+        <!-- 左列：由 js/home.js 从 data/feed.json 渲染 -->
+        <div class="li_col" id="liFeedLeft"></div>
 
-          <!-- 文字卡片：绿色引用卡（纯文字内容） -->
-          <article class="li_quote">
-            <span class="li_quote_mark">“</span>
-            <p class="li_quote_text">一开始追的很起劲，喜欢飞雪，马萌，<mark class="li_mark_pink">纯稚</mark>，但最近看到很多<mark class="li_mark_purple">有争议的贴子</mark>，我就想停下来了，等更的差不多了再看吧。</p>
-            <span class="li_quote_dash">—</span>
-          </article>
-
-          <!-- 文字卡片：正文预览 + 作者行 -->
-          <article class="li_card">
-            <p class="li_textbody">一开始追的很起劲，喜欢飞雪，马萌，纯稚，但最近...</p>
-            <div class="li_author">
-              <span class="li_author_avatar">
-                <svg viewBox="0 0 40 40" role="img" aria-label="蓝花楹心有所问头像占位图">
-                  <rect width="40" height="40" fill="#d9cfe8" />
-                  <circle cx="14" cy="14" r="4" fill="#9b7fc7" />
-                  <circle cx="26" cy="11" r="4" fill="#b39ddb" />
-                  <circle cx="31" cy="22" r="4" fill="#9b7fc7" />
-                  <circle cx="20" cy="20" r="8" fill="#ecc7a5" />
-                  <path d="M9 40 Q11 28 20 27 Q29 28 31 40 Z" fill="#6d5b8e" />
-                </svg>
-              </span>
-              <span class="li_author_name">蓝花楹心有所问</span>
-              <span class="li_author_ops">
-                <span class="li_author_op">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" />
-                  </svg>
-                </span>
-                <span class="li_author_op">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 3.5c-4.9 0-8.5 3.2-8.5 7.4 0 2.3 1.1 4.3 3 5.7l-.8 3.9 4.3-2.2c.6.1 1.3.2 2 .2 4.9 0 8.5-3.2 8.5-7.6S16.9 3.5 12 3.5Z" />
-                  </svg>
-                </span>
-              </span>
-            </div>
-          </article>
-        </div>
-
-        <!-- ============ 右列（一左一右模块 · 右） ============ -->
-        <div class="li_col">
-          <!-- 视频卡片 2：上图下文 -->
-          <article class="li_card">
-            <figure class="li_cover">
-              <!-- 封面：古装穿越剧画面（裁剪自参考素材的干净照片区域） -->
-              <img src="img/cover-costume.jpg" alt="视频封面：粉色古装女子">
-              <!-- 封面字幕（图上文字） -->
-              <figcaption class="li_subtitle li_subtitle--mid">那个占据我身体10年的穿越女</figcaption>
-            </figure>
-            <!-- 作者行：左图右文 -->
-            <div class="li_author">
-              <span class="li_author_avatar">
-                <svg viewBox="0 0 40 40" role="img" aria-label="半包薯条娱乐站头像占位图">
-                  <rect width="40" height="40" fill="#ffffff" />
-                  <path d="M8 30 Q8 14 20 14 Q32 14 32 30 Z" fill="#e23a2e" />
-                  <rect x="14" y="16" width="3" height="12" rx="1.5" fill="#ffd04c" />
-                  <rect x="18.5" y="13" width="3" height="15" rx="1.5" fill="#ffd04c" />
-                  <rect x="23" y="16" width="3" height="12" rx="1.5" fill="#ffd04c" />
-                </svg>
-              </span>
-              <span class="li_author_name">半包薯条娱乐...</span>
-              <span class="li_author_ops">
-                <span class="li_author_op">
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" />
-                  </svg>
-                  1.0万
-                </span>
-              </span>
-            </div>
-          </article>
-
-          <!-- 视频卡片 4：长封面（延伸至屏幕底部被裁切） -->
-          <article class="li_card">
-            <figure class="li_cover li_cover--tall">
-              <!-- 封面：客厅内的灰蓝色连衣裙女生（裁剪自参考素材的干净照片区域） -->
-              <img src="img/cover-dance.jpg" alt="视频封面：灰蓝色连衣裙女生">
-            </figure>
-          </article>
-        </div>
-
+        <!-- 右列：由 js/home.js 从 data/feed.json 渲染 -->
+        <div class="li_col" id="liFeedRight"></div>
       </section>
     </main>
 
     <!-- ===================== 底部标签栏 ===================== -->
     <footer class="li_tabbar">
       <div class="li_tabbar_row">
-        <span class="li_tabbar_item">首页</span>
-        <span class="li_tabbar_item">精选</span>
+        <a class="li_tabbar_item li_tabbar_item--active" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
         <span class="li_tabbar_publish">
           <span class="li_publish_btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 5v14M5 12h14" />
-            </svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
           </span>
         </span>
-        <span class="li_tabbar_item">消息</span>
-        <span class="li_tabbar_item">我</span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
       </div>
       <div class="li_indicator"></div>
     </footer>
 
   </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

@@ -1,3 +1,59 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>搜索 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="search"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a href="category.html">发现</a><a href="message.html">消息</a><a href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a href="profile.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人主页"></a></div></header><main class="li-page"><div class="li-heading"><div><div class="li-eyebrow">SEARCH</div><h1>找点新灵感</h1><p data-result-count>为你推荐</p></div></div><form class="li-searchbar" data-search-form><input class="li-input" type="search" placeholder="搜索作品、创作者或分类" aria-label="搜索"><button class="li-button" type="submit">搜索</button></form><section class="li-grid li-section" data-works></section></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：search.html 搜索页 · 热门搜索 + 实时过滤
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search">
+  <div class="li_app li_app--plain">
+
+    <!-- ===================== 搜索栏 ===================== -->
+    <header class="li_search_head">
+      <label class="li_search_box">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.6" />
+          <path d="m15.8 15.8 4.4 4.4" />
+        </svg>
+        <input id="liSearchInput" type="search" placeholder="搜索你感兴趣的内容" autocomplete="off">
+      </label>
+      <a class="li_search_cancel" href="index.html">取消</a>
+    </header>
+
+    <!-- ===================== 默认内容：热门 / 历史 ===================== -->
+    <main id="liSearchDefault">
+      <section class="li_search_section">
+        <h2>热门搜索</h2>
+        <div class="li_chips" id="liHotChips"></div>
+      </section>
+
+      <section class="li_search_section">
+        <h2>搜索历史 <span>清空</span></h2>
+        <div class="li_chips" id="liHistoryChips"></div>
+      </section>
+    </main>
+
+    <!-- ===================== 搜索结果 ===================== -->
+    <ul class="li_search_results" id="liSearchResults" hidden></ul>
+
+    <div class="li_empty" id="liSearchEmpty" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="10.5" cy="10.5" r="6.5" />
+        <path d="m15.5 15.5 4.5 4.5M8 10.5h5" />
+      </svg>
+      <p>没有找到相关内容，换个关键词试试</p>
+    </div>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/search.js"></script>
+</body>
+</html>

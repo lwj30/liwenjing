@@ -1,0 +1,85 @@
+{
+  "categories": ["推荐", "直播精选", "女装", "百货", "食品", "生鲜"],
+  "list": [
+    {
+      "id": 1,
+      "image": "img/goods-01.jpg",
+      "brand": "全净大师",
+      "benefit": "超级爆品",
+      "cut": "直降6.1元",
+      "price": "0.01",
+      "origin": "6.2",
+      "sold": "1.9万"
+    },
+    {
+      "id": 2,
+      "image": "img/goods-02.jpg",
+      "brand": "心相印茶语丝享系列",
+      "benefit": "官方授权",
+      "cut": "到手共2包",
+      "price": "0.01",
+      "origin": "3.0",
+      "sold": "2.4万"
+    },
+    {
+      "id": 3,
+      "image": "img/goods-03.jpg",
+      "brand": "望旧乡",
+      "benefit": "超级爆品",
+      "cut": "直降2.9元",
+      "price": "0.01",
+      "origin": "3.0",
+      "sold": "2.4万"
+    },
+    {
+      "id": 4,
+      "image": "img/goods-04.jpg",
+      "brand": "优+家居",
+      "benefit": "居家好物",
+      "cut": "一拉即收",
+      "price": "0.01",
+      "origin": "9.9",
+      "sold": "8600"
+    },
+    {
+      "id": 5,
+      "image": "img/goods-05.jpg",
+      "brand": "欧润哲",
+      "benefit": "立体防滑",
+      "cut": "10个装",
+      "price": "0.01",
+      "origin": "10.8",
+      "sold": "6200"
+    },
+    {
+      "id": 6,
+      "image": "img/goods-06.jpg",
+      "brand": "快手小店",
+      "benefit": "新人专享",
+      "cut": "不撸白不撸",
+      "price": "0.01",
+      "origin": "20.0",
+      "sold": "3200"
+    },
+    {
+      "id": 7,
+      "image": "img/u-13.jpg",
+      "brand": "暖居手作",
+      "benefit": "手工香薰",
+      "cut": "买二送一",
+      "price": "19.9",
+      "origin": "39.9",
+      "sold": "5300"
+    },
+    {
+      "id": 8,
+      "image": "img/u-15.jpg",
+      "brand": "匠心木作",
+      "benefit": "手工木雕",
+      "cut": "限量发售",
+      "price": "89",
+      "origin": "168",
+      "sold": "2100"
+    }
+  ]
+}

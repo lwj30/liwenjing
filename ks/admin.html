@@ -1,3 +1,66 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>创作者中心 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="admin"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a href="category.html">发现</a><a href="message.html">消息</a><a class="li-active" href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a class="li-icon-btn" href="search.html" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></a><a href="profile.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人主页"></a></div></header><main class="li-page"><div class="li-heading"><div><div class="li-eyebrow">CREATOR STUDIO</div><h1>创作者中心</h1><p>查看作品表现，管理内容与账号</p></div><span class="li-pill">本地演示数据</span></div><div class="li-admin"><aside class="li-admin-side"><h2>内容工作台</h2><a class="li-admin-link li-active" href="#li-works">作品管理</a><a class="li-admin-link" href="#li-users">用户管理</a><a class="li-admin-link" href="profile.html">个人主页</a></aside><section class="li-admin-main"><div class="li-eyebrow">OVERVIEW</div><h2 style="margin:4px 0;font-size:20px">账号概览</h2><div class="li-admin-stats"><div class="li-admin-stat"><strong>42</strong><span>累计作品</span></div><div class="li-admin-stat"><strong>12.8万</strong><span>关注者</span></div><div class="li-admin-stat"><strong>923.4万</strong><span>累计获赞</span></div></div><div id="li-works"><div class="li-heading"><div><h2 style="font:600 17px var(--li-sans)">作品管理</h2><p>选择作品可从列表下架</p></div></div><div data-admin-works></div></div><div id="li-users" class="li-section"><h2 style="font:600 17px var(--li-sans)">用户管理</h2><div class="li-admin-row"><strong>林间来信</strong><span>创作者</span><span>正常</span><button data-open-modal>查看</button></div></div></section></div></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：admin.html 后台管理 · 数据看板 + 内容审核
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后台管理 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <div class="li_app li_app--plain">
+
+    <!-- ===================== 管理头部 ===================== -->
+    <header class="li_admin_head">
+      <div>
+        <h1>后台管理</h1>
+        <p>内容审核与数据概览</p>
+      </div>
+      <a class="li_admin_user" href="profile.html">
+        <img src="img/avatar-me.svg" alt="管理员头像">
+        李汶静
+      </a>
+    </header>
+
+    <!-- ===================== 数据看板 ===================== -->
+    <section class="li_admin_stats">
+      <div class="li_admin_stat">
+        <span>作品总数</span>
+        <strong id="liStatTotal">128</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>待审核</span>
+        <strong id="liStatPending">6</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>总播放量</span>
+        <strong id="liStatPlays">52.6万</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>粉丝数</span>
+        <strong id="liStatFans">2.3万</strong>
+      </div>
+    </section>
+
+    <!-- ===================== 状态筛选 ===================== -->
+    <nav class="li_admin_filter" id="liAdminFilter" aria-label="状态筛选">
+      <button class="li_admin_filter--on" type="button" data-status="all">全部</button>
+      <button type="button" data-status="wait">待审核</button>
+      <button type="button" data-status="pass">已发布</button>
+      <button type="button" data-status="down">已下架</button>
+    </nav>
+
+    <!-- ===================== 内容列表 ===================== -->
+    <section class="li_admin_list" id="liAdminList"></section>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

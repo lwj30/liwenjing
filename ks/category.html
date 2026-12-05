@@ -1,3 +1,114 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>栏目 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="category"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a class="li-active" href="category.html">发现</a><a href="message.html">消息</a><a href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a class="li-icon-btn" href="search.html" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></a><a href="profile.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人主页"></a></div></header><main class="li-page"><div class="li-heading"><div><div class="li-eyebrow">CURATED FOR YOU</div><h1>发现新鲜事</h1><p>按兴趣找到你喜欢的创作者与作品</p></div><span class="li-pill">本周精选</span></div><nav class="li-filterbar" data-tabs aria-label="作品分类"></nav><section class="li-grid" data-works aria-live="polite"></section></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：category.html 同城频道（二级栏目）· 城市 + 子分类网格
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>同城 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="category">
+  <div class="li_app">
+
+    <header class="li_nav">
+      <button class="li_menu" type="button" aria-label="侧边菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+        </svg>
+        <span class="li_menu_badge">2</span>
+      </button>
+
+      <nav class="li_tabs" aria-label="频道切换">
+        <a class="li_tab" href="shop.html">商城</a>
+        <a class="li_tab" href="follow.html">关注</a>
+        <a class="li_tab" href="index.html">发现</a>
+        <a class="li_tab li_tab--active" href="category.html">同城</a>
+        <a class="li_tab" href="hot.html">热门</a>
+      </nav>
+
+      <div class="li_nav_icon">
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6" />
+            <path d="m15.8 15.8 4.4 4.4" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="li_main">
+      <h1 class="li_sr">同城内容</h1>
+
+      <!-- 城市选择 -->
+      <div class="li_citybar">
+        <span id="liCityName">大连市</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+      </div>
+
+      <!-- 同城快捷入口 -->
+      <nav class="li_quick" aria-label="同城快捷入口">
+        <a class="li_quick_item" href="category.html">
+          <span class="li_quick_icon li_quick_icon--1">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.5" /><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" /></svg>
+          </span>
+          附近的人
+        </a>
+        <a class="li_quick_item" href="category.html">
+          <span class="li_quick_icon li_quick_icon--2">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3" /><circle cx="16.5" cy="10" r="2.6" /><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5" /><path d="M14 19c0-2.2 1.5-3.8 3.6-3.8S21.5 16.8 21.5 19" /></svg>
+          </span>
+          同城圈子
+        </a>
+        <a class="li_quick_item" href="category.html">
+          <span class="li_quick_icon li_quick_icon--3">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v6a3 3 0 0 0 6 0v-6" /><path d="M9 12.5V21" /><path d="M16 3.5c-1.5 1.6-2 3.4-2 5.2 0 1.7.8 2.8 2 2.8s2-1.1 2-2.8c0-1.8-.5-3.6-2-5.2Z" /><path d="M16 11.5V21" /></svg>
+          </span>
+          吃玩攻略
+        </a>
+        <a class="li_quick_item" href="hot.html">
+          <span class="li_quick_icon li_quick_icon--4">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 9h8M8 13h8M8 17h5" /></svg>
+          </span>
+          本地快讯
+        </a>
+        <a class="li_quick_item" href="shop.html">
+          <span class="li_quick_icon li_quick_icon--5">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4Z" /><path d="M12 8v12" /></svg>
+          </span>
+          团购优惠
+        </a>
+      </nav>
+
+      <!-- 子分类：由 js/category.js 渲染 -->
+      <nav class="li_subtabs" id="liSubTabs" aria-label="同城分类"></nav>
+
+      <!-- 内容网格 -->
+      <section class="li_grid" id="liCatGrid"></section>
+    </main>
+
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item li_tabbar_item--active" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/category.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "title": "发现",
+  "columns": [
+    [
+      {
+        "type": "video",
+        "cover": "img/cover-ally.jpg",
+        "alt": "视频封面：白衣长发女生",
+        "line1": "「ally看自己恋综被气到了」",
+        "line2": "姐妹我今天我看<em>第三期</em>",
+        "avatar": "img/avatar-1.svg",
+        "name": "Ally(分享版)",
+        "likes": "1.4万"
+      },
+      {
+        "type": "quote",
+        "text": "一开始追的很起劲，喜欢飞雪，马萌，<mark class=\"li_mark_pink\">纯稚</mark>，但最近看到很多<mark class=\"li_mark_purple\">有争议的贴子</mark>，我就想停下来了，等更的差不多了再看吧。"
+      },
+      {
+        "type": "text",
+        "text": "一开始追的很起劲，喜欢飞雪，马萌，纯稚，但最近...",
+        "avatar": "img/avatar-2.svg",
+        "name": "蓝花楹心有所问",
+        "likes": ""
+      }
+    ],
+    [
+      {
+        "type": "video",
+        "cover": "img/cover-costume.jpg",
+        "alt": "视频封面：粉色古装女子",
+        "line1": "那个占据我身体10年的穿越女",
+        "line2": "",
+        "avatar": "img/avatar-3.svg",
+        "name": "半包薯条娱乐...",
+        "likes": "1.0万"
+      },
+      {
+        "type": "video",
+        "cover": "img/cover-dance.jpg",
+        "alt": "视频封面：灰蓝色连衣裙女生",
+        "tall": true,
+        "line1": "",
+        "line2": "",
+        "avatar": "",
+        "name": "",
+        "likes": ""
+      }
+    ]
+  ]
+}

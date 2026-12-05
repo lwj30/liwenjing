@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：goods.html 商品详情 · 价格 / 优惠券 / 规格 / 购买
+  说明：通过 ?id=1-6 切换不同商品，数据来自 data/goods.json
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商品详情 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="goods">
+  <div class="li_app li_app--plain li_goods_page">
+
+    <!-- ===================== 店铺头 ===================== -->
+    <header class="li_goods_head">
+      <a class="li_back" href="shop.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+      </a>
+      <div class="li_goods_shop">
+        长林壹号 <span>进店</span>
+      </div>
+      <div class="li_head_action">
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m15.8 15.8 4.4 4.4" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <!-- 商品主图 -->
+      <section class="li_goods_hero">
+        <img id="liGoodsImg" src="img/goods-01.jpg" alt="商品主图">
+      </section>
+
+      <!-- 价格条 -->
+      <section class="li_goods_pricebar">
+        <div>
+          <strong id="liGoodsPrice"><small>¥</small>0.01</strong>
+          <span>券后价</span>
+          <del id="liGoodsOrigin">¥6.2</del>
+        </div>
+        <span class="li_goods_sold">已售 <b id="liGoodsSold">1.9万</b> 件</span>
+      </section>
+
+      <!-- 优惠券 -->
+      <div class="li_coupon_bar">
+        你有 3 元限时消费券待使用，距失效 <b>00:29:26</b>
+      </div>
+
+      <!-- 商品信息 -->
+      <section class="li_goods_info">
+        <h2 class="li_goods_title" id="liGoodsTitle">大师调香洗衣液 深层洁净持久留香 2KG 家庭装</h2>
+        <p class="li_goods_brandline" id="liGoodsBrand">品牌 · 全净大师 · 长林壹号</p>
+        <div class="li_spec_row"><span>规格</span><b id="liGoodsSpec">2KG / 瓶</b></div>
+        <div class="li_spec_row"><span>服务</span><b id="liGoodsServices">先用后付 · 48小时内发货 · 极速退款</b></div>
+      </section>
+
+      <!-- 图文详情 -->
+      <section class="li_goods_detail">
+        <h2>商品详情</h2>
+        <img id="liGoodsDetailImg" src="img/goods-01.jpg" alt="商品详情图">
+      </section>
+    </main>
+
+    <!-- ===================== 底部购买栏 ===================== -->
+    <footer class="li_buybar">
+      <a class="li_buybar_icon" href="message.html">客服</a>
+      <a class="li_buybar_icon" href="profile.html">收藏</a>
+      <button class="li_buybar_cart" id="liAddCart" type="button">加入购物车</button>
+      <button class="li_buybar_buy" id="liBuyNow" type="button">立即购买</button>
+    </footer>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/goods.js"></script>
+</body>
+</html>

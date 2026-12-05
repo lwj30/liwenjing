@@ -1,0 +1,99 @@
+/* ============================================================
+   作者：24001011030 李汶静
+   文件：js/home.js  首页（发现频道）—— 双列瀑布流数据渲染
+============================================================ */
+
+/** 视频卡片：上图下文 + 左图右文 */
+function liVideoCard(item) {
+  const coverClass = item.tall ? 'li_cover li_cover--tall' : 'li_cover';
+  const mid = item.line1
+    ? '<figcaption class="li_subtitle li_subtitle--mid">' + item.line1 + '</figcaption>'
+    : '';
+  const low = item.line2
+    ? '<p class="li_subtitle li_subtitle--low">' + item.line2 + '</p>'
+    : '';
+  const author = item.name
+    ? '<div class="li_author">' +
+        '<span class="li_author_avatar"><img src="' + item.avatar + '" alt="' + item.name + '"></span>' +
+        '<span class="li_author_name">' + item.name + '</span>' +
+        '<span class="li_author_ops">' +
+          '<span class="li_author_op">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>' +
+            item.likes +
+          '</span>' +
+        '</span>' +
+      '</div>'
+    : '';
+
+  return (
+    '<article class="li_card">' +
+      '<figure class="' + coverClass + '">' +
+        '<img src="' + item.cover + '" alt="' + (item.alt || '视频封面') + '">' +
+        mid +
+        low +
+      '</figure>' +
+      author +
+    '</article>'
+  );
+}
+
+/** 绿色文字引用卡 */
+function liQuoteCard(item) {
+  return (
+    '<article class="li_quote">' +
+      '<span class="li_quote_mark">“</span>' +
+      '<p class="li_quote_text">' + item.text + '</p>' +
+      '<span class="li_quote_dash">—</span>' +
+    '</article>'
+  );
+}
+
+/** 纯文字预览卡 */
+function liTextCard(item) {
+  return (
+    '<article class="li_card">' +
+      '<p class="li_textbody">' + item.text + '</p>' +
+      '<div class="li_author">' +
+        '<span class="li_author_avatar"><img src="' + item.avatar + '" alt="' + item.name + '"></span>' +
+        '<span class="li_author_name">' + item.name + '</span>' +
+        '<span class="li_author_ops">' +
+          '<span class="li_author_op">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>' +
+          '</span>' +
+          '<span class="li_author_op">' +
+            '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.9 0-8.5 3.2-8.5 7.4 0 2.3 1.1 4.3 3 5.7l-.8 3.9 4.3-2.2c.6.1 1.3.2 2 .2 4.9 0 8.5-3.2 8.5-7.6S16.9 3.5 12 3.5Z"/></svg>' +
+          '</span>' +
+        '</span>' +
+      '</div>' +
+    '</article>'
+  );
+}
+
+/** 按类型渲染卡片 */
+function liRenderCard(item) {
+  if (item.type === 'quote') return liQuoteCard(item);
+  if (item.type === 'text') return liTextCard(item);
+  return liVideoCard(item);
+}
+
+/** 初始化首页信息流 */
+async function liInitHome() {
+  const left = document.getElementById('liFeedLeft');
+  const right = document.getElementById('liFeedRight');
+  if (!left || !right) return;
+
+  try {
+    const data = await liFetchJSON('data/feed.json');
+    left.innerHTML = data.columns[0].map(liRenderCard).join('');
+    right.innerHTML = data.columns[1].map(liRenderCard).join('');
+  } catch (err) {
+    left.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+  }
+}
+
+/* 仅在首页初始化，避免关注页复用渲染函数时重复请求 */
+document.addEventListener('DOMContentLoaded', function () {
+  if (document.body.dataset.page === 'home') {
+    liInitHome();
+  }
+});

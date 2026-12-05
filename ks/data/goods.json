@@ -1,0 +1,76 @@
+{
+  "list": [
+    {
+      "id": 1,
+      "image": "img/goods-01.jpg",
+      "title": "大师调香洗衣液 深层洁净持久留香 2KG 家庭装",
+      "brand": "全净大师",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "6.2",
+      "sold": "1.9万",
+      "spec": "2KG / 瓶",
+      "services": "先用后付 · 48小时内发货 · 极速退款"
+    },
+    {
+      "id": 2,
+      "image": "img/goods-02.jpg",
+      "title": "心相印茶语丝享系列 手帕纸 3层28抽 随身装",
+      "brand": "心相印",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "3.0",
+      "sold": "2.4万",
+      "spec": "3层28抽 × 10包",
+      "services": "官方授权 · 正品保证 · 极速退款"
+    },
+    {
+      "id": 3,
+      "image": "img/goods-03.jpg",
+      "title": "迷你镂空排骨梳 学生便携按摩梳 卷发梳",
+      "brand": "望旧乡",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "3.0",
+      "sold": "2.4万",
+      "spec": "樱花粉 / 象牙白",
+      "services": "七天无理由 · 破损包赔 · 极速退款"
+    },
+    {
+      "id": 4,
+      "image": "img/goods-04.jpg",
+      "title": "家用抽绳垃圾袋 加厚手提式 厨房一次性塑料袋",
+      "brand": "优+家居",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "9.9",
+      "sold": "8600",
+      "spec": "45cm × 50cm / 30只",
+      "services": "加厚承重 · 一拉即收 · 极速退款"
+    },
+    {
+      "id": 5,
+      "image": "img/goods-05.jpg",
+      "title": "无痕防滑衣架 家用晾衣架 10 个装",
+      "brand": "欧润哲",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "10.8",
+      "sold": "6200",
+      "spec": "10 个装 / 随机色",
+      "services": "立体防滑 · 100% 正品 · 极速退款"
+    },
+    {
+      "id": 6,
+      "image": "img/goods-06.jpg",
+      "title": "新人专享礼包 0.01 元购 福利随机发",
+      "brand": "快手小店",
+      "shop": "长林壹号",
+      "price": "0.01",
+      "origin": "20.0",
+      "sold": "3200",
+      "spec": "随机礼包 / 1 份",
+      "services": "新人专享 · 数量有限 · 极速退款"
+    }
+  ]
+}

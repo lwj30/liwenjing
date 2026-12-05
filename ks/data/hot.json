@@ -1,0 +1,59 @@
+{
+  "tabs": ["热门", "直播", "放映厅", "生活", "团购"],
+  "list": [
+    { "title": "还有28天就2027年了", "heat": "3286.4万", "tag": "热" },
+    { "title": "金正恩参访天津后启用新专列", "heat": "2871.2万", "tag": "" },
+    { "title": "中国经济优势正被重新认识", "heat": "2410.8万", "tag": "" },
+    { "title": "尼泊尔泥石流失踪39人", "heat": "1982.5万", "tag": "热" },
+    { "title": "21岁男子遗体被打捞上岸", "heat": "1760.1万", "tag": "新" },
+    { "title": "中办国办印发基础教育意见", "heat": "1523.7万", "tag": "新" },
+    { "title": "长春动植物园惊现野生东北虎", "heat": "1388.0万", "tag": "新" },
+    { "title": "友谊之歌见证中朝传统友谊", "heat": "1204.6万", "tag": "" }
+  ],
+  "columns": [
+    [
+      {
+        "type": "video",
+        "cover": "img/u-06.jpg",
+        "alt": "热榜视频封面",
+        "line1": "镜头下的一瞬间，光刚刚好",
+        "line2": "",
+        "avatar": "img/avatar-4.svg",
+        "name": "小鹿同学",
+        "likes": "1.2万"
+      },
+      {
+        "type": "video",
+        "cover": "img/u-11.jpg",
+        "alt": "热榜视频封面",
+        "line1": "猫猫：对不起我的事以后少干",
+        "line2": "",
+        "avatar": "img/avatar-2.svg",
+        "name": "密奥APP",
+        "likes": "9430"
+      }
+    ],
+    [
+      {
+        "type": "video",
+        "cover": "img/u-14.jpg",
+        "alt": "热榜视频封面",
+        "line1": "黑白滤镜下的一天",
+        "line2": "",
+        "avatar": "img/avatar-1.svg",
+        "name": "Ally(分享版)",
+        "likes": "8624"
+      },
+      {
+        "type": "video",
+        "cover": "img/u-15.jpg",
+        "alt": "热榜视频封面",
+        "line1": "手工木雕，细节太治愈了",
+        "line2": "",
+        "avatar": "img/avatar-3.svg",
+        "name": "半包薯条娱乐...",
+        "likes": "3.1万"
+      }
+    ]
+  ]
+}

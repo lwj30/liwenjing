@@ -1,0 +1,50 @@
+{
+  "title": "关注",
+  "watchers": [
+    { "name": "Ally", "avatar": "img/avatar-1.svg", "dot": true },
+    { "name": "薯条", "avatar": "img/avatar-3.svg", "dot": true },
+    { "name": "蓝花楹", "avatar": "img/avatar-2.svg", "dot": false },
+    { "name": "小鹿", "avatar": "img/avatar-4.svg", "dot": true },
+    { "name": "阿汶", "avatar": "img/avatar-me.svg", "dot": false }
+  ],
+  "columns": [
+    [
+      {
+        "type": "video",
+        "cover": "img/cover-costume.jpg",
+        "alt": "古装剧封面",
+        "line1": "那个占据我身体10年的穿越女",
+        "line2": "",
+        "avatar": "img/avatar-3.svg",
+        "name": "半包薯条娱乐...",
+        "likes": "1.0万"
+      },
+      {
+        "type": "quote",
+        "text": "等更的差不多了再看吧，<mark class=\"li_mark_pink\">追剧</mark>也要有<mark class=\"li_mark_purple\">节奏感</mark>。"
+      }
+    ],
+    [
+      {
+        "type": "video",
+        "cover": "img/u-08.jpg",
+        "alt": "冬日人像",
+        "line1": "冬日里的人像，光刚刚好",
+        "line2": "",
+        "avatar": "img/avatar-4.svg",
+        "name": "小鹿同学",
+        "likes": "8624"
+      },
+      {
+        "type": "video",
+        "cover": "img/u-13.jpg",
+        "alt": "生活小妙招",
+        "line1": "生活小妙招：橙子加蜡烛",
+        "line2": "",
+        "avatar": "img/avatar-2.svg",
+        "name": "蓝花楹心有所问",
+        "likes": "3120"
+      }
+    ]
+  ]
+}

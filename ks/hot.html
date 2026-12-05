@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：hot.html 热榜页 · 榜单 + 推荐信息流
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>热榜 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="hot">
+  <div class="li_app">
+
+    <header class="li_nav">
+      <button class="li_menu" type="button" aria-label="侧边菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" /></svg>
+        <span class="li_menu_badge">2</span>
+      </button>
+      <nav class="li_tabs" aria-label="频道切换">
+        <a class="li_tab" href="shop.html">商城</a>
+        <a class="li_tab" href="follow.html">关注</a>
+        <a class="li_tab" href="index.html">发现</a>
+        <a class="li_tab" href="category.html">同城</a>
+        <a class="li_tab li_tab--active" href="hot.html">热门</a>
+      </nav>
+      <div class="li_nav_icon">
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m15.8 15.8 4.4 4.4" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="li_main">
+      <h1 class="li_sr">快手热榜</h1>
+
+      <!-- 榜单分类：由 js/hot.js 渲染 -->
+      <nav class="li_hot_tabs" id="liHotTabs" aria-label="榜单分类"></nav>
+
+      <!-- 榜单：由 js/hot.js 渲染 -->
+      <ol class="li_hot_list" id="liHotList"></ol>
+
+      <!-- 榜单下方信息流 -->
+      <section class="li_feed li_feed--top">
+        <div class="li_col" id="liHotLeft"></div>
+        <div class="li_col" id="liHotRight"></div>
+      </section>
+    </main>
+
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item li_tabbar_item--active" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
+
+  </div>
+
+  <script src="data/fallback.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/hot.js"></script>
+</body>
+</html>

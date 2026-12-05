@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="城市夜景">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141a2e"/>
+      <stop offset="1" stop-color="#2c3350"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#sky2)"/>
+  <circle cx="228" cy="66" r="26" fill="#f4e7c3" opacity="0.9"/>
+  <circle cx="220" cy="60" r="26" fill="#1a2036" opacity="0.75"/>
+  <g fill="#0e1322">
+    <rect x="16" y="190" width="52" height="210"/>
+    <rect x="78" y="150" width="44" height="250"/>
+    <rect x="132" y="206" width="58" height="194"/>
+    <rect x="200" y="168" width="40" height="232"/>
+    <rect x="250" y="212" width="36" height="188"/>
+  </g>
+  <g fill="#ffcf72" opacity="0.85">
+    <rect x="26" y="204" width="7" height="10"/><rect x="43" y="204" width="7" height="10"/>
+    <rect x="26" y="228" width="7" height="10"/><rect x="43" y="252" width="7" height="10"/>
+    <rect x="88" y="166" width="7" height="10"/><rect x="104" y="166" width="7" height="10"/>
+    <rect x="88" y="192" width="7" height="10"/><rect x="104" y="218" width="7" height="10"/>
+    <rect x="144" y="220" width="7" height="10"/><rect x="162" y="220" width="7" height="10"/>
+    <rect x="144" y="248" width="7" height="10"/><rect x="172" y="276" width="7" height="10"/>
+    <rect x="210" y="182" width="7" height="10"/><rect x="226" y="206" width="7" height="10"/>
+    <rect x="259" y="226" width="7" height="10"/><rect x="272" y="252" width="7" height="10"/>
+  </g>
+</svg>
