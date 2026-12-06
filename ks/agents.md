@@ -85,8 +85,8 @@ fix(css): 修复后台列表标题截断问题
 
 ```bash
 cd ks
-python -m http.server 8790
-# 打开 http://localhost:8790/index.html
+python -m http.server 8030
+# 打开 http://localhost:8030/index.html
 ```
 
 演示账号：`13900000000 / admin123`（管理员）。

@@ -194,10 +194,10 @@ ks/
 
 ```bash
 cd ks
-python -m http.server 8790
+python -m http.server 8030
 ```
 
-浏览器打开 <http://localhost:8790/index.html>。
+浏览器打开 <http://localhost:8030/index.html>。
 
 **方式三：VS Code Live Server**
 
