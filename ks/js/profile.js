@@ -5,6 +5,7 @@
 
 async function liInitProfile() {
   const grid = document.getElementById('liWorkGrid');
+  const loginUser = window.liAuth ? liAuth.user() : null;
 
   try {
     const result = await Promise.all([
@@ -14,13 +15,22 @@ async function liInitProfile() {
     const user = result[0];
     const works = result[1];
 
-    /* ---------- 渲染用户资料 ---------- */
-    document.getElementById('liProfileAvatar').src = user.avatar;
-    document.getElementById('liProfileName').textContent = user.name;
+    /* ---------- 渲染用户资料（已登录时优先显示登录账号） ---------- */
+    document.getElementById('liProfileAvatar').src = (loginUser && loginUser.avatar) || user.avatar;
+    document.getElementById('liProfileName').textContent = (loginUser && loginUser.name) || user.name;
     document.getElementById('liProfileId').textContent = '快手号：' + user.kuaishouId;
     document.getElementById('liStatFollow').textContent = user.follow;
     document.getElementById('liStatFans').textContent = user.fans;
     document.getElementById('liStatLikes').textContent = user.likes;
+
+    /* ---------- 未登录时提供登录入口 ---------- */
+    if (!loginUser) {
+      const editBtn = document.querySelector('.li_profile_actions .li_btn--primary');
+      if (editBtn) {
+        editBtn.textContent = '登录 / 注册';
+        editBtn.href = 'login.html?redirect=profile.html';
+      }
+    }
 
     /* ---------- 渲染作品 ---------- */
     grid.innerHTML = works.list

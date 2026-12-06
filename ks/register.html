@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <!-- 项目：快手 APP 移动端网站 | 作者：24001011030 李汶静 | 时间：2026-12-06 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>注册 · 快手仿写 | 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="li_app li_app--plain li_auth">
+    <!-- 顶部返回 -->
+    <header class="li_auth_head">
+      <button class="li_auth_back" id="backBtn" type="button" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <h1>注册</h1>
+      <span class="li_auth_head_space"></span>
+    </header>
+
+    <main class="li_auth_main">
+      <!-- 品牌区（canvas 粒子背景） -->
+      <section class="li_auth_brand">
+        <canvas class="li_fx_canvas" id="fxCanvas" width="480" height="130"></canvas>
+        <p class="li_auth_logo">快手</p>
+        <p class="li_auth_sub">加入快手，记录你的生活</p>
+      </section>
+
+      <!-- 注册表单 -->
+      <form class="li_auth_form" id="registerForm" novalidate>
+        <label class="li_auth_field">
+          <span>手机号</span>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="11"
+                 placeholder="请输入 11 位手机号" autocomplete="username">
+        </label>
+        <p class="li_auth_err" id="phoneErr"></p>
+
+        <label class="li_auth_field">
+          <span>昵称</span>
+          <input id="name" name="name" type="text" maxlength="12"
+                 placeholder="2-12 个字，支持中英文" autocomplete="nickname">
+        </label>
+        <p class="li_auth_err" id="nameErr"></p>
+
+        <label class="li_auth_field">
+          <span>密码</span>
+          <input id="pwd" name="pwd" type="password" maxlength="20"
+                 placeholder="6-20 位字母、数字或下划线" autocomplete="new-password">
+          <button class="li_auth_eye" id="eyeBtn" type="button" aria-label="显示密码">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2.5 12S6 6.5 12 6.5 21.5 12 21.5 12 18 17.5 12 17.5 2.5 12 2.5 12Z"/>
+              <circle cx="12" cy="12" r="2.8"/>
+            </svg>
+          </button>
+        </label>
+        <div class="li_auth_strength" aria-hidden="true">
+          <i></i><i></i><i></i><span>弱</span>
+        </div>
+        <p class="li_auth_err" id="pwdErr"></p>
+
+        <label class="li_auth_field">
+          <span>确认密码</span>
+          <input id="pwd2" name="pwd2" type="password" maxlength="20"
+                 placeholder="请再次输入密码" autocomplete="new-password">
+        </label>
+        <p class="li_auth_err" id="pwd2Err"></p>
+
+        <label class="li_auth_agree">
+          <input id="agree" type="checkbox">
+          <span>我已阅读并同意 <a href="javascript:;" id="termsLink">《用户协议》</a> 和 <a href="javascript:;" id="privacyLink">《隐私政策》</a></span>
+        </label>
+        <p class="li_auth_err" id="agreeErr"></p>
+
+        <button class="li_auth_btn" id="registerBtn" type="submit">注册并登录</button>
+
+        <div class="li_auth_links">
+          <span>已有账号？</span>
+          <a href="login.html">返回登录</a>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>

@@ -363,7 +363,10 @@ window.LI_MOCK = {
         "origin": "6.2",
         "sold": "1.9万",
         "spec": "2KG / 瓶",
-        "services": "先用后付 · 48小时内发货 · 极速退款"
+        "services": "先用后付 · 48小时内发货 · 极速退款",
+        "stock": 268,
+        "status": "上架",
+        "date": "2026-12-05"
       },
       {
         "id": 2,
@@ -375,7 +378,10 @@ window.LI_MOCK = {
         "origin": "3.0",
         "sold": "2.4万",
         "spec": "3层28抽 × 10包",
-        "services": "官方授权 · 正品保证 · 极速退款"
+        "services": "官方授权 · 正品保证 · 极速退款",
+        "stock": 512,
+        "status": "上架",
+        "date": "2026-12-04"
       },
       {
         "id": 3,
@@ -387,7 +393,10 @@ window.LI_MOCK = {
         "origin": "3.0",
         "sold": "2.4万",
         "spec": "樱花粉 / 象牙白",
-        "services": "七天无理由 · 破损包赔 · 极速退款"
+        "services": "七天无理由 · 破损包赔 · 极速退款",
+        "stock": 186,
+        "status": "上架",
+        "date": "2026-12-03"
       },
       {
         "id": 4,
@@ -399,7 +408,10 @@ window.LI_MOCK = {
         "origin": "9.9",
         "sold": "8600",
         "spec": "45cm × 50cm / 30只",
-        "services": "加厚承重 · 一拉即收 · 极速退款"
+        "services": "加厚承重 · 一拉即收 · 极速退款",
+        "stock": 340,
+        "status": "上架",
+        "date": "2026-11-30"
       },
       {
         "id": 5,
@@ -411,7 +423,10 @@ window.LI_MOCK = {
         "origin": "10.8",
         "sold": "6200",
         "spec": "10 个装 / 随机色",
-        "services": "立体防滑 · 100% 正品 · 极速退款"
+        "services": "立体防滑 · 100% 正品 · 极速退款",
+        "stock": 0,
+        "status": "下架",
+        "date": "2026-11-28"
       },
       {
         "id": 6,
@@ -423,7 +438,10 @@ window.LI_MOCK = {
         "origin": "20.0",
         "sold": "3200",
         "spec": "随机礼包 / 1 份",
-        "services": "新人专享 · 数量有限 · 极速退款"
+        "services": "新人专享 · 数量有限 · 极速退款",
+        "stock": 99,
+        "status": "上架",
+        "date": "2026-12-02"
       }
     ]
   },
@@ -772,43 +790,137 @@ window.LI_MOCK = {
     "likes": "18.6万",
     "works": 9
   },
+  "data/users.json": {
+    "list": [
+      {
+        "id": 1,
+        "phone": "13900000000",
+        "name": "李汶静",
+        "avatar": "img/avatar-me.svg",
+        "role": "admin",
+        "joined": "2026-09-01",
+        "status": "正常"
+      },
+      {
+        "id": 2,
+        "phone": "13800000000",
+        "name": "ally",
+        "avatar": "img/avatar-study.svg",
+        "role": "user",
+        "joined": "2026-10-12",
+        "status": "正常"
+      },
+      {
+        "id": 3,
+        "phone": "13700000000",
+        "name": "蓝花楹",
+        "avatar": "img/avatar-travel.svg",
+        "role": "user",
+        "joined": "2026-11-20",
+        "status": "禁用"
+      }
+    ]
+  },
   "data/works.json": {
     "list": [
       {
+        "id": 1,
+        "title": "提车日记 | 人生第一台车，开回家的路上手都在抖",
+        "category": "生活随拍",
+        "author": "阿禾",
         "cover": "img/u-01.jpg",
-        "views": "1.8万"
+        "views": "1.8万",
+        "likes": 1842,
+        "status": "在线",
+        "date": "2026-12-05"
       },
       {
+        "id": 2,
+        "title": "深夜厨房直播：一个人也要好好吃饭",
+        "category": "美食",
+        "author": "小林",
         "cover": "img/u-02.jpg",
-        "views": "7360"
+        "views": "7360",
+        "likes": 736,
+        "status": "在线",
+        "date": "2026-12-05"
       },
       {
+        "id": 3,
+        "title": "商业街夜景随手拍，霓虹灯下的人间烟火",
+        "category": "摄影",
+        "author": "木木",
         "cover": "img/u-03.jpg",
-        "views": "1.1万"
+        "views": "1.1万",
+        "likes": 1120,
+        "status": "在线",
+        "date": "2026-12-04"
       },
       {
+        "id": 4,
+        "title": "冬日街拍穿搭合集，保暖和好看我都要",
+        "category": "时尚",
+        "author": "小满",
         "cover": "img/u-04.jpg",
-        "views": "8620"
+        "views": "8620",
+        "likes": 862,
+        "status": "审核中",
+        "date": "2026-12-04"
       },
       {
+        "id": 5,
+        "title": "猫猫今天又把我的键盘当床了",
+        "category": "萌宠",
+        "author": "一只猫",
         "cover": "img/u-06.jpg",
-        "views": "6520"
+        "views": "6520",
+        "likes": 1290,
+        "status": "在线",
+        "date": "2026-12-03"
       },
       {
+        "id": 6,
+        "title": "冬日人像练习：午后四点的逆光刚刚好",
+        "category": "摄影",
+        "author": "阿禾",
         "cover": "img/u-08.jpg",
-        "views": "5230"
+        "views": "5230",
+        "likes": 523,
+        "status": "在线",
+        "date": "2026-12-02"
       },
       {
+        "id": 7,
+        "title": "十只猫里九只都爱纸箱，剩下那只爱我的显示器",
+        "category": "萌宠",
+        "author": "一只猫",
         "cover": "img/u-11.jpg",
-        "views": "9430"
+        "views": "9430",
+        "likes": 2048,
+        "status": "在线",
+        "date": "2026-12-01"
       },
       {
+        "id": 8,
+        "title": "三个生活小妙招，厨房油污十分钟搞定",
+        "category": "生活随拍",
+        "author": "小妙",
         "cover": "img/u-13.jpg",
-        "views": "4310"
+        "views": "4310",
+        "likes": 431,
+        "status": "下架",
+        "date": "2026-11-30"
       },
       {
+        "id": 9,
+        "title": "一块废木头变成小摆件，木雕手作全过程",
+        "category": "手工",
+        "author": "木作阿明",
         "cover": "img/u-14.jpg",
-        "views": "3280"
+        "views": "3280",
+        "likes": 638,
+        "status": "审核中",
+        "date": "2026-11-29"
       }
     ]
   }

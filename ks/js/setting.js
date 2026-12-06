@@ -29,12 +29,25 @@ function liInitSetting() {
     });
   }
 
-  /* ---------- 退出登录 ---------- */
+  /* ---------- 退出登录 / 登录入口 ---------- */
   const logout = document.getElementById('liBtnLogout');
   if (logout) {
-    logout.addEventListener('click', function () {
-      liToast('已退出登录');
-    });
+    const user = window.liAuth ? liAuth.user() : null;
+    if (!user) {
+      logout.textContent = '登录 / 注册';
+      logout.addEventListener('click', function () {
+        location.href = 'login.html?redirect=setting.html';
+      });
+    } else {
+      logout.textContent = '退出登录（' + user.name + '）';
+      logout.addEventListener('click', function () {
+        if (!window.confirm('确定退出登录吗？')) return;
+        liToast('已退出登录');
+        setTimeout(function () {
+          liAuth.logout();
+        }, 400);
+      });
+    }
   }
 }
 

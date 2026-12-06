@@ -128,6 +128,12 @@ function liInitDrawer() {
 
   const current = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
 
+  /* 已登录时侧边栏显示当前账号 */
+  const loginUser = window.liAuth && window.liAuth.user ? window.liAuth.user() : null;
+  const drawerName = loginUser ? loginUser.name : '李汶静';
+  const drawerAvatar = (loginUser && loginUser.avatar) || 'img/avatar-me.svg';
+  const drawerSub = loginUser ? '手机号：' + loginUser.phone : '快手号：liwenjing_11030';
+
   const mask = document.createElement('div');
   mask.className = 'li_drawer_mask';
 
@@ -136,10 +142,10 @@ function liInitDrawer() {
   drawer.setAttribute('aria-label', '侧边栏菜单');
   drawer.innerHTML =
     '<div class="li_drawer_user">' +
-      '<img src="img/avatar-me.svg" alt="李汶静">' +
+      '<img src="' + drawerAvatar + '" alt="' + drawerName + '">' +
       '<div>' +
-        '<p class="li_drawer_name">李汶静</p>' +
-        '<p class="li_drawer_id">快手号：liwenjing_11030</p>' +
+        '<p class="li_drawer_name">' + drawerName + '</p>' +
+        '<p class="li_drawer_id">' + drawerSub + '</p>' +
       '</div>' +
       '<button class="li_drawer_close" type="button" aria-label="关闭侧边栏">×</button>' +
     '</div>' +
