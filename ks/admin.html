@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <!-- ============================================================
-  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  项目：快手 APP 页面仿写（高级网页设计 I 三级项目）
   作者：24001011030 李汶静
-  页面：admin.html 后台管理 · 数据看板 + 内容审核
+  时间：2026-12-06
+  页面：admin.html 后台管理（登录鉴权 + 数据看板 + 三实体增删改查）
 ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -18,49 +19,88 @@
     <header class="li_admin_head">
       <div>
         <h1>后台管理</h1>
-        <p>内容审核与数据概览</p>
+        <p>数据看板 · 作品 / 商品 / 用户</p>
       </div>
-      <a class="li_admin_user" href="profile.html">
-        <img src="img/avatar-me.svg" alt="管理员头像">
-        李汶静
-      </a>
+      <div class="li_admin_user">
+        <img id="liAdminAvatar" src="img/avatar-me.svg" alt="管理员头像">
+        <span id="liAdminName">管理员</span>
+        <button class="li_admin_logout" id="liAdminLogout" type="button">退出</button>
+      </div>
     </header>
 
-    <!-- ===================== 数据看板 ===================== -->
-    <section class="li_admin_stats">
+    <!-- ===================== 数据看板（真实统计） ===================== -->
+    <section class="li_admin_stats" id="liAdminStats">
       <div class="li_admin_stat">
         <span>作品总数</span>
-        <strong id="liStatTotal">128</strong>
+        <strong id="liStatWorks">--</strong>
       </div>
       <div class="li_admin_stat">
-        <span>待审核</span>
-        <strong id="liStatPending">6</strong>
+        <span>商品总数</span>
+        <strong id="liStatGoods">--</strong>
       </div>
       <div class="li_admin_stat">
-        <span>总播放量</span>
-        <strong id="liStatPlays">52.6万</strong>
+        <span>注册用户</span>
+        <strong id="liStatUsers">--</strong>
       </div>
       <div class="li_admin_stat">
-        <span>粉丝数</span>
-        <strong id="liStatFans">2.3万</strong>
+        <span>在线作品</span>
+        <strong id="liStatOnline">--</strong>
       </div>
     </section>
 
-    <!-- ===================== 状态筛选 ===================== -->
-    <nav class="li_admin_filter" id="liAdminFilter" aria-label="状态筛选">
-      <button class="li_admin_filter--on" type="button" data-status="all">全部</button>
-      <button type="button" data-status="wait">待审核</button>
-      <button type="button" data-status="pass">已发布</button>
-      <button type="button" data-status="down">已下架</button>
+    <!-- ===================== 图表：分类分布 ===================== -->
+    <section class="li_admin_chart">
+      <h2>作品分类分布</h2>
+      <p>数据来源：liApi.adminStats() · worksByCat</p>
+      <div class="li_chart_bars" id="liChartBars"></div>
+    </section>
+
+    <!-- ===================== 图表：近 7 天趋势 ===================== -->
+    <section class="li_admin_chart">
+      <h2>近 7 天新增内容趋势</h2>
+      <p>作品 + 商品按发布日期统计</p>
+      <svg class="li_chart_line" id="liChartLine" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="li_chart_axis" id="liChartAxis"></div>
+    </section>
+
+    <!-- ===================== 实体切换 ===================== -->
+    <nav class="li_admin_tabs" id="liAdminTabs" aria-label="管理实体切换">
+      <button type="button" data-res="works" class="li_admin_tabs--on">作品</button>
+      <button type="button" data-res="goods">商品</button>
+      <button type="button" data-res="users">用户</button>
     </nav>
 
-    <!-- ===================== 内容列表 ===================== -->
-    <section class="li_admin_list" id="liAdminList"></section>
+    <!-- ===================== 列表 + 搜索 + 分页 ===================== -->
+    <section class="li_admin_panel">
+      <div class="li_admin_toolbar">
+        <label class="li_admin_search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="m16 16 4 4"/>
+          </svg>
+          <input id="liAdminSearch" type="search" placeholder="输入关键词搜索" autocomplete="off">
+        </label>
+        <button class="li_admin_add" id="liAdminAdd" type="button">新增</button>
+      </div>
 
+      <div class="li_admin_list" id="liAdminList"></div>
+      <div class="li_admin_pager" id="liAdminPager"></div>
+    </section>
+
+    <button class="li_admin_reset" id="liResetDemo" type="button">还原演示数据</button>
+  </div>
+
+  <!-- ===================== 新增 / 编辑弹窗 ===================== -->
+  <div class="li_admin_modal" id="liAdminModal" role="dialog" aria-modal="true" aria-labelledby="liModalTitle">
+    <div class="li_admin_dialog">
+      <h3 id="liModalTitle">新增</h3>
+      <form class="li_admin_form" id="liAdminForm" novalidate></form>
+    </div>
   </div>
 
   <script src="data/fallback.js"></script>
   <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
   <script src="js/admin.js"></script>
 </body>
 </html>
