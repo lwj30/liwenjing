@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：drama.html 短剧播放页 · 播放区 / 选集 / 评论
+  说明：数据来自后端接口 /api/page/drama，通过 fetch 渲染
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>短剧 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="li_page--detail">
+  <div class="li_detail">
+
+    <!-- ===================== 短剧播放区 ===================== -->
+    <section class="li_detail_video">
+      <img class="li_drama_cover" id="liDramaCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="短剧画面">
+      <div class="li_detail_mask"></div>
+
+      <header class="li_detail_top">
+        <a href="hot.html" aria-label="返回">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+        </a>
+        <span class="li_drama_title">短剧</span>
+      </header>
+
+      <!-- 右侧互动栏 -->
+      <aside class="li_rail">
+        <div class="li_rail_avatar">
+          <img id="liRailAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="作者头像">
+          <button class="li_rail_follow" type="button" aria-label="关注作者">+</button>
+        </div>
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z" /></svg>
+          <span id="liDramaLike">2</span>
+        </button>
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-4.9 0-8.5 3.4-8.5 7.6 0 2.3 1.1 4.3 3 5.7l-.8 3.9 4.3-2.2c.6.1 1.3.2 2 .2 4.9 0 8.5-3.4 8.5-7.6S16.9 3.5 12 3.5Z" /></svg>
+          <span id="liDramaComment">0</span>
+        </button>
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.8l5.9-.9Z" /></svg>
+          <span id="liDramaFav">1</span>
+        </button>
+        <button class="li_rail_btn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7h16v-7" /><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5" /></svg>
+          <span id="liDramaShare">0</span>
+        </button>
+      </aside>
+
+      <!-- 全屏观看 -->
+      <div class="li_drama_full">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /></svg>
+        全屏观看
+      </div>
+
+      <!-- 底部文案 -->
+      <div class="li_detail_caption">
+        <p class="li_detail_author" id="liDramaAuthor">@小董老师 · 21小时前</p>
+        <p class="li_detail_text" id="liDramaDesc">点击左下角「观看全集」</p>
+        <p class="li_detail_text" id="liDramaCaption">“上司设计要陷害沈炼等人”</p>
+      </div>
+    </section>
+
+    <!-- ===================== 选集与评论 ===================== -->
+    <section class="li_comments">
+      <div class="li_comments_head">
+        <strong>选集 <span>共 10 集</span></strong>
+        <span>自动连播 ▾</span>
+      </div>
+      <div class="li_episodes">
+        <div class="li_episode_grid" id="liEpisodes"></div>
+      </div>
+
+      <div class="li_comments_head">
+        <strong>评论 <span>抢首评</span></strong>
+      </div>
+      <ul id="liDramaComments"></ul>
+    </section>
+
+    <!-- 底部评论栏 -->
+    <form class="li_comment_bar" onsubmit="return false">
+      <span class="li_comment_input">快来抢首评吧</span>
+      <div class="li_comment_icons">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Z" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 15 5-5 4 4 3-3 6 6" /></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M8.5 14a4 4 0 0 0 7 0" /><circle cx="9.5" cy="10" r="0.8" fill="#333" /><circle cx="14.5" cy="10" r="0.8" fill="#333" /></svg>
+      </div>
+    </form>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/drama.js"></script>
+</body>
+</html>

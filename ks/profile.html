@@ -1,3 +1,84 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>个人主页 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="profile"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a href="category.html">发现</a><a href="message.html">消息</a><a href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a class="li-icon-btn" href="search.html" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></a><a href="setting.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人设置"></a></div></header><main class="li-page"><section data-profile></section><section class="li-section"><div class="li-heading"><div><div class="li-eyebrow">CREATOR'S JOURNAL</div><h2>TA 的作品</h2></div><span class="li-pill">最新发布</span></div><section class="li-grid" data-works></section></section></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：profile.html 我的（个人主页）· 用户资料 + 作品展示
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="profile">
+  <div class="li_app">
+
+    <!-- ===================== 个人资料头部 ===================== -->
+    <header class="li_profile_head">
+      <div class="li_profile_top">
+        <a href="index.html" aria-label="返回">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+        </a>
+        <a href="setting.html" aria-label="设置">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 0 0-2-1.2L14.2 3H9.8l-.4 2.6a7 7 0 0 0-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 0 0 5 12" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="li_profile_user">
+        <span class="li_profile_avatar">
+          <img id="liProfileAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="李汶静的头像">
+        </span>
+        <div>
+          <p class="li_profile_name" id="liProfileName">李汶静</p>
+          <p class="li_profile_id" id="liProfileId">快手号：liwenjing_11030</p>
+        </div>
+      </div>
+
+      <div class="li_profile_stats">
+        <div><strong id="liStatFollow">128</strong>关注</div>
+        <div><strong id="liStatFans">2368</strong>粉丝</div>
+        <div><strong id="liStatLikes">18.6万</strong>获赞</div>
+      </div>
+
+      <div class="li_profile_actions">
+        <a class="li_btn li_btn--primary" href="setting.html">编辑资料</a>
+        <a class="li_btn li_btn--ghost" href="admin.html">后台管理</a>
+      </div>
+    </header>
+
+    <!-- ===================== 作品分组 ===================== -->
+    <nav class="li_profile_tabs" aria-label="作品分类">
+      <span class="li_profile_tab li_profile_tab--active">作品 9</span>
+      <span class="li_profile_tab">私密</span>
+      <span class="li_profile_tab">喜欢</span>
+    </nav>
+
+    <!-- 作品九宫格：由 js/profile.js 渲染 -->
+    <section class="li_works" id="liWorkGrid"></section>
+
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item li_tabbar_item--active" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

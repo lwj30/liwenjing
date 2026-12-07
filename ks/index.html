@@ -1,146 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：index.html 网站首页（一级页面）· 发现频道双列瀑布流
+  说明：原生 HTML5 + 原生 CSS，数据由后端接口 /api/page/feed 通过 fetch 渲染
+============================================================ -->
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>首页 - 快手 · 24001011030 李汶静</title>
-  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-  <div class="li-app">
+<body data-page="home">
+  <div class="li_app">
 
-    <!-- 顶部频道栏 -->
-    <header class="li-topbar">
-      <button class="li-menu" type="button" aria-label="打开菜单">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <span class="li-menu-badge">2</span>
-      </button>
-      <nav class="li-tabs" aria-label="频道切换">
-        <a class="li-tab" href="category.html">商城</a>
-        <a class="li-tab is-active" href="index.html" aria-current="page">关注</a>
-        <a class="li-tab" href="category.html">发现</a>
-        <a class="li-tab" href="search.html">同城</a>
-        <a class="li-tab" href="category.html">热门</a>
-      </nav>
-      <a class="li-search" href="search.html" aria-label="搜索">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.8 15.8 4.6 4.6"/></svg>
-      </a>
+    <!-- ===================== 系统状态栏 ===================== -->
+    <header class="li_statusbar">
+      <div class="li_status_left">
+        <span>14:10</span>
+        <span class="li_status_dot li_status_dot--wechat"></span>
+        <span class="li_status_dot li_status_dot--mail"></span>
+        <span class="li_status_dot li_status_dot--short"></span>
+      </div>
+      <div class="li_status_right">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <path d="M6 9h4l5-4v14l-5-4H6z" />
+          <path d="M19 5 5 19" />
+        </svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 7.5 17 16.5 12 21V3l5 4.5L7 16.5" />
+        </svg>
+        <svg viewBox="0 0 24 20" fill="#fff">
+          <rect x="2" y="13" width="3.4" height="5" rx="0.8" />
+          <rect x="7.6" y="9" width="3.4" height="9" rx="0.8" />
+          <rect x="13.2" y="5" width="3.4" height="13" rx="0.8" />
+          <rect x="18.8" y="1" width="3.4" height="17" rx="0.8" opacity="0.45" />
+        </svg>
+        <span class="li_status_5g">5G</span>
+        <span class="li_status_battery"><span>92</span><i></i></span>
+      </div>
     </header>
 
-    <main class="li-main">
-      <h1 class="li-sr">快手 · 关注频道推荐信息流</h1>
+    <!-- ===================== 顶部频道导航栏 ===================== -->
+    <header class="li_nav">
+      <button class="li_menu" type="button" aria-label="侧边菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+        </svg>
+        <span class="li_menu_badge">2</span>
+      </button>
 
-      <div class="li-stream">
-        <!-- 常看的人浮层 -->
-        <div class="li-watch">
-          <span class="li-watch-avatar">
-            <img src="images/avatar-study.svg" alt="学习强国">
-            <em class="li-watch-tag">有更新</em>
-          </span>
-          <a class="li-watch-link" href="category.html">常看的人
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-          </a>
-        </div>
+      <nav class="li_tabs" aria-label="频道切换">
+        <a class="li_tab" href="shop.html">商城</a>
+        <a class="li_tab" href="follow.html">关注</a>
+        <a class="li_tab li_tab--active" href="index.html">发现</a>
+        <a class="li_tab" href="category.html">同城</a>
+        <a class="li_tab" href="hot.html">热门</a>
+      </nav>
 
-        <!-- 双列瀑布流 -->
-        <div class="li-feed">
-
-          <div class="li-col">
-            <article class="li-card">
-              <a class="li-cover" href="detail.html?id=w01">
-                <img src="images/cover-leave.svg" alt="马上要年底了，你的年假休完了吗">
-              </a>
-              <div class="li-meta">
-                <img class="li-avatar" src="images/avatar-study.svg" alt="">
-                <span class="li-name">学习强国</span>
-                <span class="li-time">20小时前</span>
-                <button class="li-like" type="button" aria-label="点赞">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>
-                </button>
-              </div>
-            </article>
-
-            <article class="li-card">
-              <a class="li-cover" href="detail.html?id=w04">
-                <img src="images/cover-conscript.svg" alt="2027年男兵征集启动，今天开始报名">
-              </a>
-              <div class="li-meta">
-                <img class="li-avatar" src="images/avatar-study.svg" alt="">
-                <span class="li-name">学习强国</span>
-                <button class="li-like" type="button" aria-label="点赞">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>
-                  <span>129</span>
-                </button>
-              </div>
-            </article>
-          </div>
-
-          <div class="li-col">
-            <article class="li-card">
-              <a class="li-cover" href="detail.html?id=w02">
-                <img src="images/cover-hearing.svg" alt="新闻听证会现场">
-              </a>
-              <div class="li-meta">
-                <img class="li-avatar" src="images/avatar-study.svg" alt="">
-                <span class="li-name">学习强国</span>
-                <button class="li-like" type="button" aria-label="点赞">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>
-                  <span>89</span>
-                </button>
-              </div>
-            </article>
-
-            <article class="li-card">
-              <a class="li-cover" href="detail.html?id=w03">
-                <img src="images/cover-mangrove.svg" alt="红树林里的小土丘">
-                <span class="li-cover-title">原来红树林里的小土丘<br>是相手蟹的“复式别墅”</span>
-                <span class="li-cover-tag">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2Z"/></svg>
-                  海南东寨港国家级自然保护区
-                </span>
-                <span class="li-cover-sub">这些土小丘<br>全是小螃蟹们<br>亲手搭建的专属蟹窝</span>
-              </a>
-              <div class="li-meta">
-                <img class="li-avatar" src="images/avatar-study.svg" alt="">
-                <span class="li-name">学习强国</span>
-                <span class="li-time">3小时前</span>
-                <button class="li-like" type="button" aria-label="点赞">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>
-                </button>
-              </div>
-            </article>
-
-            <article class="li-card">
-              <a class="li-cover" href="detail.html?id=w05">
-                <img src="images/cover-man.svg" alt="街头采访画面">
-              </a>
-              <div class="li-meta">
-                <img class="li-avatar" src="images/avatar-study.svg" alt="">
-                <span class="li-name">学习强国</span>
-                <button class="li-like" type="button" aria-label="点赞">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.6c0 5.3-8.8 11-8.8 11S3.2 13.9 3.2 8.6A4.4 4.4 0 0 1 12 7a4.4 4.4 0 0 1 8.8 1.6Z"/></svg>
-                </button>
-              </div>
-            </article>
-          </div>
-
-        </div>
+      <div class="li_nav_icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+          <path d="M16.5 9.5 21 14M21 9.5 16.5 14" />
+        </svg>
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6" />
+            <path d="m15.8 15.8 4.4 4.4" />
+          </svg>
+        </a>
       </div>
+    </header>
+
+    <!-- ===================== 信息流主体 ===================== -->
+    <main class="li_main">
+      <h1 class="li_sr">快手发现频道推荐信息流</h1>
+
+      <section class="li_feed">
+        <!-- 浮动红包活动组件 -->
+        <div class="li_float">
+          <span class="li_float_close">×</span>
+          <svg class="li_float_packet" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="19" fill="#ff4443" stroke="#e23630" stroke-width="1.5" />
+            <path d="M4 15h32v10H4z" fill="#ffd98e" opacity="0.95" />
+            <rect x="15" y="14" width="10" height="12" rx="2" fill="#f7b55e" stroke="#e8a23f" />
+            <circle cx="20" cy="20" r="3" fill="#fff6e3" />
+          </svg>
+        </div>
+
+        <!-- 左列：由 js/home.js 从后端接口 /api/page/feed 渲染 -->
+        <div class="li_col" id="liFeedLeft"></div>
+
+        <!-- 右列：由 js/home.js 从后端接口 /api/page/feed 渲染 -->
+        <div class="li_col" id="liFeedRight"></div>
+      </section>
     </main>
 
-    <!-- 底部 tab 栏 -->
-    <nav class="li-tabbar" aria-label="底部导航">
-      <a class="li-nav-item is-active" href="index.html" aria-current="page">首页</a>
-      <a class="li-nav-item" href="category.html">精选</a>
-      <a class="li-nav-publish" href="admin.html" aria-label="发布作品">
-        <span class="li-publish-plus">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    <!-- ===================== 底部标签栏 ===================== -->
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item li_tabbar_item--active" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
         </span>
-      </a>
-      <a class="li-nav-item" href="message.html">消息</a>
-      <a class="li-nav-item" href="profile.html">我</a>
-    </nav>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
 
   </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

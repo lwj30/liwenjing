@@ -1,3 +1,105 @@
-<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>创作者中心 - 快手 · 24001011030 李汶静</title><link rel="stylesheet" href="css/style.css"><script defer src="js/app.js"></script></head>
-<body data-page="admin"><div class="li-shell" data-app><header class="li-topbar"><button class="li-icon-btn li-menu-toggle" data-drawer-open aria-label="打开菜单"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><a class="li-brand" href="index.html"><span class="li-brand-mark">快</span>快手</a><nav class="li-topnav"><a href="index.html">首页</a><a href="category.html">发现</a><a href="message.html">消息</a><a class="li-active" href="admin.html">创作者中心</a></nav><div class="li-top-actions"><a class="li-icon-btn" href="search.html" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg></a><a href="profile.html"><img class="li-avatar" src="images/avatar-amu.svg" alt="个人主页"></a></div></header><main class="li-page"><div class="li-heading"><div><div class="li-eyebrow">CREATOR STUDIO</div><h1>创作者中心</h1><p>查看作品表现，管理内容与账号</p></div><span class="li-pill">本地演示数据</span></div><div class="li-admin"><aside class="li-admin-side"><h2>内容工作台</h2><a class="li-admin-link li-active" href="#li-works">作品管理</a><a class="li-admin-link" href="#li-users">用户管理</a><a class="li-admin-link" href="profile.html">个人主页</a></aside><section class="li-admin-main"><div class="li-eyebrow">OVERVIEW</div><h2 style="margin:4px 0;font-size:20px">账号概览</h2><div class="li-admin-stats"><div class="li-admin-stat"><strong>42</strong><span>累计作品</span></div><div class="li-admin-stat"><strong>12.8万</strong><span>关注者</span></div><div class="li-admin-stat"><strong>923.4万</strong><span>累计获赞</span></div></div><div id="li-works"><div class="li-heading"><div><h2 style="font:600 17px var(--li-sans)">作品管理</h2><p>选择作品可从列表下架</p></div></div><div data-admin-works></div></div><div id="li-users" class="li-section"><h2 style="font:600 17px var(--li-sans)">用户管理</h2><div class="li-admin-row"><strong>林间来信</strong><span>创作者</span><span>正常</span><button data-open-modal>查看</button></div></div></section></div></main></div></body></html>
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 三级项目）
+  作者：24001011030 李汶静
+  时间：2026-12-06
+  页面：admin.html 后台管理（登录鉴权 + 数据看板 + 三实体增删改查）
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>后台管理 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin">
+  <div class="li_app li_app--plain">
+
+    <!-- ===================== 管理头部 ===================== -->
+    <header class="li_admin_head">
+      <div>
+        <h1>后台管理</h1>
+        <p>数据看板 · 作品 / 商品 / 用户</p>
+      </div>
+      <div class="li_admin_user">
+        <img id="liAdminAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="管理员头像">
+        <span id="liAdminName">管理员</span>
+        <button class="li_admin_logout" id="liAdminLogout" type="button">退出</button>
+      </div>
+    </header>
+
+    <!-- ===================== 数据看板（真实统计） ===================== -->
+    <section class="li_admin_stats" id="liAdminStats">
+      <div class="li_admin_stat">
+        <span>作品总数</span>
+        <strong id="liStatWorks">--</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>商品总数</span>
+        <strong id="liStatGoods">--</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>注册用户</span>
+        <strong id="liStatUsers">--</strong>
+      </div>
+      <div class="li_admin_stat">
+        <span>在线作品</span>
+        <strong id="liStatOnline">--</strong>
+      </div>
+    </section>
+
+    <!-- ===================== 图表：分类分布 ===================== -->
+    <section class="li_admin_chart">
+      <h2>作品分类分布</h2>
+      <p>数据来源：liApi.adminStats() · worksByCat</p>
+      <div class="li_chart_bars" id="liChartBars"></div>
+    </section>
+
+    <!-- ===================== 图表：近 7 天趋势 ===================== -->
+    <section class="li_admin_chart">
+      <h2>近 7 天新增内容趋势</h2>
+      <p>作品 + 商品按发布日期统计</p>
+      <svg class="li_chart_line" id="liChartLine" viewBox="0 0 300 110" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="li_chart_axis" id="liChartAxis"></div>
+    </section>
+
+    <!-- ===================== 实体切换 ===================== -->
+    <nav class="li_admin_tabs" id="liAdminTabs" aria-label="管理实体切换">
+      <button type="button" data-res="works" class="li_admin_tabs--on">作品</button>
+      <button type="button" data-res="goods">商品</button>
+      <button type="button" data-res="users">用户</button>
+    </nav>
+
+    <!-- ===================== 列表 + 搜索 + 分页 ===================== -->
+    <section class="li_admin_panel">
+      <div class="li_admin_toolbar">
+        <label class="li_admin_search">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"/>
+            <path d="m16 16 4 4"/>
+          </svg>
+          <input id="liAdminSearch" type="search" placeholder="输入关键词搜索" autocomplete="off">
+        </label>
+        <button class="li_admin_add" id="liAdminAdd" type="button">新增</button>
+      </div>
+
+      <div class="li_admin_list" id="liAdminList"></div>
+      <div class="li_admin_pager" id="liAdminPager"></div>
+    </section>
+
+    <button class="li_admin_reset" id="liResetDemo" type="button">还原演示数据</button>
+  </div>
+
+  <!-- ===================== 新增 / 编辑弹窗 ===================== -->
+  <div class="li_admin_modal" id="liAdminModal" role="dialog" aria-modal="true" aria-labelledby="liModalTitle">
+    <div class="li_admin_dialog">
+      <h3 id="liModalTitle">新增</h3>
+      <form class="li_admin_form" id="liAdminForm" novalidate></form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

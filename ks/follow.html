@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：follow.html 关注频道（二级页面）· 常看的人 + 关注流
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关注 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="follow">
+  <div class="li_app">
+
+    <!-- ===================== 顶部频道导航栏 ===================== -->
+    <header class="li_nav">
+      <button class="li_menu" type="button" aria-label="侧边菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" />
+        </svg>
+        <span class="li_menu_badge">2</span>
+      </button>
+
+      <nav class="li_tabs" aria-label="频道切换">
+        <a class="li_tab" href="shop.html">商城</a>
+        <a class="li_tab li_tab--active" href="follow.html">关注</a>
+        <a class="li_tab" href="index.html">发现</a>
+        <a class="li_tab" href="category.html">同城</a>
+        <a class="li_tab" href="hot.html">热门</a>
+      </nav>
+
+      <div class="li_nav_icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" />
+          <path d="M16.5 9.5 21 14M21 9.5 16.5 14" />
+        </svg>
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.6" />
+            <path d="m15.8 15.8 4.4 4.4" />
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="li_main">
+      <h1 class="li_sr">关注频道</h1>
+
+      <!-- 常看的人：由 js/follow.js 渲染 -->
+      <section class="li_watch">
+        <div class="li_watch_head">
+          <strong>常看的人</strong>
+          <span>全部 ›</span>
+        </div>
+        <div class="li_watch_list" id="liWatchList"></div>
+      </section>
+
+      <!-- 关注流双列瀑布流 -->
+      <section class="li_feed li_feed--top">
+        <div class="li_col" id="liFeedLeft"></div>
+        <div class="li_col" id="liFeedRight"></div>
+      </section>
+    </main>
+
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item" href="index.html">首页</a>
+        <a class="li_tabbar_item li_tabbar_item--active" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+  <script src="js/follow.js"></script>
+</body>
+</html>

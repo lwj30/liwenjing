@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：shop.html 商城首页 · 搜索 / 分类入口 / 商品瀑布流
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>商城 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="shop">
+  <div class="li_app">
+
+    <header class="li_nav">
+      <button class="li_menu" type="button" aria-label="侧边菜单">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17" /></svg>
+        <span class="li_menu_badge">2</span>
+      </button>
+      <nav class="li_tabs" aria-label="频道切换">
+        <a class="li_tab li_tab--active" href="shop.html">商城</a>
+        <a class="li_tab" href="follow.html">关注</a>
+        <a class="li_tab" href="index.html">发现</a>
+        <a class="li_tab" href="category.html">同城</a>
+        <a class="li_tab" href="hot.html">热门</a>
+      </nav>
+      <div class="li_nav_icon">
+        <a href="search.html" aria-label="搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m15.8 15.8 4.4 4.4" /></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="li_main">
+      <h1 class="li_sr">快手商城</h1>
+
+      <!-- 搜索 -->
+      <div class="li_shop_search">
+        <label class="li_search_box">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m15.8 15.8 4.4 4.4" /></svg>
+          <input type="search" placeholder="洗衣液 抽纸 收纳好物">
+        </label>
+        <button class="li_shop_search_btn" type="button">搜索</button>
+      </div>
+
+      <!-- 金刚区 -->
+      <nav class="li_kingkong" aria-label="商城快捷入口">
+        <a class="li_kingkong_item" href="profile.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2" /><path d="M9 8h6M9 12h6M9 16h4" /></svg>
+          </span>
+          我的订单
+        </a>
+        <a class="li_kingkong_item" href="shop.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h2l2 10h9l2-7H7" /><circle cx="9" cy="19" r="1.4" /><circle cx="17" cy="19" r="1.4" /></svg>
+            <span class="li_kingkong_badge">3</span>
+          </span>
+          购物车
+        </a>
+        <a class="li_kingkong_item" href="setting.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="M3 10h18" /></svg>
+          </span>
+          充值中心
+        </a>
+        <a class="li_kingkong_item" href="hot.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 4 6 6-3 1-6 6-3-3 6-6Z" /><path d="m7 15-3 3 2 2 3-3" /></svg>
+          </span>
+          一元拍
+        </a>
+        <a class="li_kingkong_item" href="shop.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4Z" /><path d="M12 8v12" /></svg>
+          </span>
+          天天领券
+        </a>
+        <a class="li_kingkong_item" href="drama.html">
+          <span class="li_kingkong_icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2" /><path d="m10 10 4 2-4 2Z" /></svg>
+          </span>
+          短剧
+        </a>
+      </nav>
+
+      <!-- 分类 -->
+      <nav class="li_shop_cats" id="liShopCats" aria-label="商品分类"></nav>
+
+      <!-- 商品列表 -->
+      <section class="li_goods_grid" id="liGoodsGrid"></section>
+    </main>
+
+    <footer class="li_tabbar">
+      <div class="li_tabbar_row">
+        <a class="li_tabbar_item li_tabbar_item--active" href="index.html">首页</a>
+        <a class="li_tabbar_item" href="follow.html">精选</a>
+        <span class="li_tabbar_publish">
+          <span class="li_publish_btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </span>
+        </span>
+        <a class="li_tabbar_item" href="message.html">消息</a>
+        <a class="li_tabbar_item" href="profile.html">我</a>
+      </div>
+      <div class="li_indicator"></div>
+    </footer>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
