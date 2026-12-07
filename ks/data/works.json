@@ -1,8 +1,0 @@
-[
-  {"id":"w01","author":"阿沐的日常","handle":"@amu_daily","avatar":"images/avatar-amu.svg","cover":"images/cover-city.svg","title":"把日子调成慢速播放，去江边吹一会儿风","category":"生活","likes":12860,"comments":328,"location":"杭州·钱塘江边","time":"02:18","tone":"#c7e9d5"},
-  {"id":"w02","author":"山野食记","handle":"@wild_kitchen","avatar":"images/avatar-wild.svg","cover":"images/cover-food.svg","title":"山里人的晚饭：一锅热气腾腾的笋干焖肉","category":"美食","likes":9320,"comments":216,"location":"浙江·临安","time":"01:46","tone":"#f2c78e"},
-  {"id":"w03","author":"小满去旅行","handle":"@xiaoman_go","avatar":"images/avatar-travel.svg","cover":"images/cover-coast.svg","title":"凌晨五点的海，原来真的会发光","category":"旅行","likes":25400,"comments":812,"location":"福建·平潭","time":"00:58","tone":"#9fd6dc"},
-  {"id":"w04","author":"阿禾的房间","handle":"@ahe_studio","avatar":"images/avatar-ahe.svg","cover":"images/cover-room.svg","title":"周末十分钟，把出租屋变成春天","category":"生活","likes":7680,"comments":145,"location":"上海","time":"01:22","tone":"#efc3a4"},
-  {"id":"w05","author":"豆包同学","handle":"@doubao_pet","avatar":"images/avatar-pet.svg","cover":"images/cover-pet.svg","title":"小狗第一次坐地铁，全程认真观察人类","category":"萌宠","likes":38700,"comments":1204,"location":"成都","time":"00:39","tone":"#e7c58d"},
-  {"id":"w06","author":"周末去徒步","handle":"@weekend_hike","avatar":"images/avatar-travel.svg","cover":"images/cover-mountain.svg","title":"这条冷门徒步路线，走到云里去了","category":"旅行","likes":18400,"comments":509,"location":"云南·大理","time":"03:05","tone":"#adc9af"}
-]
