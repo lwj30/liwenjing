@@ -1,0 +1,12 @@
+{
+  "city": "大连市",
+  "subTabs": ["推荐", "美食", "风景", "生活"],
+  "items": [
+    { "cover": "img/u-01.jpg", "tag": "甘井子", "name": "提车日记｜今天把新车开回家", "views": "1.8万" },
+    { "cover": "img/u-03.jpg", "tag": "中山区", "name": "商业街的傍晚，人间烟火气", "views": "1.1万" },
+    { "cover": "img/u-04.jpg", "tag": "沙河口", "name": "街拍｜路边的黑色轿跑", "views": "8620" },
+    { "cover": "img/u-02.jpg", "tag": "家里厨房", "name": "直播切片：今天做红烧肉", "views": "7360" },
+    { "cover": "img/u-08.jpg", "tag": "高新园", "name": "冬日里的人像，光刚刚好", "views": "5230" },
+    { "cover": "img/u-13.jpg", "tag": "生活", "name": "生活小妙招：橙子加蜡烛", "views": "4310" }
+  ]
+}

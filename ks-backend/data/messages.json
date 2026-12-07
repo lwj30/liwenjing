@@ -1,0 +1,52 @@
+{
+  "types": [
+    { "key": "like", "name": "赞", "badge": 12 },
+    { "key": "comment", "name": "评论", "badge": 5 },
+    { "key": "fans", "name": "粉丝", "badge": 3 },
+    { "key": "system", "name": "系统", "badge": 0 }
+  ],
+  "list": [
+    {
+      "name": "半包薯条娱乐站",
+      "avatar": "img/avatar-3.svg",
+      "text": "哈哈哈哈哈姐妹你太可爱了",
+      "time": "刚刚",
+      "unread": true
+    },
+    {
+      "name": "蓝花楹心有所问",
+      "avatar": "img/avatar-2.svg",
+      "text": "第三期在哪里看呀，求指路",
+      "time": "10分钟前",
+      "unread": true
+    },
+    {
+      "name": "小鹿同学",
+      "avatar": "img/avatar-4.svg",
+      "text": "已关注，期待你的下一条作品",
+      "time": "1小时前",
+      "unread": false
+    },
+    {
+      "name": "Ally(分享版)",
+      "avatar": "img/avatar-1.svg",
+      "text": "谢谢喜欢，新视频已经发啦",
+      "time": "昨天",
+      "unread": false
+    },
+    {
+      "name": "快手小助手",
+      "avatar": "img/avatar-me.svg",
+      "text": "你的作品《大连的日落》已通过审核",
+      "time": "昨天",
+      "unread": false
+    },
+    {
+      "name": "大连同城",
+      "avatar": "img/avatar-4.svg",
+      "text": "你关注的话题有新内容更新",
+      "time": "2天前",
+      "unread": false
+    }
+  ]
+}
