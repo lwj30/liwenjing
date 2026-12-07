@@ -1,0 +1,108 @@
+/* ============================================================
+   作者：24001011030 李汶静
+   文件：js/search.js  搜索页 —— 关键词实时过滤（防抖）
+============================================================ */
+
+let liSearchAll = [];
+
+/** 转义正则特殊字符 */
+function liEscapeReg(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** 关键词高亮 */
+function liHighlight(text, keyword) {
+  if (!keyword) return text;
+  const reg = new RegExp('(' + liEscapeReg(keyword) + ')', 'gi');
+  return text.replace(reg, '<em>$1</em>');
+}
+
+/** 渲染搜索结果 */
+function liRenderSearch(keyword) {
+  const results = document.getElementById('liSearchResults');
+  const empty = document.getElementById('liSearchEmpty');
+  const def = document.getElementById('liSearchDefault');
+
+  const kw = keyword.trim();
+  if (!kw) {
+    def.hidden = false;
+    results.hidden = true;
+    empty.hidden = true;
+    results.innerHTML = '';
+    return;
+  }
+
+  const list = liSearchAll.filter(function (item) {
+    return item.title.indexOf(kw) >= 0 || item.author.indexOf(kw) >= 0;
+  });
+
+  def.hidden = true;
+
+  if (!list.length) {
+    results.hidden = true;
+    empty.hidden = false;
+    return;
+  }
+
+  empty.hidden = true;
+  results.hidden = false;
+  results.innerHTML = list
+    .map(function (item) {
+      return (
+        '<li class="li_result">' +
+          '<span class="li_result_thumb"><img src="' + item.cover + '" alt="' + item.title + '"></span>' +
+          '<div class="li_result_body">' +
+            '<p class="li_result_title">' + liHighlight(item.title, kw) + '</p>' +
+            '<p class="li_result_meta">' + item.author + ' · ' + item.type + '</p>' +
+          '</div>' +
+        '</li>'
+      );
+    })
+    .join('');
+}
+
+async function liInitSearch() {
+  const input = document.getElementById('liSearchInput');
+  const hotBox = document.getElementById('liHotChips');
+  const historyBox = document.getElementById('liHistoryChips');
+
+  try {
+    const data = await liFetchJSON('data/search.json');
+    liSearchAll = data.list;
+
+    /* 热门搜索 / 搜索历史 */
+    hotBox.innerHTML = data.hot
+      .map(function (word) {
+        return '<button class="li_chip" type="button" data-word="' + word + '">' + word + '</button>';
+      })
+      .join('');
+
+    historyBox.innerHTML = data.history
+      .map(function (word) {
+        return '<button class="li_chip" type="button" data-word="' + word + '">' + word + '</button>';
+      })
+      .join('');
+
+    /* 点击标签直接搜索 */
+    document.querySelectorAll('.li_chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        input.value = chip.dataset.word;
+        liRenderSearch(input.value);
+      });
+    });
+
+    /* 输入实时过滤 + 防抖（JS 效果 7） */
+    let timer = null;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      timer = setTimeout(function () {
+        liRenderSearch(input.value);
+      }, 200);
+    });
+  } catch (err) {
+    document.getElementById('liSearchEmpty').hidden = false;
+    document.getElementById('liSearchEmpty').textContent = '数据加载失败，请通过本地服务器访问';
+  }
+}
+
+document.addEventListener('DOMContentLoaded', liInitSearch);
