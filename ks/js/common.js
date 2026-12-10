@@ -5,7 +5,7 @@
 ============================================================ */
 
 /* 后端服务基地址：本地演示为 8040 端口，后端单独部署后改为线上地址 */
-const LI_API_BASE = 'http://127.0.0.1:8040';
+const LI_API_BASE = 'https://li2567123.pythonanywhere.com';
 
 /* 本地数据文件名 -> 后端接口路径映射（页面展示数据走 /api/page/<名称>） */
 const LI_PAGE_DATA = ['feed', 'feed-follow', 'category', 'detail', 'messages',
