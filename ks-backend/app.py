@@ -26,6 +26,8 @@ from flask import Flask, g, jsonify, request, send_from_directory
 from db import DB_PATH, connect, init_db
 
 app = Flask(__name__)
+# 模块级初始化数据库（幂等，建表 IF NOT EXISTS）——兼容 WSGI 部署（PythonAnywhere/gunicorn）
+init_db()
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IMG_DIR = os.path.join(BASE_DIR, 'img')
@@ -472,7 +474,6 @@ def handle_server_error(error):
 
 
 if __name__ == '__main__':
-    init_db()
     # 本地运行默认 127.0.0.1:8040；部署到 PaaS 平台时读取 PORT 环境变量并监听 0.0.0.0
     port = int(os.environ.get('PORT', 8040))
     host = os.environ.get('HOST', '127.0.0.1')
