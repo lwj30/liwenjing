@@ -1,16 +1,19 @@
 /* ============================================================
    项目：快手 APP 移动端网站（高级网页设计 I 三级项目）
    作者：24001011030 李汶静
-   时间：2026-12-06
-   文件：js/login.js  登录页交互（表单校验 / 密码显隐 / token 保存 / 回跳）
+   时间：2026-12-12
+   文件：js/login.js  登录页交互（验证码 / 角色入口 / token 保存 / 回跳）
 ============================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
   const form = document.getElementById('loginForm');
   const phoneInput = document.getElementById('phone');
   const pwdInput = document.getElementById('pwd');
+  const captchaInput = document.getElementById('captcha');
   const phoneErr = document.getElementById('phoneErr');
   const pwdErr = document.getElementById('pwdErr');
+  const captchaErr = document.getElementById('captchaErr');
+  const captchaImage = document.getElementById('captchaImage');
   const loginBtn = document.getElementById('loginBtn');
   const eyeBtn = document.getElementById('eyeBtn');
   const backBtn = document.getElementById('backBtn');
@@ -18,15 +21,30 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const PWD_RE = /^[A-Za-z0-9_]{6,20}$/;
+  const params = new URLSearchParams(location.search);
+  const source = params.get('source') === 'admin' || params.get('redirect') === 'admin.html'
+    ? 'admin'
+    : 'user';
+  const submitText = source === 'admin' ? '登录后台' : '登录';
+  let captchaId = '';
 
-  /* 已登录则直接进入目标页 */
-  if (liAuth.user()) {
-    location.replace(liResolveRedirect());
-    return;
+  if (source === 'admin') {
+    document.querySelector('.li_auth_head h1').textContent = '后台管理员登录';
+    loginBtn.textContent = submitText;
+  }
+
+  /* 已登录且角色匹配才允许直接回跳；跨端登录时清除原登录态。 */
+  const currentUser = liAuth.user();
+  if (currentUser) {
+    if (currentUser.role === source) {
+      location.replace(liResolveRedirect());
+      return;
+    }
+    liAuth.clear();
   }
 
   /* 注册成功后带回手机号，自动填入 */
-  const presetPhone = new URLSearchParams(location.search).get('phone');
+  const presetPhone = params.get('phone');
   if (presetPhone && PHONE_RE.test(presetPhone)) {
     phoneInput.value = presetPhone;
     setTimeout(function () {
@@ -35,12 +53,14 @@ document.addEventListener('DOMContentLoaded', function () {
     liToast('注册成功，请输入密码登录');
   }
 
-  /** 解析并校验回跳地址，避免跳到站外 */
+  /** 解析并校验回跳地址，保留详情页等页面的站内查询参数 */
   function liResolveRedirect() {
-    const params = new URLSearchParams(location.search);
-    const target = params.get('redirect') || 'index.html';
-    const allow = ['index.html', 'admin.html', 'profile.html', 'setting.html'];
-    return allow.indexOf(target) > -1 ? target : 'index.html';
+    const fallback = source === 'admin' ? 'admin.html' : 'index.html';
+    const target = params.get('redirect') || fallback;
+    const page = target.split('?')[0];
+    const allow = ['index.html', 'admin.html', 'profile.html', 'setting.html',
+      'follow.html', 'message.html', 'chat.html', 'detail.html'];
+    return allow.indexOf(page) > -1 ? target : fallback;
   }
 
   function setError(input, target, message) {
@@ -76,14 +96,43 @@ document.addEventListener('DOMContentLoaded', function () {
     return true;
   }
 
+  function validateCaptcha() {
+    if (!/^[A-Za-z0-9]{4}$/.test(captchaInput.value.trim())) {
+      setError(captchaInput, captchaErr, '请输入 4 位图形验证码');
+      return false;
+    }
+    setError(captchaInput, captchaErr, '');
+    return true;
+  }
+
+  async function loadCaptcha() {
+    captchaId = '';
+    captchaInput.value = '';
+    captchaImage.textContent = '加载中…';
+    try {
+      const result = await liApi.captcha();
+      if (result.code !== 0) throw new Error(result.message);
+      captchaId = result.data.captchaId;
+      captchaImage.innerHTML = result.data.svg;
+    } catch (err) {
+      captchaImage.textContent = '点击重试';
+      setError(captchaInput, captchaErr, '验证码加载失败，请点击右侧重试');
+    }
+  }
+
   phoneInput.addEventListener('blur', validatePhone);
   pwdInput.addEventListener('blur', validatePwd);
+  captchaInput.addEventListener('blur', validateCaptcha);
   phoneInput.addEventListener('input', function () {
     if (phoneErr.textContent) validatePhone();
   });
   pwdInput.addEventListener('input', function () {
     if (pwdErr.textContent) validatePwd();
   });
+  captchaInput.addEventListener('input', function () {
+    if (captchaErr.textContent) validateCaptcha();
+  });
+  captchaImage.addEventListener('click', loadCaptcha);
 
   /* 密码显隐 */
   eyeBtn.addEventListener('click', function () {
@@ -93,15 +142,23 @@ document.addEventListener('DOMContentLoaded', function () {
     eyeBtn.setAttribute('aria-label', show ? '隐藏密码' : '显示密码');
   });
 
-  /* 提交登录 */
+  /* 提交登录：手机号、密码、验证码和登录入口全部由后端再次校验 */
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    if (!validatePhone() || !validatePwd()) return;
+    if (!validatePhone() || !validatePwd() || !validateCaptcha()) return;
 
     loginBtn.disabled = true;
     loginBtn.textContent = '登录中…';
-
-    const result = await liApi.login(phoneInput.value.trim(), pwdInput.value);
+    let result;
+    try {
+      result = await liApi.login(phoneInput.value.trim(), pwdInput.value, {
+        source: source,
+        captchaId: captchaId,
+        captcha: captchaInput.value.trim()
+      });
+    } catch (err) {
+      result = { code: -1, message: '网络异常，请稍后重试' };
+    }
 
     if (result.code === 0) {
       liToast('登录成功，正在进入…');
@@ -112,14 +169,17 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     loginBtn.disabled = false;
-    loginBtn.textContent = '登录';
+    loginBtn.textContent = submitText;
     if (result.code === 1003) {
       setError(pwdInput, pwdErr, result.message);
       pwdInput.select();
+    } else if (result.code === 1007 || result.code === -1) {
+      setError(captchaInput, captchaErr, result.message);
     } else {
       setError(phoneInput, phoneErr, result.message);
     }
     liToast(result.message);
+    loadCaptcha();
   });
 
   /* 返回：优先历史记录，否则回首页 */
@@ -127,11 +187,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (history.length > 1) {
       history.back();
     } else {
-      location.href = 'index.html';
+      location.href = source === 'admin' ? 'admin.html' : 'index.html';
     }
   });
 
   forgotBtn.addEventListener('click', function () {
     liToast('演示项目暂未开放找回密码，请使用演示账号');
   });
+
+  loadCaptcha();
 });

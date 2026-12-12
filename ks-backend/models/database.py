@@ -2,23 +2,16 @@
 # ============================================================
 # 项目：快手 APP 移动端网站（高级网页设计 I 三级项目）
 # 作者：24001011030 李汶静
-# 时间：2026-12-07
-# 文件：db.py  SQLite 数据库连接与建表脚本
-# 说明：
-#   1. 数据库文件 ks.db 与本脚本同目录，由 seed.py 导入测试数据；
-#   2. 共 6 张表：用户表、作品表、商品表、评论表、点赞关联表（多对多）、
-#      页面数据表（信息流/同城/消息等展示型数据的文档表）；
-#   3. 评论表通过 work_id / user_id 外键关联作品表与用户表，
-#      点赞关联表通过复合主键实现用户与作品的多对多联系。
+# 时间：2026-12-12
+# 文件：models/database.py  SQLite 连接、建表与请求级连接管理
 # ============================================================
 
-import os
 import sqlite3
 
-# 数据库文件路径（与 db.py 同目录）
-DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ks.db')
+from flask import g
 
-# 建表语句：全部使用 CREATE TABLE IF NOT EXISTS，可重复执行
+from config import DB_PATH
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS li_users (
     "id"           INTEGER PRIMARY KEY,
@@ -85,11 +78,21 @@ CREATE TABLE IF NOT EXISTS li_pages (
     "page"    TEXT PRIMARY KEY,
     "payload" TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS li_interactions (
+    "kind"     TEXT NOT NULL,
+    "target"   TEXT NOT NULL,
+    "user_id"  INTEGER NOT NULL DEFAULT 1,
+    "value"    INTEGER NOT NULL DEFAULT 1,
+    "content"  TEXT,
+    "time"     TEXT,
+    PRIMARY KEY ("kind", "target", "user_id")
+);
 """
 
 
 def connect():
-    """建立数据库连接，返回带字典行工厂的连接对象"""
+    """建立带字典行工厂的 SQLite 连接。"""
     con = sqlite3.connect(DB_PATH)
     con.row_factory = sqlite3.Row
     con.execute('PRAGMA foreign_keys = ON')
@@ -97,10 +100,23 @@ def connect():
 
 
 def init_db():
-    """创建全部数据表（幂等）"""
+    """幂等创建全部数据表，兼容本地启动与 WSGI 导入。"""
     con = sqlite3.connect(DB_PATH)
     try:
         con.executescript(SCHEMA)
         con.commit()
     finally:
         con.close()
+
+
+def get_db():
+    """每个 Flask 请求上下文复用一个连接。"""
+    if 'db' not in g:
+        g.db = connect()
+    return g.db
+
+
+def close_db(exception=None):
+    db = g.pop('db', None)
+    if db is not None:
+        db.close()

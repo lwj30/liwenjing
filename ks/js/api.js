@@ -1,24 +1,22 @@
 /* ============================================================
    项目：快手 APP 移动端网站（高级网页设计 I 三级项目）
    作者：24001011030 李汶静
-   时间：2026-12-07
+   时间：2026-12-12
    文件：js/api.js  统一数据接口层（调用独立部署的 Flask 后端）
    说明：
      1. 所有数据通过后端 HTTP 接口获取，后端统一返回 { code, message, data }，
         code=0 表示成功；数据库存于后端 SQLite，前端不再保存任何数据文件；
-     2. 登录成功后由后端签发 token（Base64 JSON，7 天有效），保存在
-        localStorage 的 li_token_v1，后台增删改接口自动携带该 token；
-     3. 密码哈希（SHA-256）在后端完成，前端不参与密码加密。
+     2. 登录成功后由后端签发 HMAC 签名 token（7 天有效），保存在
+        localStorage 的 li_token_v1，受保护接口自动携带该 token；
+     3. 密码哈希（SHA-256）在后端完成，登录注册均需一次性图形验证码。
 ============================================================ */
 
 const LI_TOKEN_KEY = 'li_token_v1';
 
-function liB64Encode(obj) {
-  return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
-}
-
 function liB64Decode(str) {
-  return JSON.parse(decodeURIComponent(escape(atob(str))));
+  const normalized = String(str).replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized + '='.repeat((4 - normalized.length % 4) % 4);
+  return JSON.parse(decodeURIComponent(escape(atob(padded))));
 }
 
 /* ==========================================================
@@ -35,7 +33,12 @@ const liAuth = {
     const token = this.token();
     if (!token) return null;
     try {
-      const payload = liB64Decode(token);
+      const parts = token.split('.');
+      if (parts.length !== 2) {
+        this.clear();
+        return null;
+      }
+      const payload = liB64Decode(parts[0]);
       if (!payload.exp || payload.exp < Date.now()) {
         this.clear();
         return null;
@@ -57,17 +60,23 @@ const liAuth = {
     localStorage.removeItem(LI_TOKEN_KEY);
   },
 
-  /** 退出登录 */
+  /** 退出登录：管理员回后台入口，普通用户回前台登录页 */
   logout: function () {
+    const user = this.user();
+    const isAdmin = user && user.role === 'admin';
     this.clear();
-    location.replace('login.html');
+    location.replace(isAdmin ? 'login.html?redirect=admin.html&source=admin' : 'login.html');
   },
 
-  /** 页面守卫：未登录跳转登录页，并记录回跳地址 */
-  require: function (page) {
-    if (this.user()) return true;
+  /** 页面守卫：校验有效期与角色，并记录登录后的回跳地址 */
+  require: function (page, role) {
+    const expectedRole = role || 'user';
+    const user = this.user();
+    if (user && user.role === expectedRole) return true;
+    if (user) this.clear();
     const target = page || ((location.pathname.split('/').pop() || 'index.html') + location.search);
-    location.replace('login.html?redirect=' + encodeURIComponent(target));
+    const source = expectedRole === 'admin' ? '&source=admin' : '';
+    location.replace('login.html?redirect=' + encodeURIComponent(target) + source);
     return false;
   }
 };
@@ -103,7 +112,8 @@ const liApi = {
     if (result && result.code === 401) {
       liAuth.clear();
       const page = location.pathname.split('/').pop() || 'index.html';
-      location.replace('login.html?redirect=' + encodeURIComponent(page + location.search));
+      const source = page === 'admin.html' ? '&source=admin' : '';
+      location.replace('login.html?redirect=' + encodeURIComponent(page + location.search) + source);
       return true;
     }
     return false;
@@ -133,12 +143,24 @@ const liApi = {
     return this.list(res, Object.assign({}, options, { kw: kw }));
   },
 
-  /** POST 登录：成功后保存后端签发的 token */
-  async login(phone, pwd) {
+  /** GET 一次性图形验证码 */
+  async captcha() {
+    return liApiRequest('/api/captcha', { auth: false });
+  },
+
+  /** POST 登录：区分前台用户入口与后台管理员入口 */
+  async login(phone, pwd, options) {
+    const opts = options || {};
     const result = await liApiRequest('/api/login', {
       method: 'POST',
       auth: false,
-      body: { phone: phone, pwd: pwd }
+      body: {
+        phone: phone,
+        pwd: pwd,
+        source: opts.source || 'user',
+        captchaId: opts.captchaId || '',
+        captcha: opts.captcha || ''
+      }
     });
     if (result.code === 0 && result.data && result.data.token) {
       liAuth.save(result.data.token);
@@ -155,12 +177,12 @@ const liApi = {
     });
   },
 
-  /** 后台鉴权：未登录时跳转登录页 */
+  /** 后台鉴权：仅管理员角色可进入 */
   adminAuth: function () {
     const user = liAuth.user();
-    if (user) return user;
-    const page = location.pathname.split('/').pop() || 'admin.html';
-    location.replace('login.html?redirect=' + encodeURIComponent(page));
+    if (user && user.role === 'admin') return user;
+    if (user) liAuth.clear();
+    location.replace('login.html?redirect=admin.html&source=admin');
     return null;
   },
 
@@ -199,6 +221,43 @@ const liApi = {
   /** 还原演示数据（后端重建数据库并导入初始测试数据） */
   async resetDemo() {
     const result = await liApiRequest('/api/admin/reset', { method: 'POST' });
+    this.handle401(result);
+    return result;
+  },
+
+  /* ==========================================================
+     全栈互动接口（点赞 / 收藏 / 关注 / 评论）
+  ============================================================ */
+
+  /** 统一内容详情：数字 id 从作品表合成，v1001 用页面详情 */
+  async detailById(target) {
+    const result = await liApiRequest('/api/detail/' + encodeURIComponent(target));
+    return result;
+  },
+
+  /** 写入互动状态：kind=like/favorite/follow，value=true/false */
+  async interact(kind, target, value) {
+    const result = await liApiRequest('/api/interact', {
+      method: 'POST',
+      body: { kind: kind, target: String(target), value: !!value }
+    });
+    this.handle401(result);
+    return result;
+  },
+
+  /** 读取当前登录用户对某目标的互动状态 */
+  async interactions(target) {
+    const result = await liApiRequest('/api/interactions/' + encodeURIComponent(target));
+    this.handle401(result);
+    return result;
+  },
+
+  /** 发表评论（用户身份由后端 token 确定） */
+  async addComment(workId, text, name) {
+    const result = await liApiRequest('/api/comments', {
+      method: 'POST',
+      body: { work_id: workId, text: text, name: name || '我' }
+    });
     this.handle401(result);
     return result;
   }

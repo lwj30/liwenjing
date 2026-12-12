@@ -22,6 +22,7 @@
 | 三级 | `detail.html` | 内容详情 · 视频播放 + AI 智能摘要 + 评论区 |
 | 三级 | `search.html` | 搜索页 · 热门搜索 + 实时过滤 |
 | 三级 | `message.html` | 消息页 · 消息分类 + 会话列表 |
+| 三级 | `chat.html` | 聊天页 · 私信会话详情 + 发送消息 |
 | 一级 | `profile.html` | 我的 · 个人资料 + 作品九宫格 |
 | 二级 | `setting.html` | 个人设置 · 账号 / 通知 / 通用 / 退出登录 |
 | 登录 | `login.html` | 登录页 · 表单校验 + 密码显隐 + 登录态持久化 |
@@ -55,7 +56,7 @@ ks/
 │   └── style.css       全局重置 + 公共组件 + 各页面布局 + 动效
 ├── js/
 │   ├── common.js       fetch 封装 / 轻提示 / 数字格式化 / 抽屉 / 回到顶部
-│   ├── api.js          统一接口层 + 登录鉴权 + 密码哈希 + 后台统计
+│   ├── api.js          统一接口层 + 签名 token + 角色鉴权 + 后台统计
 │   ├── fx.js           登录/注册页 canvas 粒子动画
 │   ├── ai.js           详情页 AI 智能摘要（本地演示 + 可选在线模型）
 │   ├── login.js        登录校验与跳转
@@ -74,12 +75,15 @@ ks/
 │   ├── hot.js          热榜渲染
 │   └── drama.js        短剧渲染
 ├── ks-backend/         独立后端服务（Flask + SQLite，与 ks 目录平级存放）
-│   ├── app.py          全部 REST 接口（统一响应 { code, message, data }）
-│   ├── db.py           数据库建表脚本（6 张表，含多对多关联）
+│   ├── app.py          Flask 应用入口与控制器蓝图注册
+│   ├── config.py       数据库、token、验证码与实体集中配置
+│   ├── controllers/    认证 / 内容 / 后台 REST 接口控制器
+│   ├── services/       鉴权、内容、互动与后台统计业务层
+│   ├── models/         SQLite 建表、连接与 SQL 持久化层
 │   ├── seed.py         测试数据导入脚本
 │   ├── ks.db           SQLite 数据库文件
 │   ├── img/            图片资源（由 /api/img/ 接口返回）
-│   └── test_api.py     接口测试脚本（32 项用例）
+│   └── test_api.py     接口与鉴权测试脚本（69 项用例）
 ├── AGENT.md            AI / 开发协作约定
 ├── README.md           项目说明
 ├── 24001011030-李汶静-提示词记录.md
@@ -93,22 +97,26 @@ ks/
 
 - **HTML5**：语义化标签 `header / nav / main / section / article / figure / figcaption / footer`。
 - **CSS3**：Flex 与 Grid 布局；不使用表格布局、不使用 float 布局；全局公共重置样式；公共组件样式复用。
-- **JavaScript（ES6+）**：原生 `fetch`、Promise、async/await、Web Crypto SHA-256；无任何第三方库、无框架、无插件。
+- **JavaScript（ES6+）**：原生 `fetch`、Promise、async/await、Canvas 与 SVG；无任何第三方库、无框架、无插件。
 - **图标**：全部使用内联 SVG 与本地 SVG 文件，不引用任何在线 CDN。
 - **命名规范**：CSS 类名与关键 JS 全局方法统一使用姓名拼音前缀 `li`（如 `.li_app`、`.li_card`、`liApi`、`liAuth`）。
 
 ### 4.2 数据层（前后端分离）
 
 - 前端不存放任何数据与图片，页面数据通过 `liFetchJSON()` / `liApiRequest()` 请求 Flask 后端接口；
-- 后端数据库为 SQLite（`ks-backend/ks.db`，6 张表），后台增删改实时写入数据库；
+- 后端数据库为 SQLite（`ks-backend/ks.db`，7 张表），后台增删改实时写入数据库；
 - 图片由后端图片接口 `/api/img/<文件名>` 返回，接口响应中的图片地址为后端绝对地址；
 - 统一响应格式：`{ code, message, data }`。
 
 ### 4.3 登录与权限
 
-- 登录成功签发 Base64 JSON token，7 天有效，保存在 `li_token_v1`；
-- 密码使用 Web Crypto SHA-256 哈希存储，`file://` 下回退 FNV-1a；
-- 后台页面调用 `liApi.adminAuth()`，未登录跳转 `login.html?redirect=admin.html`；
+- 登录成功签发 `payload.signature` 双段 token，后端使用 HMAC-SHA256 验证签名，7 天有效，保存在 `li_token_v1`；
+- 密码仅在后端进行 SHA-256 哈希与校验，数据库不保存明文；
+- 登录、注册均需后端签发的一次性 4 位 SVG 图形验证码，5 分钟有效且不可重复使用；
+- 前台仅允许 `user` 角色登录，后台入口仅允许 `admin` 角色登录，普通用户调用后台接口返回 `403`；
+- 关注、消息、聊天、个人中心、设置页具有前端页面守卫，对应个人数据接口同时由后端鉴权；
+- 点赞、收藏、关注和发表评论必须携带普通用户 token，后端从 token 确定用户身份，不再使用默认用户；
+- 用户列表仅管理员可访问，用户详情仅本人或管理员可访问，所有用户响应均移除 `passwordHash`；
 - 侧边栏与个人中心会显示当前登录账号。
 
 ### 4.4 AI 能力
@@ -141,8 +149,8 @@ ks/
 9. 商品详情根据 `?id=` 渲染不同商品。
 10. 短剧选集切换、热榜标签切换。
 11. 左上角三条横线打开侧边栏抽屉（遮罩 / 关闭按钮 / Esc）。
-12. 登录页手机号与密码校验、密码显隐、回跳白名单。
-13. 注册页手机号/昵称/密码/确认密码/协议校验、密码强度条。
+12. 登录页手机号、密码、图形验证码校验，密码显隐、角色入口与安全回跳。
+13. 注册页手机号/昵称/密码/确认密码/验证码/协议校验、密码强度条。
 14. 后台作品/商品/用户三实体切换、搜索、分页、新增、编辑、删除。
 15. 后台登录鉴权拦截、退出登录。
 16. 后台仪表盘统计卡与图表由 `liApi.adminStats()` 实时计算。
@@ -156,17 +164,22 @@ ks/
 | GET | `/api/works` | 作品列表（page/size 分页 + kw 搜索） |
 | GET | `/api/works/<id>` | 作品详情 |
 | GET | `/api/goods`、`/api/goods/<id>` | 商品列表 / 详情 |
-| GET | `/api/users`、`/api/users/<id>` | 用户列表 / 详情 |
-| GET | `/api/comments?work_id=1` | 评论列表 |
-| GET | `/api/page/<name>` | 页面展示数据（feed / hot / drama / search / shop / category / messages / detail / user 等） |
+| GET | `/api/users`、`/api/users/<id>` | 用户列表（仅管理员）/ 本人或管理员详情，不返回密码哈希 |
+| GET | `/api/comments?work_id=1` | 评论列表（公开） |
+| GET | `/api/page/<name>` | 页面展示数据；feed-follow / messages / user 需普通用户登录 |
 | GET | `/api/search?kw=` | 全局搜索（作品 + 商品） |
+| GET | `/api/detail/<id>` | 统一内容详情（登录后叠加本人互动状态） |
+| POST | `/api/interact` | 点赞 / 收藏 / 关注写入（需普通用户 token） |
+| GET | `/api/interactions/<id>` | 当前登录用户的互动状态（需普通用户 token） |
+| POST | `/api/comments` | 发表评论（需普通用户 token，身份取自 token） |
 | GET | `/api/img/<文件名>` | 图片接口（前端全部图片由此获取） |
-| POST | `/api/login`、`/api/register` | 登录 / 注册（密码 SHA-256 哈希在后端校验） |
-| POST/PUT/DELETE | `/api/admin/<works\|goods\|users>` | 后台三实体增删改（需 Bearer token） |
-| GET | `/api/admin/stats` | 仪表盘统计（分类 / 状态分布、近 7 天趋势） |
-| POST | `/api/admin/reset` | 还原演示数据 |
+| GET | `/api/captcha` | 生成一次性 4 位 SVG 图形验证码 |
+| POST | `/api/login`、`/api/register` | 登录 / 注册（验证码校验 + 前后台角色隔离） |
+| POST/PUT/DELETE | `/api/admin/<works\|goods\|users>` | 后台三实体增删改（仅管理员 token） |
+| GET | `/api/admin/stats` | 仪表盘真实统计（仅管理员 token） |
+| POST | `/api/admin/reset` | 还原演示数据（仅管理员 token） |
 
-接口测试脚本：`ks-backend/test_api.py`（32 项用例全部通过）；接口详情见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
+接口测试脚本：`ks-backend/test_api.py`（69 项用例全部通过）；接口详情见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
 
 ## 七、运行指南
 
@@ -187,7 +200,11 @@ cd ks
 python -m http.server 8030
 ```
 
-浏览器打开 <http://localhost:8030/index.html>。后端地址在 `js/common.js` 的 `LI_API_BASE` 中配置（默认 `http://127.0.0.1:8040`，后端部署到线上后改为线上地址）。
+浏览器打开 <http://localhost:8030/index.html>。
+
+**后端地址策略（js/common.js）**：默认使用本地后端 `http://127.0.0.1:8040`；若本地后端未启动，页面请求失败时会自动降级到线上备份地址，保证随时可演示。如需强制走线上，把 `LI_FORCE_REMOTE` 改为 `true` 即可。
+
+**全栈互动说明**：普通用户登录后，详情页的点赞 / 收藏 / 关注写入后端 `li_interactions` 表，发表评论写入 `li_comments` 表，刷新页面后状态保留；未登录会被拦截到登录页。数据库由 `seed.py` 初始化，管理员可用后台「还原演示数据」按钮一键重置。
 
 **在线访问（GitHub Pages）**
 
@@ -197,8 +214,8 @@ python -m http.server 8030
 
 | 角色 | 手机号 | 密码 | 说明 |
 | --- | --- | --- | --- |
-| 管理员 | 13900000000 | admin123 | 可进入后台管理 |
-| 普通用户 | 13800000000 | admin123 | 普通浏览 |
+| 管理员 | 13900000000 | admin123 | 仅后台登录入口，可管理作品 / 商品 / 用户 |
+| 普通用户 | 13800000000 | admin123 | 前台用户端登录，可使用个人数据与互动功能 |
 | 禁用账号 | 13700000000 | admin123 | 登录时提示账号被禁用 |
 
 > 也可在注册页新建账号，注册后密码以哈希形式保存。

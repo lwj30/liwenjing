@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：chat.html 聊天页 · 私信会话详情（消息页会话点击进入）
+  说明：数据由后端 /api/page/messages 通过 ?id= 定位对应会话渲染
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>聊天 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="chat">
+  <div class="li_app li_app--plain li_chat">
+
+    <header class="li_head li_head--left li_chat_head">
+      <a class="li_chat_back" href="message.html" aria-label="返回消息">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+      </a>
+      <h1 class="li_head_title" id="liChatName">聊天</h1>
+      <span class="li_chat_more" aria-label="更多">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.6" fill="#222" stroke="none" />
+          <circle cx="12" cy="12" r="1.6" fill="#222" stroke="none" />
+          <circle cx="19" cy="12" r="1.6" fill="#222" stroke="none" />
+        </svg>
+      </span>
+    </header>
+
+    <main class="li_chat_body" id="liChatBody">
+      <!-- 聊天消息由 js/chat.js 渲染 -->
+    </main>
+
+    <form class="li_chat_bar" id="liChatForm" onsubmit="return false">
+      <input class="li_chat_input" id="liChatInput" type="text" maxlength="200" placeholder="发消息...">
+      <button class="li_chat_send" id="liChatSend" type="submit">发送</button>
+    </form>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

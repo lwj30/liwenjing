@@ -1,8 +1,8 @@
 /* ============================================================
    项目：快手 APP 移动端网站（高级网页设计 I 三级项目）
    作者：24001011030 李汶静
-   时间：2026-12-06
-   文件：js/register.js  注册页交互（表单校验 / 密码强度 / 写入用户表）
+   时间：2026-12-12
+   文件：js/register.js  注册页交互（表单校验 / 密码强度 / 图形验证码）
 ============================================================ */
 
 document.addEventListener('DOMContentLoaded', function () {
@@ -11,12 +11,15 @@ document.addEventListener('DOMContentLoaded', function () {
   const nameInput = document.getElementById('name');
   const pwdInput = document.getElementById('pwd');
   const pwd2Input = document.getElementById('pwd2');
+  const captchaInput = document.getElementById('captcha');
   const agreeInput = document.getElementById('agree');
   const phoneErr = document.getElementById('phoneErr');
   const nameErr = document.getElementById('nameErr');
   const pwdErr = document.getElementById('pwdErr');
   const pwd2Err = document.getElementById('pwd2Err');
+  const captchaErr = document.getElementById('captchaErr');
   const agreeErr = document.getElementById('agreeErr');
+  const captchaImage = document.getElementById('captchaImage');
   const registerBtn = document.getElementById('registerBtn');
   const eyeBtn = document.getElementById('eyeBtn');
   const backBtn = document.getElementById('backBtn');
@@ -27,8 +30,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const PWD_RE = /^[A-Za-z0-9_]{6,20}$/;
+  let captchaId = '';
 
-  /* 已登录用户无需注册 */
+  /* 已登录的普通用户无需注册，管理员也不能使用前台注册页 */
   if (liAuth.user()) {
     location.replace('index.html');
     return;
@@ -116,6 +120,15 @@ document.addEventListener('DOMContentLoaded', function () {
     return true;
   }
 
+  function validateCaptcha() {
+    if (!/^[A-Za-z0-9]{4}$/.test(captchaInput.value.trim())) {
+      setError(captchaInput, captchaErr, '请输入 4 位图形验证码');
+      return false;
+    }
+    setError(captchaInput, captchaErr, '');
+    return true;
+  }
+
   function validateAgree() {
     if (!agreeInput.checked) {
       agreeErr.textContent = '请先阅读并同意用户协议';
@@ -125,10 +138,26 @@ document.addEventListener('DOMContentLoaded', function () {
     return true;
   }
 
+  async function loadCaptcha() {
+    captchaId = '';
+    captchaInput.value = '';
+    captchaImage.textContent = '加载中…';
+    try {
+      const result = await liApi.captcha();
+      if (result.code !== 0) throw new Error(result.message);
+      captchaId = result.data.captchaId;
+      captchaImage.innerHTML = result.data.svg;
+    } catch (err) {
+      captchaImage.textContent = '点击重试';
+      setError(captchaInput, captchaErr, '验证码加载失败，请点击右侧重试');
+    }
+  }
+
   phoneInput.addEventListener('blur', validatePhone);
   nameInput.addEventListener('blur', validateName);
   pwdInput.addEventListener('blur', validatePwd);
   pwd2Input.addEventListener('blur', validatePwd2);
+  captchaInput.addEventListener('blur', validateCaptcha);
 
   phoneInput.addEventListener('input', function () {
     if (phoneErr.textContent) validatePhone();
@@ -144,7 +173,11 @@ document.addEventListener('DOMContentLoaded', function () {
   pwd2Input.addEventListener('input', function () {
     if (pwd2Err.textContent) validatePwd2();
   });
+  captchaInput.addEventListener('input', function () {
+    if (captchaErr.textContent) validateCaptcha();
+  });
   agreeInput.addEventListener('change', validateAgree);
+  captchaImage.addEventListener('click', loadCaptcha);
 
   /* 密码显隐 */
   eyeBtn.addEventListener('click', function () {
@@ -157,17 +190,24 @@ document.addEventListener('DOMContentLoaded', function () {
   /* 提交注册 */
   form.addEventListener('submit', async function (event) {
     event.preventDefault();
-    const ok = [validatePhone(), validateName(), validatePwd(), validatePwd2(), validateAgree()];
-    if (ok.indexOf(false) > -1) return;
+    const valid = [validatePhone(), validateName(), validatePwd(), validatePwd2(),
+      validateCaptcha(), validateAgree()];
+    if (valid.indexOf(false) > -1) return;
 
     registerBtn.disabled = true;
     registerBtn.textContent = '注册中…';
-
-    const result = await liApi.register({
-      phone: phoneInput.value.trim(),
-      name: nameInput.value.trim(),
-      pwd: pwdInput.value
-    });
+    let result;
+    try {
+      result = await liApi.register({
+        phone: phoneInput.value.trim(),
+        name: nameInput.value.trim(),
+        pwd: pwdInput.value,
+        captchaId: captchaId,
+        captcha: captchaInput.value.trim()
+      });
+    } catch (err) {
+      result = { code: -1, message: '网络异常，请稍后重试' };
+    }
 
     if (result.code === 0) {
       liToast('注册成功，正在跳转登录…');
@@ -179,8 +219,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
     registerBtn.disabled = false;
     registerBtn.textContent = '注册并登录';
-    setError(phoneInput, phoneErr, result.message);
+    if (result.code === 1007 || result.code === -1) {
+      setError(captchaInput, captchaErr, result.message);
+    } else {
+      setError(phoneInput, phoneErr, result.message);
+    }
     liToast(result.message);
+    loadCaptcha();
   });
 
   backBtn.addEventListener('click', function () {
@@ -197,4 +242,6 @@ document.addEventListener('DOMContentLoaded', function () {
   privacyLink.addEventListener('click', function () {
     liToast('演示项目：隐私政策内容略');
   });
+
+  loadCaptcha();
 });

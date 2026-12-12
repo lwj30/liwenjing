@@ -4,8 +4,27 @@
    文件：js/common.js  公共工具（后端请求封装 / 提示 / 数字格式化 / 回到顶部）
 ============================================================ */
 
-/* 后端服务基地址：本地演示为 8040 端口，后端单独部署后改为线上地址 */
-const LI_API_BASE = 'https://li2567123.pythonanywhere.com';
+/* ============================================================
+   后端服务基地址（本地全栈优先）
+   - 默认使用本地 Flask 后端 http://127.0.0.1:8040
+   - 若本地后端未启动，自动降级到线上备份地址，保证页面始终可演示
+   - 如需强制使用线上，把 LI_FORCE_REMOTE 改为 true
+   ============================================================ */
+const LI_LOCAL_API = 'http://127.0.0.1:8040';
+const LI_REMOTE_API = 'https://li2567123.pythonanywhere.com';
+const LI_FORCE_REMOTE = false;
+
+/* 运行主机：GitHub Pages / 线上域名直接用线上后端；本地开发优先本地后端 */
+const LI_IS_LOCAL_HOST = /^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/i.test(location.hostname);
+let LI_API_BASE = (LI_FORCE_REMOTE || !LI_IS_LOCAL_HOST) ? LI_REMOTE_API : LI_LOCAL_API;
+
+/* 仅本地开发时探测本地后端，不可用时切换到线上备份（只探测一次） */
+if (!LI_FORCE_REMOTE && LI_IS_LOCAL_HOST) {
+  fetch(LI_LOCAL_API + '/api/health', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) { if (!j || j.code !== 0) LI_API_BASE = LI_REMOTE_API; })
+    .catch(function () { LI_API_BASE = LI_REMOTE_API; });
+}
 
 /* 本地数据文件名 -> 后端接口路径映射（页面展示数据走 /api/page/<名称>） */
 const LI_PAGE_DATA = ['feed', 'feed-follow', 'category', 'detail', 'messages',
@@ -39,12 +58,25 @@ async function liApiRequest(path, opts) {
     headers['Authorization'] = 'Bearer ' + token;
   }
 
-  const response = await fetch(LI_API_BASE + path, {
+  const fetchOpts = {
     method: options.method || 'GET',
     headers: headers,
     cache: 'no-store',
     body: options.body != null ? JSON.stringify(options.body) : undefined
-  });
+  };
+
+  let response;
+  try {
+    response = await fetch(LI_API_BASE + path, fetchOpts);
+  } catch (err) {
+    /* 本地后端未启动时，自动切换到线上备份重试一次 */
+    if (!LI_FORCE_REMOTE && LI_API_BASE === LI_LOCAL_API) {
+      LI_API_BASE = LI_REMOTE_API;
+      response = await fetch(LI_API_BASE + path, fetchOpts);
+    } else {
+      throw err;
+    }
+  }
   const json = await response.json().catch(function () { return null; });
   if (!json || typeof json.code !== 'number') {
     throw new Error('后端接口响应异常：' + path);
@@ -59,6 +91,9 @@ async function liApiRequest(path, opts) {
  */
 async function liFetchJSON(url) {
   const json = await liApiRequest(liMapDataUrl(url));
+  if (json.code === 401 && window.liApi) {
+    liApi.handle401(json);
+  }
   if (json.code !== 0) {
     throw new Error(json.message || ('接口返回错误 code=' + json.code));
   }
@@ -90,6 +125,44 @@ function liFmtNum(num) {
     return (n / 10000).toFixed(1).replace(/\.0$/, '') + '万';
   }
   return String(n);
+}
+
+/**
+ * 从 URL 读取查询参数（用于 ?id= 详情页跳转传参）
+ * @param {string} key 参数名
+ * @param {string} [def] 默认值
+ */
+function liQuery(key, def) {
+  const params = new URLSearchParams(window.location.search);
+  return params.get(key) != null ? params.get(key) : (def || '');
+}
+
+/**
+ * 内容卡片点击事件委托：让 [data-go] 元素可点击进入对应详情页
+ * 支持 data-go="detail|goods|drama" 与 data-id="<作品/商品 id>"
+ * 用法：liBindGo(container) —— 对容器内（含动态渲染）的所有卡片生效
+ */
+function liBindGo(container) {
+  const root = container || document;
+  /* 幂等：同一容器只绑定一次委托，避免 tab 切换重复绑定 */
+  if (root.dataset.goBound === '1') return;
+  root.dataset.goBound = '1';
+  root.addEventListener('click', function (event) {
+    const el = event.target.closest('[data-go]');
+    if (!el) return;
+    const go = el.dataset.go;
+    const id = el.dataset.id || '';
+    let page = 'detail.html';
+    if (go === 'goods') page = 'goods.html';
+    else if (go === 'drama') page = 'drama.html';
+    else if (go === 'profile') page = 'profile.html';
+    else if (go === 'chat') page = 'chat.html';
+    location.href = page + (id ? '?id=' + encodeURIComponent(id) : '');
+  });
+  /* 可点击卡片显示手型光标（动态渲染的元素在调用处即时设置） */
+  root.querySelectorAll('[data-go]').forEach(function (el) {
+    el.style.cursor = 'pointer';
+  });
 }
 
 /** 列表为空时的占位内容 */
@@ -232,7 +305,31 @@ function liInitDrawer() {
   });
 }
 
+/**
+ * 详情页返回按钮智能返回：
+ * 有来源页则 history.back()，否则回首页。
+ * 作用于 [data-back] 或 .li_detail_top a / .li_goods_top a / .li_goods_back 等返回按钮。
+ */
+function liInitBackButtons() {
+  const selectors = '.li_detail_top a[aria-label="返回"], [data-back], .li_goods_back, .li_drama_top a';
+  document.querySelectorAll(selectors).forEach(function (el) {
+    /* 已在 detail.js 自定义返回的跳过 */
+    if (el.dataset.backBound === '1') return;
+    el.dataset.backBound = '1';
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (document.referrer && document.referrer.indexOf(location.origin) >= 0
+          && document.referrer.indexOf(location.pathname) < 0) {
+        history.back();
+      } else {
+        location.href = 'index.html';
+      }
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   liInitBackTop();
   liInitDrawer();
+  liInitBackButtons();
 });

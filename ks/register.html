@@ -65,6 +65,17 @@
         </label>
         <p class="li_auth_err" id="pwd2Err"></p>
 
+        <div class="li_auth_captcha_row">
+          <label class="li_auth_field">
+            <span>图形验证码</span>
+            <input id="captcha" name="captcha" type="text" maxlength="4"
+                   placeholder="输入右侧 4 位字符" autocomplete="off">
+          </label>
+          <button class="li_auth_captcha" id="captchaImage" type="button"
+                  title="点击刷新验证码" aria-label="刷新图形验证码"></button>
+        </div>
+        <p class="li_auth_err" id="captchaErr"></p>
+
         <label class="li_auth_agree">
           <input id="agree" type="checkbox">
           <span>我已阅读并同意 <a href="javascript:;" id="termsLink">《用户协议》</a> 和 <a href="javascript:;" id="privacyLink">《隐私政策》</a></span>

@@ -12,6 +12,7 @@ const LI_MSG_ICONS = {
 };
 
 async function liInitMessage() {
+  if (!liAuth.require('message.html', 'user')) return;
   const typeBox = document.getElementById('liMsgTypes');
   const listBox = document.getElementById('liMsgList');
 
@@ -39,7 +40,7 @@ async function liInitMessage() {
     listBox.innerHTML = data.list
       .map(function (item, index) {
         return (
-          '<li class="li_msgitem" data-index="' + index + '">' +
+          '<li class="li_msgitem" data-index="' + index + '" data-go="chat" data-id="' + (item.id || ('m' + (index + 1))) + '">' +
             '<span class="li_msgitem_avatar">' +
               '<img src="' + item.avatar + '" alt="' + item.name + '">' +
               (item.unread ? '<i class="li_msgitem_dot"></i>' : '') +
@@ -80,6 +81,9 @@ async function liInitMessage() {
 
       liToast('已读');
     });
+
+    /* 会话可点击进入聊天页（点击委托） */
+    liBindGo(listBox);
   } catch (err) {
     listBox.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
   }

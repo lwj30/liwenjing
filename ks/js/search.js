@@ -48,8 +48,10 @@ function liRenderSearch(keyword) {
   results.hidden = false;
   results.innerHTML = list
     .map(function (item) {
+      const m = /\/([^/]+)\.(jpg|jpeg|png|webp|svg)$/i.exec(String(item.cover || ''));
+      const cid = (m ? m[1] : '') || String(item.id || 'cover-ally');
       return (
-        '<li class="li_result">' +
+        '<li class="li_result" data-go="detail" data-id="' + cid + '">' +
           '<span class="li_result_thumb"><img src="' + item.cover + '" alt="' + item.title + '"></span>' +
           '<div class="li_result_body">' +
             '<p class="li_result_title">' + liHighlight(item.title, kw) + '</p>' +
@@ -99,6 +101,9 @@ async function liInitSearch() {
         liRenderSearch(input.value);
       }, 200);
     });
+
+    /* 搜索结果可点击进入详情（委托到结果容器，覆盖动态渲染） */
+    liBindGo(document.getElementById('liSearchResults'));
   } catch (err) {
     document.getElementById('liSearchEmpty').hidden = false;
     document.getElementById('liSearchEmpty').textContent = '数据加载失败，请通过本地服务器访问';

@@ -33,11 +33,15 @@ ks/
 └── 24001011030-李汶静-*.md  交付文档
 
 ks-backend/          后端（Flask + SQLite，独立部署）
-├── app.py            全部 REST 接口
-├── db.py / seed.py   建表与测试数据导入
+├── app.py            Flask 应用入口与蓝图注册
+├── config.py         数据库、token、验证码与实体配置
+├── controllers/      REST 接口控制器（认证 / 内容 / 后台）
+├── services/         业务逻辑（鉴权 / 内容 / 后台统计）
+├── models/           SQLite 建表、连接与 SQL 持久化操作
+├── seed.py           测试数据导入
 ├── ks.db             SQLite 数据库
 ├── img/              图片资源（由 /api/img/ 接口返回）
-└── test_api.py       接口测试脚本
+└── test_api.py       接口与鉴权回归测试脚本
 ```
 
 ## 4. 数据与接口约定
@@ -49,15 +53,18 @@ ks-backend/          后端（Flask + SQLite，独立部署）
 { code: 0, message: 'ok', data: {} }
 ```
 
-- `code = 0` 表示成功；`401` 未登录；`1001` 未注册；`1002` 禁用；`1003` 密码错误；`1004` 手机号已注册；`1005` 不能删除当前登录账号；`404` 数据不存在。
+- `code = 0` 表示成功；`401` 未登录；`403` 角色或数据权限不足；`1001` 未注册；`1002` 禁用；`1003` 密码错误；`1004` 手机号已注册；`1005` 不能删除当前登录账号；`1006` 账号不能登录该端；`1007` 验证码错误或过期；`404` 数据不存在。
 - 后台增删改通过 `liApi.adminSave / adminDelete` 调用后端 `/api/admin/*` 接口写入 SQLite，前后端数据保持一致。
-- 新增字段时必须同步更新 `ks-backend/db.py` 表结构与 `ks-backend/seed.py` 测试数据，保持接口字段一致。
+- 新增字段时必须同步更新 `ks-backend/models/database.py` 表结构与 `ks-backend/seed.py` 测试数据，保持接口字段一致。
 
 ## 5. 登录与权限
 
-- 登录成功后签发 token（Base64 JSON，7 天有效期），保存在 `localStorage` 的 `li_token_v1`。
-- 密码不得明文存储，统一在后端使用 SHA-256 哈希校验（`ks-backend/app.py`）。
-- 后台 `admin.html` 必须调用 `liApi.adminAuth()`，未登录跳转 `login.html?redirect=admin.html`。
+- 登录成功后签发 `payload.signature` 双段 token（HMAC-SHA256 签名，7 天有效期），保存在 `localStorage` 的 `li_token_v1`。
+- 密码不得明文存储，统一在后端使用 SHA-256 哈希校验（`ks-backend/services/auth.py`）。
+- 登录与注册必须提交后端签发的一次性 4 位图形验证码；后端验证码 5 分钟有效且不可重复使用。
+- 后台页面必须调用 `liApi.adminAuth()`，仅 `admin` 角色可进入；后台登录入口为 `login.html?redirect=admin.html&source=admin`。
+- 管理员不能登录前台用户端，普通用户不能登录后台；关注、消息、聊天、个人中心、设置和互动写接口均要求普通用户登录。
+- 用户列表仅管理员可访问，用户详情仅本人或管理员可访问，响应不得包含 `passwordHash`。
 - 删除用户时禁止删除当前登录账号。
 
 ## 6. AI 能力约定
@@ -98,7 +105,8 @@ python -m http.server 8030    # 前端（端口 8030）
 # 打开 http://localhost:8030/index.html
 ```
 
-演示账号：`13900000000 / admin123`（管理员）。
+前台演示账号：`13800000000 / admin123`（普通用户）。
+后台演示账号：`13900000000 / admin123`（管理员，仅后台入口）。
 
 ## 10. 验收自检清单
 
@@ -106,7 +114,8 @@ python -m http.server 8030    # 前端（端口 8030）
 - [ ] ≥ 5 个数据接口，含列表、详情、搜索，统一响应格式。
 - [ ] ≥ 6 个 JS 效果，覆盖至少 3 类。
 - [ ] ≥ 3 处动画，覆盖至少 2 类（canvas / transition / animation）。
-- [ ] 登录注册可用、表单校验、登录态持久化、密码哈希。
+- [ ] 登录注册可用、表单校验、图形验证码、签名 token、登录态持久化、密码哈希。
+- [ ] 前后台角色隔离，个人页面与互动接口具有真实鉴权拦截。
 - [ ] 后台 3 个实体均支持列表 / 搜索 / 分页 / 新增 / 编辑 / 删除。
 - [ ] 后台图表数据来自统计接口，不是写死的静态数字。
 - [ ] 至少 1 个 AI 能力，并说明用途、实现方式与效果。
