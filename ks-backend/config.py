@@ -35,3 +35,17 @@ SEARCH_FIELDS = {
     'goods': ['title', 'brand', 'shop', 'status'],
     'users': ['phone', 'name', 'role', 'status'],
 }
+
+# ------------------------------------------------------------
+# 大模型配置（智谱 AI · GLM-4-Flash）
+# 密钥只从服务器环境变量读取，禁止写入代码或提交到 Git；
+# 前端通过 /api/ai/chat 代理调用，永远拿不到密钥。
+# ------------------------------------------------------------
+AI_BRAND = os.environ.get('LI_AI_BRAND', '智谱 AI')
+AI_MODEL = os.environ.get('LI_AI_MODEL', 'glm-4-flash')
+AI_ENDPOINT = os.environ.get(
+    'LI_AI_ENDPOINT', 'https://open.bigmodel.cn/api/paas/v4/chat/completions')
+AI_API_KEY = os.environ.get('LI_AI_API_KEY', '').strip()
+AI_TIMEOUT = int(os.environ.get('LI_AI_TIMEOUT', '30'))
+# 每个 IP 每小时允许的调用次数，防止公开站点被刷额度
+AI_RATE_LIMIT = int(os.environ.get('LI_AI_RATE_LIMIT', '40'))
