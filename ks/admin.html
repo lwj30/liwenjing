@@ -63,6 +63,15 @@
       <div class="li_chart_axis" id="liChartAxis"></div>
     </section>
 
+    <!-- ===================== AI 运营解读（真实调用大模型） ===================== -->
+    <section class="li_admin_chart li_ai_panel" id="liAiOpsBox">
+      <h2>AI 运营解读 <span id="liAiOpsMode">智谱 AI · glm-4-flash</span></h2>
+      <p>基于上方真实统计数据，由大模型给出内容结构诊断与运营建议</p>
+      <p class="li_ai_text" id="liAiOpsText">点击下方按钮，AI 会读取当前作品、商品、用户与趋势数据后给出建议。</p>
+      <button class="li_ai_btn" id="liAiOpsBtn" type="button">AI 分析数据</button>
+      <p class="li_ai_tip" id="liAiOpsTip"></p>
+    </section>
+
     <!-- ===================== 实体切换 ===================== -->
     <nav class="li_admin_tabs" id="liAdminTabs" aria-label="管理实体切换">
       <button type="button" data-res="works" class="li_admin_tabs--on">作品</button>
@@ -100,6 +109,9 @@
 
   <script src="js/common.js"></script>
   <script src="js/api.js"></script>
-  <script src="js/admin.js"></script>
+  <script src="js/ai-config.js?v=20261212"></script>
+  <script src="js/ai-prompts.js?v=20261212"></script>
+  <script src="js/ai.js?v=20261212"></script>
+  <script src="js/admin.js?v=20261212"></script>
 </body>
 </html>

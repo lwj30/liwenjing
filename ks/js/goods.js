@@ -9,6 +9,48 @@ function liGetQuery(name) {
   return params.get(name);
 }
 
+/** AI 提炼商品卖点（真实调用大模型，失败降级本地演示） */
+async function liAiGoodsAnalyze(item) {
+  const btn = document.getElementById('liAiGoodsBtn');
+  const textEl = document.getElementById('liAiGoodsText');
+  const tipEl = document.getElementById('liAiGoodsTip');
+  if (!btn || !textEl || !tipEl) return;
+
+  btn.disabled = true;
+  btn.textContent = '提炼中…';
+  textEl.textContent = '正在分析商品信息，请稍候';
+
+  const result = await liAi.run('goodsSelling', {
+    title: item.title,
+    brand: item.brand,
+    price: item.price,
+    stock: item.stock || 0,
+    spec: item.spec,
+    services: item.services
+  });
+
+  textEl.textContent = result.text;
+  tipEl.textContent = result.ok
+    ? result.record.brand + ' · ' + result.record.model + ' · 耗时 ' + result.record.ms + 'ms' +
+      (result.record.usage ? ' · tokens ' + result.record.usage.total_tokens : '')
+    : result.error + '，已使用本地演示文案';
+  btn.disabled = false;
+  btn.textContent = '重新提炼';
+}
+
+/** 绑定商品页 AI 面板 */
+function liInitAiGoods(item) {
+  const btn = document.getElementById('liAiGoodsBtn');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    liAiGoodsAnalyze(item);
+  });
+  liAi.status().then(function () {
+    const modeEl = document.getElementById('liAiGoodsMode');
+    if (modeEl) modeEl.textContent = liAi.enabled() ? liAi.brandLine() : '本地演示';
+  });
+}
+
 async function liInitGoods() {
   try {
     const data = await liFetchJSON('data/goods.json');
@@ -35,6 +77,9 @@ async function liInitGoods() {
     document.getElementById('liAddCart').addEventListener('click', function () {
       liToast('已加入购物车');
     });
+
+    /* AI 购买参考面板 */
+    liInitAiGoods(item);
   } catch (err) {
     window.alert('数据加载失败，请通过本地服务器访问');
   }

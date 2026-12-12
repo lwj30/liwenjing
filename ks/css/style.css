@@ -3373,6 +3373,42 @@ body.li_lock {
   flex: none;
 }
 
+/* ============================================================
+   AI 功能通用面板（搜索页联想 / 商品页卖点 / 后台运营解读）
+============================================================ */
+.li_ai_panel h2 span {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 400;
+  color: #a0a3ad;
+}
+
+.li_ai_panel .li_ai_text {
+  margin-top: 6px;
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #4a4d55;
+}
+
+.li_ai_btn {
+  margin-top: 8px;
+  padding: 7px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #ff2d4d, #ff5a3c);
+  color: #fff;
+  font-size: 12px;
+}
+
+.li_ai_btn:disabled {
+  opacity: 0.6;
+}
+
+.li_ai_panel .li_chips {
+  margin-top: 6px;
+}
+
 /* ==========================================================
    聊天页 chat.html · 私信会话详情
 =========================================================== */
