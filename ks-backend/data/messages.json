@@ -1,52 +1,166 @@
 {
   "types": [
-    { "key": "like", "name": "赞", "badge": 12 },
-    { "key": "comment", "name": "评论", "badge": 5 },
-    { "key": "fans", "name": "粉丝", "badge": 3 },
-    { "key": "system", "name": "系统", "badge": 0 }
+    {
+      "key": "like",
+      "name": "赞",
+      "badge": 12
+    },
+    {
+      "key": "comment",
+      "name": "评论",
+      "badge": 5
+    },
+    {
+      "key": "fans",
+      "name": "粉丝",
+      "badge": 3
+    },
+    {
+      "key": "system",
+      "name": "系统",
+      "badge": 0
+    }
   ],
   "list": [
     {
       "name": "半包薯条娱乐站",
-      "avatar": "img/avatar-3.svg",
+      "avatar": "img/avatar-3.png",
       "text": "哈哈哈哈哈姐妹你太可爱了",
       "time": "刚刚",
-      "unread": true
+      "unread": true,
+      "id": "m1",
+      "chat": [
+        {
+          "from": "other",
+          "text": "姐妹你太可爱了哈哈哈",
+          "time": "刚刚"
+        },
+        {
+          "from": "me",
+          "text": "哈哈哈谢谢！你也超有趣的",
+          "time": "刚刚"
+        },
+        {
+          "from": "other",
+          "text": "下次一起拍个合拍呀",
+          "time": "刚刚"
+        },
+        {
+          "from": "me",
+          "text": "好呀，等你约～",
+          "time": "刚刚"
+        }
+      ]
     },
     {
       "name": "蓝花楹心有所问",
-      "avatar": "img/avatar-2.svg",
+      "avatar": "img/avatar-2.png",
       "text": "第三期在哪里看呀，求指路",
       "time": "10分钟前",
-      "unread": true
+      "unread": true,
+      "id": "m2",
+      "chat": [
+        {
+          "from": "other",
+          "text": "第三期在哪里看呀，求指路",
+          "time": "10分钟前"
+        },
+        {
+          "from": "me",
+          "text": "在主页合集里哦，置顶那条",
+          "time": "10分钟前"
+        },
+        {
+          "from": "other",
+          "text": "找到啦，谢谢你！",
+          "time": "9分钟前"
+        }
+      ]
     },
     {
       "name": "小鹿同学",
-      "avatar": "img/avatar-4.svg",
+      "avatar": "img/avatar-4.png",
       "text": "已关注，期待你的下一条作品",
       "time": "1小时前",
-      "unread": false
+      "unread": false,
+      "id": "m3",
+      "chat": [
+        {
+          "from": "other",
+          "text": "已关注，期待你的下一条作品",
+          "time": "1小时前"
+        },
+        {
+          "from": "me",
+          "text": "谢谢支持，会继续更新的",
+          "time": "1小时前"
+        }
+      ]
     },
     {
       "name": "Ally(分享版)",
-      "avatar": "img/avatar-1.svg",
+      "avatar": "img/avatar-1.png",
       "text": "谢谢喜欢，新视频已经发啦",
       "time": "昨天",
-      "unread": false
+      "unread": false,
+      "id": "m4",
+      "chat": [
+        {
+          "from": "other",
+          "text": "谢谢喜欢，新视频已经发啦",
+          "time": "昨天"
+        },
+        {
+          "from": "me",
+          "text": "这就去看，先收藏了",
+          "time": "昨天"
+        },
+        {
+          "from": "other",
+          "text": "哈哈好嘞",
+          "time": "昨天"
+        }
+      ]
     },
     {
       "name": "快手小助手",
-      "avatar": "img/avatar-me.svg",
+      "avatar": "img/avatar-me.png",
       "text": "你的作品《大连的日落》已通过审核",
       "time": "昨天",
-      "unread": false
+      "unread": false,
+      "id": "m5",
+      "chat": [
+        {
+          "from": "other",
+          "text": "你的作品《大连的日落》已通过审核",
+          "time": "昨天"
+        },
+        {
+          "from": "other",
+          "text": "继续保持优质创作，加油！",
+          "time": "昨天"
+        }
+      ]
     },
     {
       "name": "大连同城",
-      "avatar": "img/avatar-4.svg",
+      "avatar": "img/avatar-4.png",
       "text": "你关注的话题有新内容更新",
       "time": "2天前",
-      "unread": false
+      "unread": false,
+      "id": "m6",
+      "chat": [
+        {
+          "from": "other",
+          "text": "你关注的话题有新内容更新",
+          "time": "2天前"
+        },
+        {
+          "from": "me",
+          "text": "收到，去看看",
+          "time": "2天前"
+        }
+      ]
     }
   ]
 }

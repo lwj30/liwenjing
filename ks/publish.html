@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：publish.html 发布页 · 摄像头权限弹窗 + 拍照存草稿
+  说明：点击底部加号进入； getUserMedia 开启摄像头，canvas 拍照
+        照片以 dataURL 存入 localStorage 草稿箱，可预览与删除
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>发布 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="publish">
+  <div class="li_app li_app--plain li_publish">
+
+    <header class="li_head li_head--left">
+      <a class="li_pub_back" href="index.html" aria-label="返回">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+      </a>
+      <h1 class="li_head_title">拍摄</h1>
+      <button class="li_pub_drafts_btn" id="liDraftTab" type="button">草稿(<span id="liDraftCount">0</span>)</button>
+    </header>
+
+    <!-- 摄像头预览区 -->
+    <main class="li_pub_stage" id="liPubStage">
+      <video id="liVideo" autoplay playsinline muted></video>
+      <canvas id="liCanvas" hidden></canvas>
+
+      <!-- 权限请求弹窗（首次进入显示） -->
+      <div class="li_pub_permission" id="liPermission">
+        <div class="li_pub_perm_icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7h11a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
+            <circle cx="9.5" cy="12" r="2.5"/>
+            <path d="m19 10 3-2v8l-3-2"/>
+          </svg>
+        </div>
+        <h2>允许使用摄像头</h2>
+        <p>拍照并记录你的精彩瞬间，照片仅保存在本机草稿箱</p>
+        <button class="li_pub_allow" id="liAllowBtn" type="button">允许并开启摄像头</button>
+        <button class="li_pub_deny" id="liDenyBtn" type="button">暂不开启</button>
+      </div>
+
+      <!-- 权限被拒提示 -->
+      <div class="li_pub_denied" id="liDenied" hidden>
+        <p>未获得摄像头权限</p>
+        <span>请在浏览器地址栏的权限设置中允许摄像头，或使用下方「模拟拍照」体验</span>
+      </div>
+    </main>
+
+    <!-- 拍摄操作栏 -->
+    <div class="li_pub_actions" id="liPubActions" hidden>
+      <button class="li_pub_switch" id="liSwitchCam" type="button" aria-label="切换摄像头">⇄</button>
+      <button class="li_pub_shutter" id="liShutter" type="button" aria-label="拍照"></button>
+      <button class="li_pub_save" id="liSaveDraft" type="button">存草稿</button>
+    </div>
+
+    <!-- 草稿箱面板 -->
+    <section class="li_drafts" id="liDrafts" hidden>
+      <div class="li_drafts_head">
+        <h2>我的草稿</h2>
+        <button type="button" id="liDraftClose">返回拍摄</button>
+      </div>
+      <div class="li_drafts_grid" id="liDraftsGrid"></div>
+    </section>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/publish.js"></script>
+</body>
+</html>

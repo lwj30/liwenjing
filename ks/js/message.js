@@ -19,11 +19,11 @@ async function liInitMessage() {
   try {
     const data = await liFetchJSON('data/messages.json');
 
-    /* ---------- 消息分类 ---------- */
+    /* ---------- 消息分类（点击进入对应互动通知页） ---------- */
     typeBox.innerHTML = data.types
       .map(function (type) {
         return (
-          '<div class="li_msgtype">' +
+          '<div class="li_msgtype" role="link" tabindex="0" data-go="notice" data-id="' + type.key + '">' +
             '<span class="li_msgtype_icon li_msgtype_icon--' + type.key + '">' +
               '<svg viewBox="0 0 24 24" aria-hidden="true">' +
                 LI_MSG_ICONS[type.key] +
@@ -35,6 +35,20 @@ async function liInitMessage() {
         );
       })
       .join('');
+
+    /* 分类点击/回车进入 notice.html?type=xxx（与会话列表相互独立） */
+    typeBox.addEventListener('click', function (event) {
+      const item = event.target.closest('.li_msgtype');
+      if (!item) return;
+      location.href = 'notice.html?type=' + encodeURIComponent(item.dataset.id);
+    });
+    typeBox.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const item = event.target.closest('.li_msgtype');
+      if (!item) return;
+      event.preventDefault();
+      location.href = 'notice.html?type=' + encodeURIComponent(item.dataset.id);
+    });
 
     /* ---------- 会话列表 ---------- */
     listBox.innerHTML = data.list

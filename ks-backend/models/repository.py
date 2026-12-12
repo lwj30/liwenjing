@@ -118,7 +118,7 @@ def create_comment(work_id, user, text):
     db.execute(
         'INSERT INTO li_comments ("id","work_id","user_id","avatar","name","text","time","like","liked") '
         'VALUES (?,?,?,?,?,?,?,?,?)',
-        (new_id, work_id, user['id'], user.get('avatar') or 'img/avatar-me.svg',
+        (new_id, work_id, user['id'], user.get('avatar') or 'img/avatar-me.png',
          user['name'], text, '刚刚', 0, 0))
     db.commit()
     row = db.execute('SELECT * FROM li_comments WHERE "id"=?', (new_id,)).fetchone()

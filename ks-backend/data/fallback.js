@@ -128,7 +128,7 @@ window.LI_MOCK = {
     "total": 286,
     "list": [
       {
-        "avatar": "img/avatar-2.svg",
+        "avatar": "img/avatar-2.png",
         "name": "蓝花楹心有所问",
         "text": "第三期真的笑死我了，姐妹你的反应太真实了",
         "time": "2小时前",
@@ -136,7 +136,7 @@ window.LI_MOCK = {
         "liked": false
       },
       {
-        "avatar": "img/avatar-3.svg",
+        "avatar": "img/avatar-3.png",
         "name": "半包薯条娱乐站",
         "text": "这期剪辑确实有点问题，气得我想关电视",
         "time": "3小时前",
@@ -144,7 +144,7 @@ window.LI_MOCK = {
         "liked": false
       },
       {
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "name": "小鹿同学",
         "text": "求一个完整版链接，蹲蹲蹲",
         "time": "5小时前",
@@ -152,7 +152,7 @@ window.LI_MOCK = {
         "liked": false
       },
       {
-        "avatar": "img/avatar-me.svg",
+        "avatar": "img/avatar-me.png",
         "name": "阿汶",
         "text": "我也在追这档，看到这里直接破防",
         "time": "6小时前",
@@ -160,7 +160,7 @@ window.LI_MOCK = {
         "liked": true
       },
       {
-        "avatar": "img/avatar-1.svg",
+        "avatar": "img/avatar-1.png",
         "name": "Ally(分享版)",
         "text": "谢谢大家的喜欢，下一期继续陪你们看",
         "time": "8小时前",
@@ -168,7 +168,7 @@ window.LI_MOCK = {
         "liked": false
       },
       {
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "name": "路过的小透明",
         "text": "第一次刷到，关注了",
         "time": "昨天",
@@ -183,7 +183,7 @@ window.LI_MOCK = {
     "title": "「ally看自己恋综被气到了」姐妹我今天我看第三期",
     "author": {
       "name": "Ally(分享版)",
-      "avatar": "img/avatar-1.svg",
+      "avatar": "img/avatar-1.png",
       "fans": "1.4万粉丝"
     },
     "music": "原声 - Ally(分享版)",
@@ -197,7 +197,7 @@ window.LI_MOCK = {
     "title": "锦衣之下 · 第 1 集",
     "cover": "img/drama-01.jpg",
     "author": "小董老师",
-    "avatar": "img/avatar-4.svg",
+    "avatar": "img/avatar-4.png",
     "time": "21小时前",
     "desc": "点击左下角「观看全集」",
     "subtitle": "“上司设计要陷害沈炼等人”",
@@ -208,21 +208,21 @@ window.LI_MOCK = {
     "episodes": 10,
     "episodeComments": [
       {
-        "avatar": "img/avatar-2.svg",
+        "avatar": "img/avatar-2.png",
         "name": "蓝花楹心有所问",
         "text": "这一集节奏好快，沈炼太惨了",
         "time": "1小时前",
         "like": 12
       },
       {
-        "avatar": "img/avatar-3.svg",
+        "avatar": "img/avatar-3.png",
         "name": "半包薯条娱乐站",
         "text": "蹲一个全集链接",
         "time": "3小时前",
         "like": 6
       },
       {
-        "avatar": "img/avatar-me.svg",
+        "avatar": "img/avatar-me.png",
         "name": "阿汶",
         "text": "画面质感不错，追了",
         "time": "5小时前",
@@ -235,27 +235,27 @@ window.LI_MOCK = {
     "watchers": [
       {
         "name": "Ally",
-        "avatar": "img/avatar-1.svg",
+        "avatar": "img/avatar-1.png",
         "dot": true
       },
       {
         "name": "薯条",
-        "avatar": "img/avatar-3.svg",
+        "avatar": "img/avatar-3.png",
         "dot": true
       },
       {
         "name": "蓝花楹",
-        "avatar": "img/avatar-2.svg",
+        "avatar": "img/avatar-2.png",
         "dot": false
       },
       {
         "name": "小鹿",
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "dot": true
       },
       {
         "name": "阿汶",
-        "avatar": "img/avatar-me.svg",
+        "avatar": "img/avatar-me.png",
         "dot": false
       }
     ],
@@ -267,7 +267,7 @@ window.LI_MOCK = {
           "alt": "古装剧封面",
           "line1": "那个占据我身体10年的穿越女",
           "line2": "",
-          "avatar": "img/avatar-3.svg",
+          "avatar": "img/avatar-3.png",
           "name": "半包薯条娱乐...",
           "likes": "1.0万"
         },
@@ -283,7 +283,7 @@ window.LI_MOCK = {
           "alt": "冬日人像",
           "line1": "冬日里的人像，光刚刚好",
           "line2": "",
-          "avatar": "img/avatar-4.svg",
+          "avatar": "img/avatar-4.png",
           "name": "小鹿同学",
           "likes": "8624"
         },
@@ -293,7 +293,7 @@ window.LI_MOCK = {
           "alt": "生活小妙招",
           "line1": "生活小妙招：橙子加蜡烛",
           "line2": "",
-          "avatar": "img/avatar-2.svg",
+          "avatar": "img/avatar-2.png",
           "name": "蓝花楹心有所问",
           "likes": "3120"
         }
@@ -310,7 +310,7 @@ window.LI_MOCK = {
           "alt": "视频封面：白衣长发女生",
           "line1": "「ally看自己恋综被气到了」",
           "line2": "姐妹我今天我看<em>第三期</em>",
-          "avatar": "img/avatar-1.svg",
+          "avatar": "img/avatar-1.png",
           "name": "Ally(分享版)",
           "likes": "1.4万"
         },
@@ -321,7 +321,7 @@ window.LI_MOCK = {
         {
           "type": "text",
           "text": "一开始追的很起劲，喜欢飞雪，马萌，纯稚，但最近...",
-          "avatar": "img/avatar-2.svg",
+          "avatar": "img/avatar-2.png",
           "name": "蓝花楹心有所问",
           "likes": ""
         }
@@ -333,7 +333,7 @@ window.LI_MOCK = {
           "alt": "视频封面：粉色古装女子",
           "line1": "那个占据我身体10年的穿越女",
           "line2": "",
-          "avatar": "img/avatar-3.svg",
+          "avatar": "img/avatar-3.png",
           "name": "半包薯条娱乐...",
           "likes": "1.0万"
         },
@@ -503,7 +503,7 @@ window.LI_MOCK = {
           "alt": "热榜视频封面",
           "line1": "镜头下的一瞬间，光刚刚好",
           "line2": "",
-          "avatar": "img/avatar-4.svg",
+          "avatar": "img/avatar-4.png",
           "name": "小鹿同学",
           "likes": "1.2万"
         },
@@ -513,7 +513,7 @@ window.LI_MOCK = {
           "alt": "热榜视频封面",
           "line1": "猫猫：对不起我的事以后少干",
           "line2": "",
-          "avatar": "img/avatar-2.svg",
+          "avatar": "img/avatar-2.png",
           "name": "密奥APP",
           "likes": "9430"
         }
@@ -525,7 +525,7 @@ window.LI_MOCK = {
           "alt": "热榜视频封面",
           "line1": "黑白滤镜下的一天",
           "line2": "",
-          "avatar": "img/avatar-1.svg",
+          "avatar": "img/avatar-1.png",
           "name": "Ally(分享版)",
           "likes": "8624"
         },
@@ -535,7 +535,7 @@ window.LI_MOCK = {
           "alt": "热榜视频封面",
           "line1": "手工木雕，细节太治愈了",
           "line2": "",
-          "avatar": "img/avatar-3.svg",
+          "avatar": "img/avatar-3.png",
           "name": "半包薯条娱乐...",
           "likes": "3.1万"
         }
@@ -568,42 +568,42 @@ window.LI_MOCK = {
     "list": [
       {
         "name": "半包薯条娱乐站",
-        "avatar": "img/avatar-3.svg",
+        "avatar": "img/avatar-3.png",
         "text": "哈哈哈哈哈姐妹你太可爱了",
         "time": "刚刚",
         "unread": true
       },
       {
         "name": "蓝花楹心有所问",
-        "avatar": "img/avatar-2.svg",
+        "avatar": "img/avatar-2.png",
         "text": "第三期在哪里看呀，求指路",
         "time": "10分钟前",
         "unread": true
       },
       {
         "name": "小鹿同学",
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "text": "已关注，期待你的下一条作品",
         "time": "1小时前",
         "unread": false
       },
       {
         "name": "Ally(分享版)",
-        "avatar": "img/avatar-1.svg",
+        "avatar": "img/avatar-1.png",
         "text": "谢谢喜欢，新视频已经发啦",
         "time": "昨天",
         "unread": false
       },
       {
         "name": "快手小助手",
-        "avatar": "img/avatar-me.svg",
+        "avatar": "img/avatar-me.png",
         "text": "你的作品《大连的日落》已通过审核",
         "time": "昨天",
         "unread": false
       },
       {
         "name": "大连同城",
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "text": "你关注的话题有新内容更新",
         "time": "2天前",
         "unread": false
@@ -783,7 +783,7 @@ window.LI_MOCK = {
     "name": "李汶静",
     "kuaishouId": "liwenjing_11030",
     "studentNo": "24001011030",
-    "avatar": "img/avatar-me.svg",
+    "avatar": "img/avatar-me.png",
     "bio": "大连东软信息学院 · 高级网页设计 I",
     "follow": 128,
     "fans": "2368",
@@ -796,7 +796,7 @@ window.LI_MOCK = {
         "id": 1,
         "phone": "13900000000",
         "name": "李汶静",
-        "avatar": "img/avatar-me.svg",
+        "avatar": "img/avatar-me.png",
         "role": "admin",
         "joined": "2026-09-01",
         "status": "正常"
@@ -805,7 +805,7 @@ window.LI_MOCK = {
         "id": 2,
         "phone": "13800000000",
         "name": "ally",
-        "avatar": "img/avatar-study.svg",
+        "avatar": "img/avatar-2.png",
         "role": "user",
         "joined": "2026-10-12",
         "status": "正常"
@@ -814,7 +814,7 @@ window.LI_MOCK = {
         "id": 3,
         "phone": "13700000000",
         "name": "蓝花楹",
-        "avatar": "img/avatar-travel.svg",
+        "avatar": "img/avatar-4.png",
         "role": "user",
         "joined": "2026-11-20",
         "status": "禁用"

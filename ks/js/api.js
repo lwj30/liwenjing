@@ -68,15 +68,16 @@ const liAuth = {
     location.replace(isAdmin ? 'login.html?redirect=admin.html&source=admin' : 'login.html');
   },
 
-  /** 页面守卫：校验有效期与角色，并记录登录后的回跳地址 */
+  /**
+   * 页面守卫：只要登录态有效即放行（管理员也能浏览前台所有页面）；
+   * 仅后台 admin.html 通过 adminAuth() 单独校验 admin 角色。
+   * 这样切换页面不会反复要求登录，只有主动退出后才需要重新登录。
+   */
   require: function (page, role) {
-    const expectedRole = role || 'user';
     const user = this.user();
-    if (user && user.role === expectedRole) return true;
-    if (user) this.clear();
+    if (user) return true;
     const target = page || ((location.pathname.split('/').pop() || 'index.html') + location.search);
-    const source = expectedRole === 'admin' ? '&source=admin' : '';
-    location.replace('login.html?redirect=' + encodeURIComponent(target) + source);
+    location.replace('login.html?redirect=' + encodeURIComponent(target));
     return false;
   }
 };

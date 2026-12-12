@@ -1,11 +1,11 @@
 {
   "title": "关注",
   "watchers": [
-    { "name": "Ally", "avatar": "img/avatar-1.svg", "dot": true },
-    { "name": "薯条", "avatar": "img/avatar-3.svg", "dot": true },
-    { "name": "蓝花楹", "avatar": "img/avatar-2.svg", "dot": false },
-    { "name": "小鹿", "avatar": "img/avatar-4.svg", "dot": true },
-    { "name": "阿汶", "avatar": "img/avatar-me.svg", "dot": false }
+    { "name": "Ally", "avatar": "img/avatar-1.png", "dot": true },
+    { "name": "薯条", "avatar": "img/avatar-3.png", "dot": true },
+    { "name": "蓝花楹", "avatar": "img/avatar-2.png", "dot": false },
+    { "name": "小鹿", "avatar": "img/avatar-4.png", "dot": true },
+    { "name": "阿汶", "avatar": "img/avatar-me.png", "dot": false }
   ],
   "columns": [
     [
@@ -15,7 +15,7 @@
         "alt": "古装剧封面",
         "line1": "那个占据我身体10年的穿越女",
         "line2": "",
-        "avatar": "img/avatar-3.svg",
+        "avatar": "img/avatar-3.png",
         "name": "半包薯条娱乐...",
         "likes": "1.0万"
       },
@@ -31,7 +31,7 @@
         "alt": "冬日人像",
         "line1": "冬日里的人像，光刚刚好",
         "line2": "",
-        "avatar": "img/avatar-4.svg",
+        "avatar": "img/avatar-4.png",
         "name": "小鹿同学",
         "likes": "8624"
       },
@@ -41,7 +41,7 @@
         "alt": "生活小妙招",
         "line1": "生活小妙招：橙子加蜡烛",
         "line2": "",
-        "avatar": "img/avatar-2.svg",
+        "avatar": "img/avatar-2.png",
         "name": "蓝花楹心有所问",
         "likes": "3120"
       }

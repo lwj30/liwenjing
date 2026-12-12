@@ -9,6 +9,44 @@ const LI_HOT_IDS = [
   'u-15', 'u-11', 'u-13'
 ];
 
+/* 各榜单对应的下方信息流视频（含 AI 生成的短视频封面），切换 tab 时真实更换 */
+const LI_HOT_FEEDS = {
+  '热门': [
+    { cover: 'img/cover-ally.jpg', line1: '镜头下的一瞬间，光刚刚好', name: '蓝花楹心有所问', avatar: 'img/avatar-2.png', likes: '8.2万', tall: true },
+    { cover: 'img/u-11.jpg', line1: '十只猫里九只都爱纸箱', name: '一只猫', avatar: 'img/avatar-3.png', likes: '9430' }
+  ],
+  '直播': [
+    { cover: 'img/cover-food.png', line1: '深夜火锅探店，太香了', name: '吃货小林', avatar: 'img/avatar-4.png', likes: '3.6万', tall: true },
+    { cover: 'img/cover-costume.jpg', line1: '直播间的穿搭分享', name: '小鹿同学', avatar: 'img/avatar-4.png', likes: '2.1万' }
+  ],
+  '放映厅': [
+    { cover: 'img/cover-dance.png', line1: '霓虹街头的即兴舞蹈', name: '舞动青春', avatar: 'img/avatar-1.png', likes: '5.8万', tall: true },
+    { cover: 'img/u-15.jpg', line1: '手工木雕的制作过程', name: '手艺人阿木', avatar: 'img/avatar-2.png', likes: '1.9万' }
+  ],
+  '生活': [
+    { cover: 'img/cover-travel.png', line1: '海边日落的治愈瞬间', name: '旅行的意义', avatar: 'img/avatar-me.png', likes: '4.7万', tall: true },
+    { cover: 'img/u-01.jpg', line1: '大连的日落', name: 'Ally(分享版)', avatar: 'img/avatar-1.png', likes: '2.3万' }
+  ],
+  '团购': [
+    { cover: 'img/cover-cat.png', line1: '橘猫的治愈日常', name: '一只猫', avatar: 'img/avatar-3.png', likes: '6.4万', tall: true },
+    { cover: 'img/goods-snack.png', line1: '零食礼包开箱', name: '好物分享', avatar: 'img/avatar-4.png', likes: '1.2万' }
+  ]
+};
+
+/** 渲染指定榜单的下方信息流（左列/右列各一条） */
+function liRenderHotFeed(tabName) {
+  const feeds = LI_HOT_FEEDS[tabName] || LI_HOT_FEEDS['热门'];
+  const left = document.getElementById('liHotLeft');
+  const right = document.getElementById('liHotRight');
+  if (!left || !right) return;
+  left.innerHTML = feeds[0] ? liRenderCard(feeds[0]) : '';
+  right.innerHTML = feeds[1] ? liRenderCard(feeds[1]) : '';
+  /* 新渲染的卡片设置手型光标（点击委托在 .li_main 上已绑定） */
+  [left, right].forEach(function (col) {
+    col.querySelectorAll('[data-go]').forEach(function (el) { el.style.cursor = 'pointer'; });
+  });
+}
+
 async function liInitHot() {
   const listBox = document.getElementById('liHotList');
   const tabBox = document.getElementById('liHotTabs');
@@ -65,12 +103,12 @@ async function liInitHot() {
       btn.classList.add('li_hot_tab--active');
       const tabName = btn.textContent.trim();
       renderRank(tabName);
+      liRenderHotFeed(tabName);
       liToast('已切换到「' + tabName + '」榜');
     });
 
-    /* 榜单下方信息流（复用首页卡片渲染） */
-    document.getElementById('liHotLeft').innerHTML = data.columns[0].map(liRenderCard).join('');
-    document.getElementById('liHotRight').innerHTML = data.columns[1].map(liRenderCard).join('');
+    /* 默认榜单的下方信息流（切换 tab 时由 liRenderHotFeed 更换） */
+    liRenderHotFeed('热门');
 
     /* 榜单条目与信息流卡片可点击进入详情 */
     liBindGo(document.querySelector('.li_main') || document);

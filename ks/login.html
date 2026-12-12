@@ -59,6 +59,12 @@
         </div>
         <p class="li_auth_err" id="captchaErr"></p>
 
+        <label class="li_auth_remember">
+          <input type="checkbox" id="rememberMe" checked>
+          <span>记住账号和密码</span>
+          <button type="button" id="switchAccount" class="li_auth_switch" hidden>切换账号</button>
+        </label>
+
         <button class="li_auth_btn" id="loginBtn" type="submit">登录</button>
 
         <div class="li_auth_links">
@@ -67,11 +73,11 @@
         </div>
       </form>
 
-      <!-- 演示账号提示：管理员与普通用户登录入口分离 -->
+      <!-- 演示账号提示：点击一键填入，管理员与普通用户登录入口分离 -->
       <aside class="li_auth_hint">
         <strong>演示账号（密码均为 admin123）</strong>
-        <p>普通用户：13800000000（前台用户端）</p>
-        <p>管理员：13900000000（仅后台管理入口）</p>
+        <p><button type="button" class="li_auth_fill" data-phone="13800000000">一键填入普通用户 13800000000</button></p>
+        <p><button type="button" class="li_auth_fill" data-phone="13900000000">一键填入管理员 13900000000</button></p>
       </aside>
     </main>
   </div>

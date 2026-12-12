@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  项目：快手 APP 页面仿写（高级网页设计 I 期末题）
+  作者：24001011030 李汶静
+  页面：notice.html 互动通知页 · 赞 / 评论 / 粉丝 / 系统
+  说明：由消息页四个分类图标点击进入，?type=like|comment|fans|system
+============================================================ -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>互动通知 - 快手 · 24001011030 李汶静</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="notice">
+  <div class="li_app li_app--plain">
+
+    <header class="li_head li_head--left">
+      <a class="li_notice_back" href="message.html" aria-label="返回消息">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 19 8 12l7-7" /></svg>
+      </a>
+      <h1 class="li_head_title" id="liNoticeTitle">互动通知</h1>
+      <span class="li_head_action" aria-hidden="true"></span>
+    </header>
+
+    <!-- 四个分类切换标签 -->
+    <nav class="li_notice_tabs" id="liNoticeTabs">
+      <button class="li_notice_tab" data-type="like" type="button">赞</button>
+      <button class="li_notice_tab" data-type="comment" type="button">评论</button>
+      <button class="li_notice_tab" data-type="fans" type="button">粉丝</button>
+      <button class="li_notice_tab" data-type="system" type="button">系统</button>
+    </nav>
+
+    <main class="li_main li_notice_list" id="liNoticeList">
+      <!-- 通知列表由 js/notice.js 渲染 -->
+    </main>
+
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/notice.js"></script>
+</body>
+</html>

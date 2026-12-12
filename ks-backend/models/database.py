@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS li_users (
     "id"           INTEGER PRIMARY KEY,
     "phone"        TEXT UNIQUE NOT NULL,
     "name"         TEXT NOT NULL,
-    "avatar"       TEXT DEFAULT 'img/avatar-me.svg',
+    "avatar"       TEXT DEFAULT 'img/avatar-me.png',
     "role"         TEXT NOT NULL DEFAULT 'user',
     "joined"       TEXT NOT NULL,
     "status"       TEXT NOT NULL DEFAULT '正常',

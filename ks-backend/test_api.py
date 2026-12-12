@@ -155,8 +155,8 @@ def main():
           status == 200 and 'image/jpeg' in headers.get('Content-Type', ''),
           headers.get('Content-Type', ''))
 
-    status, _, headers = call('GET', '/api/img/avatar-me.svg')
-    check('GET /api/img/avatar-me.svg 头像SVG',
+    status, _, headers = call('GET', '/api/img/avatar-me.png')
+    check('GET /api/img/avatar-me.png 头像SVG',
           status == 200 and 'svg' in headers.get('Content-Type', ''))
 
     _, body, _ = call('GET', '/api/works/1')
