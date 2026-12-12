@@ -16,6 +16,7 @@ import os
 from flask import Flask
 
 from controllers import admin as admin_controller
+from controllers import ai as ai_controller
 from controllers import auth as auth_controller
 from controllers import content as content_controller
 from controllers.responses import fail
@@ -30,6 +31,7 @@ def create_app():
     app.register_blueprint(content_controller.bp)
     app.register_blueprint(auth_controller.bp)
     app.register_blueprint(admin_controller.bp)
+    app.register_blueprint(ai_controller.bp)
     app.teardown_appcontext(close_db)
 
     @app.after_request
