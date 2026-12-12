@@ -4,6 +4,7 @@
 ============================================================ */
 
 async function liInitFollow() {
+  if (!liAuth.require('follow.html', 'user')) return;
   const liWatchList = document.getElementById('liWatchList');
   const left = document.getElementById('liFeedLeft');
   const right = document.getElementById('liFeedRight');
@@ -28,6 +29,13 @@ async function liInitFollow() {
 
     left.innerHTML = data.columns[0].map(liRenderCard).join('');
     right.innerHTML = data.columns[1].map(liRenderCard).join('');
+
+    /* 关注流卡片可点击进入详情；常看的人可进入个人主页 */
+    liBindGo(document.querySelector('.li_main') || document);
+    liWatchList.querySelectorAll('.li_watch_item').forEach(function (el) {
+      el.style.cursor = 'pointer';
+      el.setAttribute('data-go', 'profile');
+    });
   } catch (err) {
     left.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
   }

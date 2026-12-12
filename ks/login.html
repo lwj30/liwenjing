@@ -48,6 +48,17 @@
         </label>
         <p class="li_auth_err" id="pwdErr"></p>
 
+        <div class="li_auth_captcha_row">
+          <label class="li_auth_field">
+            <span>图形验证码</span>
+            <input id="captcha" name="captcha" type="text" maxlength="4"
+                   placeholder="输入右侧 4 位字符" autocomplete="off">
+          </label>
+          <button class="li_auth_captcha" id="captchaImage" type="button"
+                  title="点击刷新验证码" aria-label="刷新图形验证码"></button>
+        </div>
+        <p class="li_auth_err" id="captchaErr"></p>
+
         <button class="li_auth_btn" id="loginBtn" type="submit">登录</button>
 
         <div class="li_auth_links">
@@ -56,11 +67,11 @@
         </div>
       </form>
 
-      <!-- 演示账号提示 -->
+      <!-- 演示账号提示：管理员与普通用户登录入口分离 -->
       <aside class="li_auth_hint">
-        <strong>演示账号</strong>
-        <p>手机号 13900000000 · 密码 admin123</p>
-        <p>登录后可进入后台管理（内容 / 商品 / 用户）</p>
+        <strong>演示账号（密码均为 admin123）</strong>
+        <p>普通用户：13800000000（前台用户端）</p>
+        <p>管理员：13900000000（仅后台管理入口）</p>
       </aside>
     </main>
   </div>

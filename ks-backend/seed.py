@@ -17,13 +17,13 @@ import hashlib
 import json
 import os
 
-from db import DB_PATH, connect, init_db
+from models.database import DB_PATH, connect, init_db
 
 # 后端自有测试数据目录（与 seed.py 同目录，前端不存放任何数据文件）
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(BASE_DIR, 'data')
 
-# 各表的列清单（与 db.py 中建表语句一致）
+# 各表的列清单（与 models/database.py 中建表语句一致）
 TABLE_COLUMNS = {
     'li_users': ['id', 'phone', 'name', 'avatar', 'role', 'joined', 'status', 'passwordHash'],
     'li_works': ['id', 'title', 'category', 'author', 'cover', 'views', 'likes', 'status', 'date'],
@@ -32,11 +32,15 @@ TABLE_COLUMNS = {
     'li_comments': ['id', 'work_id', 'user_id', 'avatar', 'name', 'text', 'time', 'like', 'liked'],
     'li_work_likes': ['user_id', 'work_id'],
     'li_pages': ['page', 'payload'],
+    'li_interactions': ['kind', 'target', 'user_id', 'value', 'content', 'time'],
 }
 
 # 展示型页面数据：整份 JSON 作为文档存入 li_pages
 PAGE_FILES = ['feed', 'feed-follow', 'category', 'detail', 'messages',
               'search', 'shop', 'hot', 'drama', 'user']
+
+# 统一内容库：以封面标识为 id，供详情页精确匹配（每条内容都有专属详情）
+CONTENT_FILE = 'contents'
 
 
 def sha256_hex(text):
@@ -61,7 +65,7 @@ def insert_rows(con, table, rows):
 
 
 # 清空顺序：先子表后主表，避免外键约束冲突
-TABLES_ORDER = ['li_work_likes', 'li_comments', 'li_pages', 'li_goods', 'li_works', 'li_users']
+TABLES_ORDER = ['li_work_likes', 'li_comments', 'li_pages', 'li_interactions', 'li_goods', 'li_works', 'li_users']
 
 
 def clear_tables(con):
@@ -112,6 +116,10 @@ def populate(con):
     for page in PAGE_FILES:
         payload = json.dumps(load_json(page), ensure_ascii=False)
         con.execute('INSERT INTO li_pages ("page", "payload") VALUES (?, ?)', (page, payload))
+
+    # 7. 统一内容库（详情页按 id 精确匹配，保证"点哪条显示哪条"）
+    payload = json.dumps(load_json(CONTENT_FILE), ensure_ascii=False)
+    con.execute('INSERT INTO li_pages ("page", "payload") VALUES (?, ?)', (CONTENT_FILE, payload))
 
     con.commit()
 

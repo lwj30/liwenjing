@@ -3,7 +3,18 @@
    文件：js/home.js  首页（发现频道）—— 双列瀑布流数据渲染
 ============================================================ */
 
-/** 视频卡片：上图下文 + 左图右文 */
+/**
+ * 由封面路径提取内容库 id（文件名去扩展名）。
+ * 内容库以封面标识为唯一 id，保证"点哪条显示哪条"，
+ * 同一张图在首页/热榜/搜索/同城都跳到同一条专属内容。
+ */
+function liDetailId(item) {
+  if (item.id && /^(cover-|u-|drama-)/.test(String(item.id))) return item.id;
+  const m = /\/([^/]+)\.(jpg|jpeg|png|webp|svg)$/i.exec(String(item.cover || ''));
+  return (m ? m[1] : '') || 'cover-ally';
+}
+
+/** 视频卡片：上图下文 + 左图右文（可点击进入详情） */
 function liVideoCard(item) {
   const coverClass = item.tall ? 'li_cover li_cover--tall' : 'li_cover';
   const mid = item.line1
@@ -26,7 +37,7 @@ function liVideoCard(item) {
     : '';
 
   return (
-    '<article class="li_card">' +
+    '<article class="li_card" data-go="detail" data-id="' + liDetailId(item) + '">' +
       '<figure class="' + coverClass + '">' +
         '<img src="' + item.cover + '" alt="' + (item.alt || '视频封面') + '">' +
         mid +
@@ -51,7 +62,7 @@ function liQuoteCard(item) {
 /** 纯文字预览卡 */
 function liTextCard(item) {
   return (
-    '<article class="li_card">' +
+    '<article class="li_card" data-go="detail" data-id="cover-ally">' +
       '<p class="li_textbody">' + item.text + '</p>' +
       '<div class="li_author">' +
         '<span class="li_author_avatar"><img src="' + item.avatar + '" alt="' + item.name + '"></span>' +
@@ -86,6 +97,7 @@ async function liInitHome() {
     const data = await liFetchJSON('data/feed.json');
     left.innerHTML = data.columns[0].map(liRenderCard).join('');
     right.innerHTML = data.columns[1].map(liRenderCard).join('');
+    liBindGo(document.querySelector('.li_feed'));
   } catch (err) {
     left.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
   }

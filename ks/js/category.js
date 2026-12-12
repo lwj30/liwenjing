@@ -20,14 +20,19 @@ async function liInitCategory() {
 
     grid.innerHTML = data
       .map(function (it) {
+        const m = /\/([^/]+)\.(jpg|jpeg|png|webp|svg)$/i.exec(String(it.cover || ''));
+        const cid = (m ? m[1] : '') || 'u-01';
         return (
-          '<article class="li_grid_item">' +
+          '<article class="li_grid_item" data-go="detail" data-id="' + cid + '">' +
             '<img src="' + it.cover + '" alt="' + it.name + '">' +
             '<span class="li_grid_meta">' + it.tag + '</span>' +
           '</article>'
         );
       })
       .join('');
+
+    /* 同城网格可点击进入详情 */
+    liBindGo(grid);
   }
 
   try {
