@@ -82,7 +82,7 @@ def _build_detail(work):
         'category': work.get('category') or '生活随拍',
         'author': {
             'name': work.get('author') or '快手用户',
-            'avatar': 'img/avatar-1.svg',
+            'avatar': 'img/avatar-1.png',
             'fans': '1.4万粉丝',
         },
         'music': '原声 - ' + (work.get('author') or '快手用户'),
@@ -104,7 +104,7 @@ def _detail_from_content(item):
         'category': item.get('category') or '生活随拍',
         'author': {
             'name': item.get('author') or '快手用户',
-            'avatar': item.get('avatar') or 'img/avatar-1.svg',
+            'avatar': item.get('avatar') or 'img/avatar-1.png',
             'fans': '1.4万粉丝',
         },
         'music': item.get('music') or ('原声 - ' + str(item.get('author') or '快手用户')),

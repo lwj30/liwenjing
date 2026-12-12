@@ -18,6 +18,8 @@ document.addEventListener('DOMContentLoaded', function () {
   const eyeBtn = document.getElementById('eyeBtn');
   const backBtn = document.getElementById('backBtn');
   const forgotBtn = document.getElementById('forgotBtn');
+  const rememberMe = document.getElementById('rememberMe');
+  const switchAccount = document.getElementById('switchAccount');
 
   const PHONE_RE = /^1[3-9]\d{9}$/;
   const PWD_RE = /^[A-Za-z0-9_]{6,20}$/;
@@ -43,10 +45,69 @@ document.addEventListener('DOMContentLoaded', function () {
     liAuth.clear();
   }
 
-  /* 注册成功后带回手机号，自动填入 */
+  /* ---------- 记住账号与密码：自动填充，可切换账号 ---------- */
+  const LI_CRED_KEY = 'li_saved_credentials';
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(LI_CRED_KEY) || 'null');
+  } catch (e) {
+    saved = null;
+  }
+
+  function applySavedCredential() {
+    if (!saved || !saved.phone) return;
+    phoneInput.value = saved.phone;
+    if (saved.pwd) pwdInput.value = saved.pwd;
+    if (rememberMe) rememberMe.checked = saved.remember !== false;
+    if (switchAccount) switchAccount.hidden = false;
+  }
+
+  function saveCredential() {
+    if (!rememberMe || !rememberMe.checked) {
+      localStorage.removeItem(LI_CRED_KEY);
+      return;
+    }
+    localStorage.setItem(LI_CRED_KEY, JSON.stringify({
+      phone: phoneInput.value.trim(),
+      pwd: pwdInput.value,
+      remember: true,
+      source: source
+    }));
+  }
+
+  /* 切换账号：清除已记住的账号密码并清空表单 */
+  if (switchAccount) {
+    switchAccount.addEventListener('click', function () {
+      localStorage.removeItem(LI_CRED_KEY);
+      phoneInput.value = '';
+      pwdInput.value = '';
+      captchaInput.value = '';
+      saved = null;
+      switchAccount.hidden = true;
+      phoneInput.focus();
+      liToast('已清除记忆，请输入新账号');
+    });
+  }
+
+  /* 演示账号一键填入（记忆仍由复选框决定） */
+  document.querySelectorAll('.li_auth_fill').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      phoneInput.value = btn.dataset.phone;
+      pwdInput.value = 'admin123';
+      setError(phoneInput, phoneErr, '');
+      setError(pwdInput, pwdErr, '');
+      liToast('已填入演示账号，请输入验证码');
+    });
+  });
+
+  applySavedCredential();
+
+  /* 注册成功后带回手机号，自动填入（优先级高于记忆账号） */
   const presetPhone = params.get('phone');
   if (presetPhone && PHONE_RE.test(presetPhone)) {
     phoneInput.value = presetPhone;
+    saved = null;
+    if (switchAccount) switchAccount.hidden = true;
     setTimeout(function () {
       pwdInput.focus();
     }, 200);
@@ -161,6 +222,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     if (result.code === 0) {
+      saveCredential();
       liToast('登录成功，正在进入…');
       setTimeout(function () {
         location.replace(liResolveRedirect());

@@ -3,6 +3,15 @@
    文件：js/home.js  首页（发现频道）—— 双列瀑布流数据渲染
 ============================================================ */
 
+/** 图片地址归一：相对 img/ 路径转后端绝对地址（本文件自含，不依赖 api.js） */
+function liHomeImg(value) {
+  const s = String(value || '');
+  if (!s) return s;
+  if (s.indexOf('http') === 0 || s.indexOf('data:') === 0) return s;
+  if (s.indexOf('img/') === 0) return LI_API_BASE + '/api/' + s;
+  return s;
+}
+
 /**
  * 由封面路径提取内容库 id（文件名去扩展名）。
  * 内容库以封面标识为唯一 id，保证"点哪条显示哪条"，
@@ -25,7 +34,7 @@ function liVideoCard(item) {
     : '';
   const author = item.name
     ? '<div class="li_author">' +
-        '<span class="li_author_avatar"><img src="' + item.avatar + '" alt="' + item.name + '"></span>' +
+        '<span class="li_author_avatar"><img src="' + liHomeImg(item.avatar) + '" alt="' + item.name + '"></span>' +
         '<span class="li_author_name">' + item.name + '</span>' +
         '<span class="li_author_ops">' +
           '<span class="li_author_op">' +
@@ -39,7 +48,7 @@ function liVideoCard(item) {
   return (
     '<article class="li_card" data-go="detail" data-id="' + liDetailId(item) + '">' +
       '<figure class="' + coverClass + '">' +
-        '<img src="' + item.cover + '" alt="' + (item.alt || '视频封面') + '">' +
+        '<img src="' + liHomeImg(item.cover) + '" alt="' + (item.alt || '视频封面') + '">' +
         mid +
         low +
       '</figure>' +
@@ -65,7 +74,7 @@ function liTextCard(item) {
     '<article class="li_card" data-go="detail" data-id="cover-ally">' +
       '<p class="li_textbody">' + item.text + '</p>' +
       '<div class="li_author">' +
-        '<span class="li_author_avatar"><img src="' + item.avatar + '" alt="' + item.name + '"></span>' +
+        '<span class="li_author_avatar"><img src="' + liHomeImg(item.avatar) + '" alt="' + item.name + '"></span>' +
         '<span class="li_author_name">' + item.name + '</span>' +
         '<span class="li_author_ops">' +
           '<span class="li_author_op">' +

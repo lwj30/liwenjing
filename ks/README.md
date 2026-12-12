@@ -23,6 +23,8 @@
 | 三级 | `search.html` | 搜索页 · 热门搜索 + 实时过滤 |
 | 三级 | `message.html` | 消息页 · 消息分类 + 会话列表 |
 | 三级 | `chat.html` | 聊天页 · 私信会话详情 + 发送消息 |
+| 三级 | `notice.html` | 互动通知 · 赞 / 评论 / 粉丝 / 系统分类切换 |
+| 三级 | `publish.html` | 发布页 · 摄像头权限 + 拍照 + 草稿箱 |
 | 一级 | `profile.html` | 我的 · 个人资料 + 作品九宫格 |
 | 二级 | `setting.html` | 个人设置 · 账号 / 通知 / 通用 / 退出登录 |
 | 登录 | `login.html` | 登录页 · 表单校验 + 密码显隐 + 登录态持久化 |
@@ -43,6 +45,9 @@ ks/
 ├── detail.html         内容详情（三级）
 ├── search.html         搜索
 ├── message.html        消息
+├── chat.html           聊天（三级）
+├── notice.html         互动通知（三级）
+├── publish.html        发布 · 摄像头拍照（三级）
 ├── profile.html        我的
 ├── setting.html        个人设置
 ├── login.html          登录

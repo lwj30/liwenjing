@@ -157,7 +157,10 @@ function liBindGo(container) {
     else if (go === 'drama') page = 'drama.html';
     else if (go === 'profile') page = 'profile.html';
     else if (go === 'chat') page = 'chat.html';
-    location.href = page + (id ? '?id=' + encodeURIComponent(id) : '');
+    else if (go === 'notice') page = 'notice.html?type=' + encodeURIComponent(id);
+    location.href = (go === 'notice'
+      ? page
+      : page + (id ? '?id=' + encodeURIComponent(id) : ''));
   });
   /* 可点击卡片显示手型光标（动态渲染的元素在调用处即时设置） */
   root.querySelectorAll('[data-go]').forEach(function (el) {
@@ -247,7 +250,7 @@ function liInitDrawer() {
     ? (String(loginUser.avatar).indexOf('http') === 0
       ? loginUser.avatar
       : LI_API_BASE + '/api/' + String(loginUser.avatar).replace(/^\/+/, ''))
-    : LI_API_BASE + '/api/img/avatar-me.svg';
+    : LI_API_BASE + '/api/img/avatar-me.png';
   const drawerSub = loginUser ? '手机号：' + loginUser.phone : '快手号：liwenjing_11030';
 
   const mask = document.createElement('div');
@@ -328,8 +331,23 @@ function liInitBackButtons() {
   });
 }
 
+/**
+ * 底部加号按钮：全站统一跳转发布页（摄像头 + 拍照存草稿）
+ */
+function liInitPublishButton() {
+  document.querySelectorAll('.li_publish_btn').forEach(function (btn) {
+    if (btn.dataset.pubBound === '1') return;
+    btn.dataset.pubBound = '1';
+    btn.style.cursor = 'pointer';
+    btn.addEventListener('click', function () {
+      location.href = 'publish.html';
+    });
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   liInitBackTop();
   liInitDrawer();
   liInitBackButtons();
+  liInitPublishButton();
 });

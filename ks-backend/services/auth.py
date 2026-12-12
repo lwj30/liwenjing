@@ -214,7 +214,7 @@ def register(body):
     user = repository.insert_resource('users', {
         'phone': phone,
         'name': name,
-        'avatar': 'img/avatar-me.svg',
+        'avatar': 'img/avatar-me.png',
         'role': 'user',
         'joined': date.today().isoformat(),
         'status': '正常',
