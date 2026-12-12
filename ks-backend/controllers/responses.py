@@ -10,8 +10,14 @@ from flask import jsonify, request
 
 
 def to_backend_url(value):
+    """图片路径保持为前端本地相对路径 img/xxx。
+
+    图片资源已随前端一起部署到 GitHub 的 ks/img 目录，上传即生效，
+    不再依赖后端 /api/img 接口（旧版线上后端没有该接口会导致裂图）。
+    这里保留函数以兼容调用，仅做原样返回。
+    """
     if isinstance(value, str) and value.startswith('img/'):
-        return request.url_root.rstrip('/') + '/api/' + value
+        return value
     return value
 
 

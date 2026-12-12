@@ -43,6 +43,50 @@ function liMapDataUrl(url) {
 }
 
 /**
+ * 图片地址归一：统一指向前端本地 img/ 目录（随 GitHub 上传即生效）。
+ * 兼容三种来源：
+ *   1. img/xxx                      -> img/xxx
+ *   2. http(s)://域名/api/img/xxx   -> img/xxx（线上旧后端返回的绝对地址）
+ *   3. /api/img/xxx                 -> img/xxx
+ * 其他 http 外链与 data: 图片保持原样。
+ */
+function liNormalizeImg(value) {
+  const s = String(value == null ? '' : value);
+  if (!s) return s;
+  if (s.indexOf('data:') === 0) return s;
+  const m = /\/api\/img\/([^/?#]+)$/i.exec(s);
+  if (m) return 'img/' + m[1];
+  if (s.indexOf('img/') === 0) return s;
+  if (s.indexOf('http') === 0) return s;
+  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(s)) return 'img/' + s;
+  return s;
+}
+
+/* 递归归一化数据对象中的图片字段（覆盖线上旧后端的绝对地址） */
+const LI_IMG_KEYS = ['avatar', 'cover', 'image', 'thumb', 'img', 'photo', 'portrait'];
+function liNormalizeData(obj) {
+  if (Array.isArray(obj)) return obj.map(liNormalizeData);
+  if (obj && typeof obj === 'object') {
+    const out = {};
+    for (const k in obj) {
+      if (!Object.prototype.hasOwnProperty.call(obj, k)) continue;
+      if (LI_IMG_KEYS.indexOf(k) > -1 && typeof obj[k] === 'string') {
+        out[k] = liNormalizeImg(obj[k]);
+      } else {
+        out[k] = liNormalizeData(obj[k]);
+      }
+    }
+    return out;
+  }
+  return obj;
+}
+
+/* liImgUrl 兜底实现：api.js 加载后会覆盖为同逻辑版本（部分页面未引入 api.js） */
+if (typeof window !== 'undefined' && typeof window.liImgUrl !== 'function') {
+  window.liImgUrl = liNormalizeImg;
+}
+
+/**
  * 后端接口请求封装（原生 fetch + 统一响应 { code, message, data }）
  * 默认自动携带登录 token；opts.auth 为 false 时不携带（登录/注册接口）
  * @param {string} path 接口路径（以 / 开头）
@@ -81,6 +125,8 @@ async function liApiRequest(path, opts) {
   if (!json || typeof json.code !== 'number') {
     throw new Error('后端接口响应异常：' + path);
   }
+  /* 统一归一化返回数据中的图片路径，兼容线上旧后端的绝对地址 */
+  if (json.data != null) json.data = liNormalizeData(json.data);
   return json;
 }
 
@@ -97,7 +143,7 @@ async function liFetchJSON(url) {
   if (json.code !== 0) {
     throw new Error(json.message || ('接口返回错误 code=' + json.code));
   }
-  return json.data;
+  return liNormalizeData(json.data);
 }
 
 /** 轻提示 */
@@ -246,11 +292,10 @@ function liInitDrawer() {
   /* 已登录时侧边栏显示当前账号 */
   const loginUser = window.liAuth && window.liAuth.user ? window.liAuth.user() : null;
   const drawerName = loginUser ? loginUser.name : '李汶静';
-  const drawerAvatar = (loginUser && loginUser.avatar)
-    ? (String(loginUser.avatar).indexOf('http') === 0
-      ? loginUser.avatar
-      : LI_API_BASE + '/api/' + String(loginUser.avatar).replace(/^\/+/, ''))
-    : LI_API_BASE + '/api/img/avatar-me.png';
+  // 图片统一走前端本地 img/ 目录（随 GitHub 上传即生效）
+  const drawerAvatar = (window.liImgUrl
+    ? liImgUrl((loginUser && loginUser.avatar) || 'img/avatar-me.png')
+    : 'img/avatar-me.png');
   const drawerSub = loginUser ? '手机号：' + loginUser.phone : '快手号：liwenjing_11030';
 
   const mask = document.createElement('div');
