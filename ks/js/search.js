@@ -104,6 +104,56 @@ async function liInitSearch() {
 
     /* 搜索结果可点击进入详情（委托到结果容器，覆盖动态渲染） */
     liBindGo(document.getElementById('liSearchResults'));
+
+    /* ---------- AI 智能联想（真实调用大模型） ---------- */
+    async function liAiSuggestRun() {
+      const box = document.getElementById('liAiChips');
+      const btn = document.getElementById('liAiSearchBtn');
+      const tip = document.getElementById('liAiSearchTip');
+      if (!box || !btn || !tip) return;
+      const kw = (input.value || '').trim() || '猫咪吃饭';
+
+      btn.disabled = true;
+      btn.textContent = '联想中…';
+      box.innerHTML = '<span class="li_ai_tip">正在生成关键词，请稍候</span>';
+
+      const result = await liAi.run('searchIntent', { kw: kw });
+      const words = result.text
+        .split(/[、,，\n]/)
+        .map(function (word) {
+          return word.replace(/^[\s\d.．、-]+/, '').trim();
+        })
+        .filter(function (word) {
+          return word && word.length <= 12;
+        })
+        .slice(0, 5);
+
+      box.innerHTML = words
+        .map(function (word) {
+          return '<button class="li_chip" type="button" data-word="' + word + '">' + word + '</button>';
+        })
+        .join('');
+
+      box.querySelectorAll('.li_chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          input.value = chip.dataset.word;
+          liRenderSearch(input.value);
+        });
+      });
+
+      tip.textContent = result.ok
+        ? result.record.brand + ' · ' + result.record.model + ' · 耗时 ' + result.record.ms + 'ms'
+        : result.error + '，已使用本地演示关键词';
+      btn.disabled = false;
+      btn.textContent = '重新联想';
+    }
+
+    const aiBtn = document.getElementById('liAiSearchBtn');
+    if (aiBtn) aiBtn.addEventListener('click', liAiSuggestRun);
+    liAi.status().then(function () {
+      const modeEl = document.getElementById('liAiSearchMode');
+      if (modeEl) modeEl.textContent = liAi.enabled() ? liAi.brandLine() : '本地演示';
+    });
   } catch (err) {
     document.getElementById('liSearchEmpty').hidden = false;
     document.getElementById('liSearchEmpty').textContent = '数据加载失败，请通过本地服务器访问';

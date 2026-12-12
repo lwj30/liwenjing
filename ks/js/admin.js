@@ -209,6 +209,56 @@
     }).join('');
   }
 
+  /* ---------- AI 运营解读（真实调用大模型，数据取自统计接口） ---------- */
+  let liOpsStats = null;
+
+  async function liAiOpsAnalyze() {
+    const btn = document.getElementById('liAiOpsBtn');
+    const textEl = document.getElementById('liAiOpsText');
+    const tipEl = document.getElementById('liAiOpsTip');
+    if (!btn || !textEl || !liOpsStats) return;
+
+    const data = liOpsStats;
+    btn.disabled = true;
+    btn.textContent = '分析中…';
+    textEl.textContent = '正在结合真实统计数据生成运营建议，请稍候';
+
+    const result = await liAi.run('opsInsight', {
+      works: data.totals.works,
+      goods: data.totals.goods,
+      users: data.totals.users,
+      online: data.totals.online,
+      categoryText: data.worksByCat.map(function (item) {
+        return item.name + item.value;
+      }).join('、'),
+      statusText: data.statusDist.map(function (item) {
+        return item.name + item.value;
+      }).join('、'),
+      trendText: data.trend.map(function (item) {
+        return item.date + ' ' + item.value + '条';
+      }).join('，')
+    });
+
+    textEl.textContent = result.text;
+    tipEl.textContent = result.ok
+      ? result.record.brand + ' · ' + result.record.model + ' · 耗时 ' + result.record.ms + 'ms' +
+        (result.record.usage ? ' · tokens ' + result.record.usage.total_tokens : '')
+      : result.error + '，已使用本地演示文案';
+    btn.disabled = false;
+    btn.textContent = '重新分析';
+  }
+
+  function liInitAiOps() {
+    const btn = document.getElementById('liAiOpsBtn');
+    if (!btn || btn.dataset.aiBound === '1') return;
+    btn.dataset.aiBound = '1';
+    btn.addEventListener('click', liAiOpsAnalyze);
+    liAi.status().then(function () {
+      const modeEl = document.getElementById('liAiOpsMode');
+      if (modeEl) modeEl.textContent = liAi.enabled() ? liAi.brandLine() : '本地演示';
+    });
+  }
+
   async function liLoadStats() {
     const result = await liApi.adminStats();
     if (result.code !== 0) return;
@@ -221,6 +271,10 @@
 
     liRenderBars(data.worksByCat);
     liRenderLine(data.trend);
+
+    /* 保存真实统计，供 AI 运营解读使用 */
+    liOpsStats = data;
+    liInitAiOps();
   }
 
   /* ---------- 弹窗表单 ---------- */
