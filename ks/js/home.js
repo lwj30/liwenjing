@@ -7,8 +7,13 @@
 function liHomeImg(value) {
   const s = String(value || '');
   if (!s) return s;
-  if (s.indexOf('http') === 0 || s.indexOf('data:') === 0) return s;
-  if (s.indexOf('img/') === 0) return LI_API_BASE + '/api/' + s;
+  if (s.indexOf('data:') === 0) return s;
+  // 历史绝对地址 /api/img/xxx 归一为本地 img/xxx
+  const m = /\/api\/img\/([^/?#]+)$/i.exec(s);
+  if (m) return 'img/' + m[1];
+  if (s.indexOf('http') === 0) return s;
+  if (s.indexOf('img/') === 0) return s;
+  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(s)) return 'img/' + s;
   return s;
 }
 

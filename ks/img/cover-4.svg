@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img" aria-label="山峦晨雾">
+  <defs>
+    <linearGradient id="sky4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dfe9e4"/>
+      <stop offset="1" stop-color="#a9c2b4"/>
+    </linearGradient>
+  </defs>
+  <rect width="300" height="400" fill="url(#sky4)"/>
+  <circle cx="212" cy="90" r="34" fill="#ffffff" opacity="0.85"/>
+  <path d="M0 268 L70 172 L128 236 L186 150 L260 244 L300 206 V400 H0 Z" fill="#8aa79a" opacity="0.75"/>
+  <path d="M0 312 L58 244 L118 300 L170 232 L238 306 L300 262 V400 H0 Z" fill="#5f8272" opacity="0.9"/>
+  <path d="M0 356 L76 300 L142 352 L206 302 L300 360 V400 H0 Z" fill="#3f5f50"/>
+  <rect y="300" width="300" height="34" fill="#ffffff" opacity="0.28"/>
+  <rect y="246" width="300" height="24" fill="#ffffff" opacity="0.2"/>
+</svg>

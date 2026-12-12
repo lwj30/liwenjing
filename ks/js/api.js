@@ -83,14 +83,23 @@ const liAuth = {
 };
 
 /**
- * 图片地址转换：数据库中的 img/xx 相对路径转为后端图片接口地址
- * （后端接口返回的列表数据已带绝对地址，此处用于 token 载荷等场景）
+ * 图片地址转换：统一指向前端本地静态目录 img/。
+ * 图片资源随前端一起部署在 GitHub 的 ks/img 目录，上传即生效，
+ * 不依赖后端 /api/img 接口（旧版线上后端无此接口会裂图）。
+ * 兼容历史数据里已拼成 http.../api/img/xxx 的绝对地址：提取文件名转本地路径。
  */
 function liImgUrl(value) {
   const str = String(value || '');
   if (!str) return '';
+  if (str.indexOf('data:') === 0) return str;
+  // 历史绝对地址（线上域名/api/img/xxx 或 /api/img/xxx）归一为本地 img/xxx
+  const m = /\/api\/img\/([^/?#]+)$/i.exec(str);
+  if (m) return 'img/' + m[1];
+  // 已经是 http 的其他外链（如头像 CDN）保持原样
   if (str.indexOf('http') === 0) return str;
-  if (str.indexOf('img/') === 0) return LI_API_BASE + '/api/' + str;
+  if (str.indexOf('img/') === 0) return str;
+  // 纯文件名兜底
+  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(str)) return 'img/' + str;
   return str;
 }
 
