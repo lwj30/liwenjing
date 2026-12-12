@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<!--
+姓名：李汶静 | 学号：24001011030 | 时间：2026-11-30 | 大模型：Tencent Hunyuan Hy
+功能：快手老铁 AI 助手 — 爆款标题 / 神评 / 直播话术生成器
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>快手老铁 AI · 李汶静</title>
+  <link rel="stylesheet" href="css/lwj_style.css">
+  <style>
+    :root {
+      --ks-orange: #ff6a00;
+      --ks-orange-dark: #e85d00;
+      --ks-red: #ee1d24;
+      --ks-yellow: #ffd100;
+      --ks-bg: #fff7f0;
+    }
+
+    .lwj_ks_wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 260px);
+      min-height: 560px;
+    }
+
+    .lwj_ks_meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .lwj_ks_title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #1a2340;
+    }
+    .lwj_ks_avatar {
+      width: 36px; height: 36px;
+      background: linear-gradient(135deg, var(--ks-orange), var(--ks-red));
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(255,106,0,0.3);
+    }
+    .lwj_ks_provider {
+      font-size: 12px;
+    }
+    .lwj_ks_provider select {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fff;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    /* 快捷场景按钮 */
+    .lwj_ks_quick {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .lwj_ks_quick_btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 16px;
+      border: 1px solid #fed7aa;
+      background: linear-gradient(135deg, #fff7f0, #fff);
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ks-orange-dark);
+      transition: all 0.18s;
+    }
+    .lwj_ks_quick_btn:hover {
+      background: linear-gradient(135deg, var(--ks-orange), var(--ks-red));
+      color: #fff;
+      border-color: var(--ks-orange);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(255,106,0,0.25);
+    }
+    .lwj_ks_quick_btn span {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.7;
+      margin-top: 2px;
+    }
+
+    /* 消息区 */
+    .lwj_ks_messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 14px;
+      background: linear-gradient(180deg, #fff9f3, #fff);
+      border-radius: 14px;
+      border: 1px solid #fed7aa;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .lwj_ks_messages::-webkit-scrollbar { width: 6px; }
+    .lwj_ks_messages::-webkit-scrollbar-thumb {
+      background: #fed7aa;
+      border-radius: 3px;
+    }
+
+    .lwj_ks_msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14px;
+      line-height: 1.7;
+      position: relative;
+      animation: lwjPop 0.25s ease-out;
+    }
+    .lwj_ks_msg--user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--ks-orange), var(--ks-red));
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .lwj_ks_msg--ai {
+      align-self: flex-start;
+      background: #fff;
+      border: 1px solid #fed7aa;
+      color: #1a2340;
+      border-bottom-left-radius: 4px;
+    }
+    .lwj_ks_msg--typing {
+      display: flex; gap: 4px;
+    }
+    .lwj_ks_msg--typing span {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--ks-orange);
+      animation: ks_dot 1.2s infinite ease-in-out;
+    }
+    .lwj_ks_msg--typing span:nth-child(2) { animation-delay: 0.15s; }
+    .lwj_ks_msg--typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    @keyframes ks_dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* 输入区 */
+    .lwj_ks_input {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .lwj_ks_textarea {
+      flex: 1;
+      padding: 12px 14px;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      resize: none;
+      min-height: 48px;
+      max-height: 140px;
+      line-height: 1.6;
+      outline: none;
+      transition: border-color 0.15s;
+      background: #fff9f3;
+    }
+    .lwj_ks_textarea:focus {
+      border-color: var(--ks-orange);
+      box-shadow: 0 0 0 3px rgba(255,106,0,0.1);
+    }
+    .lwj_ks_send {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, var(--ks-orange), var(--ks-red));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .lwj_ks_send:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 14px rgba(255,106,0,0.35);
+    }
+    .lwj_ks_send:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .lwj_ks_clear {
+      text-align: center;
+      margin-top: 8px;
+    }
+    .lwj_ks_clear button {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 4px 10px;
+    }
+    .lwj_ks_clear button:hover { color: var(--ks-red); }
+
+    /* 新增：视频方案和封面图 */
+    .lwj_ks_big_btn {
+      padding: 14px 20px;
+      border: none; border-radius: 12px; cursor: pointer;
+      font-size: 14px; font-weight: 700; color: #fff;
+      transition: all 0.18s; text-align: center; flex: 1;
+      min-width: 200px;
+    }
+    .lwj_ks_big_btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+    }
+    .lwj_ks_big_btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .lwj_ks_big_btn--video { background: linear-gradient(135deg, #ff6a00, #ee1d24); }
+    .lwj_ks_big_btn--cover { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .lwj_ks_big_btn--movie { background: linear-gradient(135deg, #0ea5e9, #6366f1); }
+
+    .lwj_ks_video_ctrls {
+      display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .lwj_ks_video_ctrls label {
+      font-size: 11px; font-weight: 600; color: #64748b;
+      display: flex; align-items: center; gap: 4px;
+    }
+    .lwj_ks_video_ctrls select {
+      border: 1px solid #e2e8f0; border-radius: 6px;
+      padding: 4px 8px; font-size: 12px; font-weight: 600;
+      background: #fff; color: #475569; cursor: pointer;
+    }
+
+    .lwj_ks_video_wrap {
+      margin-top: 14px; padding: 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #f0f9ff, #fff);
+      border: 1px solid #bae6fd;
+    }
+    .lwj_ks_video_wrap h4 {
+      font-size: 13px; font-weight: 800; color: #0ea5e9; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .lwj_ks_video_wrap video {
+      max-width: 100%; border-radius: 8px; display: block;
+      background: #000;
+    }
+    .lwj_ks_video_wrap a {
+      display: inline-block; margin-top: 8px; font-size: 12px;
+      color: #0ea5e9; text-decoration: none;
+    }
+    .lwj_ks_video_wrap a:hover { text-decoration: underline; }
+    .lwj_ks_video_status {
+      font-size: 12px; font-weight: 600; padding: 6px 10px;
+      border-radius: 6px; display: inline-block; margin-top: 6px;
+    }
+    .lwj_ks_video_status--queue { background: #fef3c7; color: #b45309; }
+    .lwj_ks_video_status--progress { background: #dbeafe; color: #1d4ed8; }
+    .lwj_ks_video_status--success { background: #d1fae5; color: #047857; }
+    .lwj_ks_video_status--fail { background: #fee2e2; color: #b91c1c; }
+
+    .lwj_ks_cover_wrap {
+      margin-top: 14px; padding: 16px; border-radius: 12px;
+      background: linear-gradient(135deg, #faf5ff, #fff);
+      border: 1px solid #e9d5ff;
+    }
+    .lwj_ks_cover_wrap h4 {
+      font-size: 13px; font-weight: 800; color: #7c3aed; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .lwj_ks_cover_wrap img {
+      max-width: 100%; border-radius: 8px; display: block;
+    }
+    .lwj_ks_cover_wrap a {
+      display: inline-block; margin-top: 8px; font-size: 12px;
+      color: #7c3aed; text-decoration: none;
+    }
+    .lwj_ks_cover_wrap a:hover { text-decoration: underline; }
+
+    @keyframes lwjPop {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 输出格式优化 */
+    .lwj_ks_msg--ai strong { color: var(--ks-red); }
+    .lwj_ks_msg--ai ul, .lwj_ks_msg--ai ol { padding-left: 18px; margin: 6px 0; }
+    .lwj_ks_msg--ai li { margin: 2px 0; }
+  </style>
+</head>
+<body>
+  <canvas id="lwj_canvas" class="lwj_canvas" aria-hidden="true"></canvas>
+
+  <div class="lwj_page">
+    <header class="lwj_hero lwj_hero--compact">
+      <div class="lwj_hero-glow" style="background: radial-gradient(600px circle at 50% 0%, rgba(255,106,0,0.15), transparent);"></div>
+      <span class="lwj_badge" style="background: linear-gradient(135deg, #ff6a00, #ee1d24);">快手</span>
+      <h1 class="lwj_title">快手老铁 AI 助手</h1>
+      <p class="lwj_subtitle">爆款标题 · 神评生成 · 直播话术 — 输入视频主题，一键生成快手风格内容</p>
+    </header>
+
+    <main class="lwj_main">
+      <section class="lwj_section">
+        <div class="lwj_ks_wrap">
+          <!-- 顶部元信息 -->
+          <div class="lwj_ks_meta">
+            <div class="lwj_ks_title">
+              <div class="lwj_ks_avatar">🔥</div>
+              老铁 AI · 快手创作助手
+            </div>
+            <div class="lwj_ks_provider">
+              Provider:
+              <select id="lwj_ks_provider">
+                <option value="siliconflow">硅基流动 DeepSeek-V4-Flash</option>
+                <option value="qiniu">七牛 conatus-free</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 快捷场景按钮 -->
+          <div class="lwj_ks_quick">
+            <button class="lwj_ks_quick_btn" id="lwj_ks_q1">
+              🎬 爆款标题生成
+              <span>输入视频主题 → 3 条备选标题</span>
+            </button>
+            <button class="lwj_ks_quick_btn" id="lwj_ks_q2">
+              💬 神评生成
+              <span>输入视频内容 → TOP3 神评</span>
+            </button>
+            <button class="lwj_ks_quick_btn" id="lwj_ks_q3">
+              📺 直播话术
+              <span>输入带货产品 → 三段式话术</span>
+            </button>
+          </div>
+
+          <!-- 🔥 融合：一键爆款视频方案 + 封面图 + 视频生成 -->
+          <div style="display:flex; gap:10px; margin-bottom:12px;">
+            <button class="lwj_ks_big_btn lwj_ks_big_btn--video" id="lwj_ks_video">
+              🔥 一键生成爆款视频方案
+            </button>
+            <button class="lwj_ks_big_btn lwj_ks_big_btn--cover" id="lwj_ks_cover">
+              🖼️ 用 AI 生成封面图
+            </button>
+            <button class="lwj_ks_big_btn lwj_ks_big_btn--movie" id="lwj_ks_movie">
+              🎬 一键生成爆款视频
+            </button>
+          </div>
+
+          <!-- 视频参数 -->
+          <div class="lwj_ks_video_ctrls">
+            <label>⏱️ 时长:
+              <select id="lwj_video_duration">
+                <option value="5" selected>5s</option>
+                <option value="10">10s</option>
+              </select>
+            </label>
+            <label>📐 比例:
+              <select id="lwj_video_ratio">
+                <option value="9:16" selected>9:16 竖屏（快手）</option>
+                <option value="16:9">16:9 横屏</option>
+              </select>
+            </label>
+            <label>🔍 清晰度:
+              <select id="lwj_video_res">
+                <option value="480p" selected>480p（推荐）</option>
+                <option value="720p">720p</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- 消息列表 -->
+          <div class="lwj_ks_messages" id="lwj_ks_messages">
+            <div class="lwj_ks_msg lwj_ks_msg--ai">
+              <strong>老铁 AI</strong>：家人们谁懂啊！我是快手老铁 AI 🔥 输入你的视频主题，我帮你一键生成<strong>爆款标题</strong>、<strong>神评</strong>和<strong>直播话术</strong>！点上面 3 个快捷按钮直接开整，或者自己打字说需求～
+            </div>
+          </div>
+
+          <!-- 输入区 -->
+          <div class="lwj_ks_input">
+            <textarea class="lwj_ks_textarea" id="lwj_ks_input" rows="1"
+              placeholder="输入视频主题（如：农村赶海、宝宝辅食、夏日穿搭），或直接对话老铁 AI..."></textarea>
+            <button class="lwj_ks_send" id="lwj_ks_send">发送</button>
+          </div>
+          <div class="lwj_ks_clear">
+            <button id="lwj_ks_clear">🗑️ 清空对话历史</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lwj_footer">
+      <span>李汶静 · 24001011030 · 高级网页设计 LLM 应用设计</span>
+      <a href="index.html">返回首页</a>
+    </footer>
+  </div>
+
+  <script src="js/lwj_canvas.js?v=2"></script>
+  <script src="js/lwj_mock.js?v=2"></script>
+  <script src="js/lwj_config.js?v=2"></script>
+  <script>
+    (function() {
+      const msgsEl = document.getElementById('lwj_ks_messages');
+      const inputEl = document.getElementById('lwj_ks_input');
+      const sendBtn = document.getElementById('lwj_ks_send');
+      const providerEl = document.getElementById('lwj_ks_provider');
+      const clearBtn = document.getElementById('lwj_ks_clear');
+
+      let history = []; // [{role, content}]
+
+      function scrollBottom() { msgsEl.scrollTop = msgsEl.scrollHeight; }
+
+      function addMsg(role, content, isHtml) {
+        const div = document.createElement('div');
+        div.className = 'lwj_ks_msg lwj_ks_msg--' + (role === 'user' ? 'user' : 'ai');
+        if (role === 'ai' && !isHtml) {
+          // 简单格式化：加粗 emoji 标题
+          let html = content
+            .replace(/🎯 (爆款标题.*)/g, '<strong>🎯 $1</strong>')
+            .replace(/💬 (神评.*)/g, '<strong>💬 $1</strong>')
+            .replace(/📺 (直播话术.*)/g, '<strong>📺 $1</strong>')
+            .replace(/开场白[:：]/g, '<strong>开场白：</strong>')
+            .replace(/产品介绍[:：]/g, '<strong>产品介绍：</strong>')
+            .replace(/促单话术[:：]/g, '<strong>促单话术：</strong>')
+            .replace(/\n/g, '<br>');
+          div.innerHTML = html;
+        } else {
+          div.textContent = content;
+        }
+        msgsEl.appendChild(div);
+        scrollBottom();
+        return div;
+      }
+
+      function addTyping() {
+        const div = document.createElement('div');
+        div.className = 'lwj_ks_msg lwj_ks_msg--ai lwj_ks_msg--typing';
+        div.innerHTML = '<span></span><span></span><span></span>';
+        msgsEl.appendChild(div);
+        scrollBottom();
+        return div;
+      }
+
+      async function send(userText) {
+        if (!userText.trim()) return;
+
+        // 用户消息
+        addMsg('user', userText);
+        history.push({ role: 'user', content: userText });
+
+        // 打字动画
+        const typing = addTyping();
+        sendBtn.disabled = true;
+
+        try {
+          const provider = providerEl.value;
+          const r = await window.lwj_fetchApi('/api/ai/kuaishou', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lwj_user_input: userText,
+              lwj_messages: history,
+              lwj_provider: provider
+            })
+          });
+
+          typing.remove();
+
+          if (r.code === 0) {
+            const reply = r.data.lwj_reply;
+            addMsg('ai', reply);
+            history.push({ role: 'assistant', content: reply });
+            console.log('[快手AI] 回复:', reply.slice(0, 80), '| provider:', r.data.lwj_provider);
+          } else {
+            addMsg('ai', '❌ ' + (r.msg || '未知错误'));
+          }
+        } catch(e) {
+          typing.remove();
+          addMsg('ai', '😅 老铁 AI 暂时掉线了: ' + e.message + '\n（本地 Express 环境请确保 node app.js 已启动）');
+        }
+
+        sendBtn.disabled = false;
+        inputEl.value = '';
+        inputEl.style.height = 'auto';
+      }
+
+      // 发送按钮
+      sendBtn.addEventListener('click', () => send(inputEl.value));
+
+      // Enter 发送，Shift+Enter 换行
+      inputEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          send(inputEl.value);
+        }
+      });
+
+      // 自适应高度
+      inputEl.addEventListener('input', () => {
+        inputEl.style.height = 'auto';
+        inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
+      });
+
+      // 快捷场景
+      document.getElementById('lwj_ks_q1').addEventListener('click', () => {
+        const topic = inputEl.value.trim() || '农村赶海';
+        send('老铁！帮我给"' + topic + '"这个视频生成 3 条爆款标题！');
+      });
+      document.getElementById('lwj_ks_q2').addEventListener('click', () => {
+        const topic = inputEl.value.trim() || '宝宝辅食';
+        send('老铁！"' + topic + '"的视频，帮我来 TOP3 神评！要短平快有梗！');
+      });
+      document.getElementById('lwj_ks_q3').addEventListener('click', () => {
+        const topic = inputEl.value.trim() || '夏季连衣裙';
+        send('老铁！我在卖"' + topic + '"，帮我写直播话术：开场白 + 产品介绍 + 促单话术！');
+      });
+
+      // 清空
+      clearBtn.addEventListener('click', () => {
+        if (!confirm('确定清空所有对话历史吗？')) return;
+        history = [];
+        msgsEl.innerHTML = '';
+        addMsg('ai', '老铁 AI：家人们清空啦！重新开整 💪');
+      });
+
+      // ===== 新增：一键爆款视频方案 =====
+      const videoBtn = document.getElementById('lwj_ks_video');
+      videoBtn.addEventListener('click', async () => {
+        const topic = inputEl.value.trim() || '农村赶海';
+        addMsg('user', '老铁！帮我给"' + topic + '"生成完整爆款视频方案！');
+        history.push({ role: 'user', content: '帮我给"' + topic + '"生成完整爆款视频方案' });
+
+        const typing = addTyping();
+        videoBtn.disabled = true;
+
+        try {
+          const r = await window.lwj_fetchApi('/api/ai/kuaishou-video', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lwj_user_input: topic,
+              lwj_provider: providerEl.value
+            })
+          });
+          typing.remove();
+          if (r.code === 0) {
+            addMsg('ai', r.data.lwj_reply);
+            history.push({ role: 'assistant', content: r.data.lwj_reply });
+            console.log('[快手视频方案] ✅ 完成');
+          } else {
+            addMsg('ai', '❌ ' + (r.msg || '未知错误'));
+          }
+        } catch(e) {
+          typing.remove();
+          addMsg('ai', '😅 老铁导演暂时掉线了: ' + e.message);
+        }
+        videoBtn.disabled = false;
+      });
+
+      // ===== 新增：AI 生成封面图 =====
+      const coverBtn = document.getElementById('lwj_ks_cover');
+      coverBtn.addEventListener('click', async () => {
+        // 1. 先生成/获取封面图 prompt（从历史最后一条 AI 回复里找 "封面图 Prompt" 段落）
+        let prompt = '快手风格爆款短视频封面，农村赶海主题，霓虹蓝紫色调，大标题醒目，抓眼球，1024x1024';
+
+        // 找最近的视频方案里的封面 prompt
+        for (let i = history.length - 1; i >= 0; i--) {
+          const t = history[i].content;
+          const idx = t.indexOf('封面图 Prompt');
+          if (idx !== -1) {
+            const endIdx = t.indexOf('\n', idx + 10);
+            prompt = t.slice(idx + 10, endIdx > 0 ? endIdx : idx + 150).trim();
+            break;
+          }
+        }
+
+        // 如果没找到，让用户自己输入
+        const customPrompt = prompt;
+
+        addMsg('user', '🖼️ AI 生成封面图：' + customPrompt.slice(0, 60) + (customPrompt.length > 60 ? '...' : ''));
+        const typing = addTyping();
+        coverBtn.disabled = true;
+
+        try {
+          const r = await window.lwj_fetchApi('/api/ai/image-gen', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ lwj_prompt: customPrompt, lwj_size: '1024x1024' })
+          });
+          typing.remove();
+          if (r.code === 0 && r.data.lwj_image_url) {
+            // 渲染图片
+            const div = document.createElement('div');
+            div.className = 'lwj_ks_msg lwj_ks_msg--ai';
+            div.innerHTML = '<div class="lwj_ks_cover_wrap">' +
+              '<h4>🖼️ AI 生成封面图 ✅（Tongyi-MAI/Z-Image）</h4>' +
+              '<img src="' + r.data.lwj_image_url + '" alt="封面图" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'block\'">' +
+              '<a href="' + r.data.lwj_image_url + '" target="_blank">点击查看大图 / 下载 🔗</a>' +
+              '</div>';
+            msgsEl.appendChild(div);
+            scrollBottom();
+            console.log('[图像生成] ✅ URL:', r.data.lwj_image_url.slice(0, 80));
+          } else {
+            addMsg('ai', '❌ ' + (r.msg || '图像生成失败'));
+          }
+        } catch(e) {
+          typing.remove();
+          addMsg('ai', '😅 图像生成失败: ' + e.message);
+        }
+        coverBtn.disabled = false;
+      });
+
+      // ===== 新增：🎬 一键生成爆款视频（异步轮询）=====
+      const movieBtn = document.getElementById('lwj_ks_movie');
+      const durEl = document.getElementById('lwj_video_duration');
+      const ratioEl = document.getElementById('lwj_video_ratio');
+      const resEl = document.getElementById('lwj_video_res');
+
+      function statusText(s) {
+        const map = {
+          'InQueue': '⏳ 排队中',
+          'InProgress': '🎞️ 生成中...',
+          'Succeed': '✅ 生成成功！',
+          'Failed': '❌ 生成失败',
+          'Unknown': '❓ 未知状态'
+        };
+        return map[s] || ('❓ ' + s);
+      }
+      function statusClass(s) {
+        if (s === 'InQueue') return 'queue';
+        if (s === 'InProgress') return 'progress';
+        if (s === 'Succeed') return 'success';
+        if (s === 'Failed') return 'fail';
+        return 'queue';
+      }
+
+      movieBtn.addEventListener('click', async () => {
+        const topic = inputEl.value.trim() || '农村赶海';
+        const duration = durEl.value;
+        const ratio = ratioEl.value;
+        const resolution = resEl.value;
+
+        addMsg('user', '🎬 老铁！帮我给"' + topic + '"生成真实视频！（' + duration + 's ' + ratio + ' ' + resolution + '）');
+        history.push({ role: 'user', content: '帮我给"' + topic + '"生成真实视频' });
+
+        // 先插一条 AI 消息占位
+        const placeHolder = document.createElement('div');
+        placeHolder.className = 'lwj_ks_msg lwj_ks_msg--ai';
+        placeHolder.innerHTML = '<div class="lwj_ks_video_wrap">' +
+          '<h4>🎬 AI 视频生成中（MiniMax-H3）</h4>' +
+          '<div class="lwj_ks_video_status lwj_ks_video_status--queue" id="lwj_vs">⏳ 提交任务中...</div>' +
+          '<div style="font-size:11px; color:#94a3b8; margin-top:8px;">⏱️ 预计 15-90 秒，自动轮询中，请稍候...</div>' +
+          '</div>';
+        msgsEl.appendChild(placeHolder);
+        scrollBottom();
+        movieBtn.disabled = true;
+
+        try {
+          // Step 1: 提交任务
+          const subR = await window.lwj_fetchApi('/api/ai/video-submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              lwj_topic: topic,
+              lwj_duration: duration,
+              lwj_ratio: ratio,
+              lwj_resolution: resolution
+            })
+          });
+
+          if (subR.code !== 0) {
+            placeHolder.innerHTML = '<div class="lwj_ks_video_wrap">' +
+              '<h4>🎬 视频生成失败</h4>' +
+              '<div class="lwj_ks_video_status lwj_ks_video_status--fail">❌ ' + (subR.msg || '提交失败') + '</div>' +
+              '</div>';
+            movieBtn.disabled = false;
+            return;
+          }
+
+          const reqId = subR.data.lwj_request_id;
+          const vsEl = document.getElementById('lwj_vs');
+          console.log('[视频生成] ✅ 任务已提交，requestId:', reqId);
+
+          // Step 2: 轮询状态（每 3 秒一次，最多 30 次 = 90 秒）
+          let pollCount = 0;
+          const maxPoll = 30;
+          const pollTimer = setInterval(async () => {
+            pollCount++;
+            try {
+              const stR = await window.lwj_fetchApi('/api/ai/video-status', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ lwj_request_id: reqId })
+              });
+
+              if (stR.code !== 0) {
+                console.warn('[视频状态查询] 出错:', stR.msg);
+                return; // 继续轮询
+              }
+
+              const st = stR.data.lwj_status;
+              const videoUrl = stR.data.lwj_video_url;
+              const coverUrl = stR.data.lwj_cover_url;
+              const secs = stR.data.lwj_inference_seconds;
+
+              console.log('[视频轮询] #' + pollCount, '状态:', st);
+
+              if (vsEl) {
+                vsEl.textContent = statusText(st);
+                vsEl.className = 'lwj_ks_video_status lwj_ks_video_status--' + statusClass(st);
+              }
+
+              if (st === 'Succeed' && videoUrl) {
+                clearInterval(pollTimer);
+                const secText = secs ? ('（耗时 ' + secs + 's）') : '';
+                placeHolder.innerHTML = '<div class="lwj_ks_video_wrap">' +
+                  '<h4>🎬 AI 视频生成完成 ✅' + secText + '</h4>' +
+                  '<div class="lwj_ks_video_status lwj_ks_video_status--success">✅ 生成成功！' +
+                  (videoUrl ? '' : '（但未拿到视频URL）') + '</div>' +
+                  '<video controls autoplay muted playsinline src="' + videoUrl + '"></video>' +
+                  '<div style="margin-top:8px; display:flex; gap:10px; flex-wrap:wrap;">' +
+                  '<a href="' + videoUrl + '" target="_blank">🔗 在新窗口打开</a>' +
+                  '<a href="' + videoUrl + '" download="kuaishou-video.mp4">💾 下载视频</a>' +
+                  '</div>' +
+                  '<div style="font-size:11px; color:#94a3b8; margin-top:6px;">⚠️ S3 链接约 24 小时有效，请及时保存</div>' +
+                  '</div>';
+                scrollBottom();
+                console.log('[视频生成] ✅ 最终成功！', videoUrl.slice(0, 80));
+              } else if (st === 'Failed') {
+                clearInterval(pollTimer);
+                placeHolder.innerHTML = '<div class="lwj_ks_video_wrap">' +
+                  '<h4>🎬 视频生成失败</h4>' +
+                  '<div class="lwj_ks_video_status lwj_ks_video_status--fail">❌ 任务失败，请重试</div>' +
+                  '</div>';
+              } else if (pollCount >= maxPoll) {
+                clearInterval(pollTimer);
+                if (vsEl) {
+                  vsEl.textContent = '⏰ 超时（已轮询 ' + maxPoll + ' 次），请稍后手动刷新';
+                }
+              }
+            } catch(pe) {
+              console.warn('[视频轮询 ERROR]', pe.message);
+            }
+          }, 3000);
+
+        } catch(e) {
+          placeHolder.innerHTML = '<div class="lwj_ks_video_wrap">' +
+            '<h4>🎬 视频生成失败</h4>' +
+            '<div class="lwj_ks_video_status lwj_ks_video_status--fail">😅 老铁导演掉线了：' + e.message + '</div>' +
+            '</div>';
+        }
+        movieBtn.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>

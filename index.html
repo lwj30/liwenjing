@@ -1,210 +1,217 @@
-<!doctype html>
+<!--
+  作者：李汶静
+  创建时间：2026-11-09 10:35
+  使用模型：DeepSeek-V4.1-Flash / Tencent Hunyuan Hy
+  功能：课堂作品集首页，集中展示 Swiper 光影展、Swiper 11 本地组件库、汽车导购 Tab、新闻 Tab、
+        Font Awesome 图标、Lucide 图标、抓小球游戏、移动端触摸交互、HTML 基础、CSS 盒模型、
+        诗词数据展示、全栈后端项目、AI 聊天（流式 + 后端代理）、在线客服、美食街客服、
+        LLM 实践综合实验台、接口数据浏览、验收截图、快手老铁 AI 助手、快手仿写十三页移动端项目共二十三个项目的入口卡片。
+-->
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>李汶静 · 高级网页设计 I 作品集</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>课堂作品集 | 高级网页设计</title>
   <style>
-    :root {
-      --ink: #1d1f22;
-      --muted: #7b8090;
-      --line: #e8e9ee;
-      --accent: #ff2d55;
-      --paper: #f7f7f9;
-    }
-
-    * { box-sizing: border-box; }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font: 15px/1.6 "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      background: radial-gradient(900px 500px at 50% -8%, #ffffff, #eef3fb 60%, #e9eef9);
+      min-height: 100vh; padding: 64px 24px 80px; color: #1a2340;
     }
-
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 56px 24px 72px;
+    .lwj_wrap { max-width: 1060px; margin: 0 auto; }
+    .lwj_head { text-align: center; margin-bottom: 52px; }
+    .lwj_logo {
+      display: inline-grid; grid-template-columns: repeat(2, 16px); grid-template-rows: repeat(2, 16px);
+      gap: 3px; vertical-align: middle; margin-right: 16px;
     }
-
-    .head { margin-bottom: 34px; }
-
-    .eyebrow {
-      margin: 0 0 8px;
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
+    .lwj_logo span { border-radius: 3px; }
+    .lwj_logo span:nth-child(1) { background: #2fb457; }
+    .lwj_logo span:nth-child(2) { background: #e2b33c; }
+    .lwj_logo span:nth-child(3) { background: #2f6fd0; }
+    .lwj_logo span:nth-child(4) { background: #d8424f; }
+    .lwj_head h1 {
+      display: inline-block; vertical-align: middle;
+      font-size: 42px; font-weight: 800; letter-spacing: 0.04em; color: #16244a;
     }
-
-    .head h1 {
-      margin: 0;
-      font-size: 36px;
-      line-height: 1.2;
-      letter-spacing: -0.01em;
+    .lwj_head p { margin-top: 16px; font-size: 15px; color: #64748f; letter-spacing: 0.04em; }
+    .lwj_head .lwj_pill {
+      display: inline-block; margin-top: 22px; padding: 7px 20px; border-radius: 999px;
+      background: #e6effc; border: 1px solid #cfe0f7; color: #2f6fd0;
+      font-size: 13.5px; letter-spacing: 0.06em;
     }
-
-    .head p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
+    .lwj_cards {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px;
     }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 24px;
+    @media (max-width: 980px) { .lwj_cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .lwj_cards { grid-template-columns: 1fr; } }
+    .lwj_card {
+      display: flex; flex-direction: column; background: #fff; border-radius: 18px;
+      padding: 30px 30px 26px; box-shadow: 0 14px 40px rgba(31,56,105,0.1);
+      border: 1px solid rgba(214,226,245,0.9);
     }
-
-    .card {
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 10px 30px rgba(20, 24, 40, 0.05);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    .lwj_badge {
+      width: 46px; height: 46px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 800; color: #fff; margin-bottom: 20px;
     }
+    .lwj_badge--swiper { background: linear-gradient(150deg, #2f7de0, #1c4f9c); }
+    .lwj_badge--tab { background: linear-gradient(150deg, #f08a2c, #cf3f24); }
+    .lwj_badge--cdn { background: linear-gradient(150deg, #38b07a, #1d7750); }
+    .lwj_badge--news { background: linear-gradient(150deg, #7a5cf0, #4b30c0); }
+    .lwj_badge--fa { background: linear-gradient(150deg, #3c5064, #16212c); font-size: 15px; letter-spacing: 0.02em; }
+    .lwj_badge--lu { background: linear-gradient(150deg, #1f97b8, #0f5468); font-size: 15px; letter-spacing: 0.02em; }
+    .lwj_badge--game { background: linear-gradient(150deg, #b04a8f, #6d2454); }
+    .lwj_badge--mobile { background: linear-gradient(150deg, #9ecb3f, #4c7a1f); }
+    .lwj_badge--poem { background: linear-gradient(150deg, #c9a15c, #8a6230); font-size: 19px; }
+    .lwj_badge--html { background: linear-gradient(150deg, #e06a3c, #a53a18); font-size: 16px; }
+    .lwj_badge--css { background: linear-gradient(150deg, #4aa3df, #1f5f8b); font-size: 15px; }
+    .lwj_badge--fs { background: linear-gradient(150deg, #5b3fff, #1e40af); }
+    .lwj_badge--ai { background: linear-gradient(150deg, #6f8cff, #4a2fb0); }
+    .lwj_badge--kefu { background: linear-gradient(150deg, #10b981, #059669); }
+    .lwj_badge--food { background: linear-gradient(150deg, #dc2626, #b91c1c); }
+    .lwj_badge--lab { background: linear-gradient(150deg, #6366f1, #4338ca); }
+    .lwj_badge--api { background: linear-gradient(150deg, #0ea5e9, #0369a1); }
+    .lwj_badge--shots { background: linear-gradient(150deg, #e879f9, #a21caf); }
+    .lwj_badge--ks { background: linear-gradient(150deg, #ff6a00, #ee1d24); }
+    .lwj_badge--pic { background: linear-gradient(150deg, #22c55e, #059669); }
 
-    .card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 40px rgba(20, 24, 40, 0.1);
+    .lwj_card h2 {
+      font-size: 25px; font-weight: 800; letter-spacing: 0.02em; color: #16244a; margin-bottom: 8px;
     }
-
-    .thumb {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: #eceef3;
+    .lwj_card .lwj_card-sub { font-size: 13px; color: #8a97b0; margin-bottom: 18px; }
+    .lwj_card .lwj_card-desc {
+      font-size: 14.5px; line-height: 1.85; color: #45516b; flex: 1;
     }
-
-    .thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      display: block;
-      transition: transform 0.4s ease;
+    .lwj_card .lwj_card-desc code {
+      background: #f0f4fa; padding: 1px 6px; border-radius: 4px;
+      font-size: 13px; color: #2f6fd0;
     }
+    .lwj_tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 22px; }
+    .lwj_tags span { font-size: 12.5px; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.02em; }
+    .lwj_tags--swiper span { background: #eaf2fe; color: #2f6fd0; }
+    .lwj_tags--tab span { background: #fdf1e4; color: #c0712a; }
+    .lwj_tags--cdn span { background: #e8f7ef; color: #1d7750; }
+    .lwj_tags--news span { background: #f0eafd; color: #5b39c4; }
+    .lwj_tags--fa span { background: #eef2f6; color: #33465a; }
+    .lwj_tags--lu span { background: #e6f6fa; color: #116b84; }
+    .lwj_tags--game span { background: #fbeaf3; color: #8f3a6b; }
+    .lwj_tags--mobile span { background: #f1f8e5; color: #557a1c; }
+    .lwj_tags--poem span { background: #f7f0e2; color: #8a6230; }
+    .lwj_tags--html span { background: #fdece4; color: #a53a18; }
+    .lwj_tags--css span { background: #e6f3fb; color: #1f5f8b; }
+    .lwj_tags--fs span { background: #eef2ff; color: #3730a3; }
+    .lwj_tags--ai span { background: #eceefe; color: #4a35b8; }
+    .lwj_tags--kefu span { background: #d1fae5; color: #047857; }
+    .lwj_tags--food span { background: #fee2e2; color: #b91c1c; }
+    .lwj_tags--lab span { background: #e0e7ff; color: #4338ca; }
+    .lwj_tags--api span { background: #e0f2fe; color: #0369a1; }
+    .lwj_tags--shots span { background: #fae8ff; color: #a21caf; }
+    .lwj_tags--ks span { background: #fff7ed; color: #e85d00; }
+    .lwj_tags--pic span { background: #dcfce7; color: #15803d; }
 
-    .card:hover .thumb img { transform: scale(1.03); }
-
-    .badge {
-      position: absolute;
-      left: 12px;
-      top: 12px;
-      padding: 4px 9px;
-      border-radius: 99px;
-      background: rgba(20, 22, 30, 0.72);
-      color: #fff;
-      font-size: 11px;
-      letter-spacing: 0.04em;
-      backdrop-filter: blur(6px);
+    .lwj_card-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14.5px; font-weight: 700; text-decoration: none; letter-spacing: 0.04em;
     }
+    .lwj_card-link--swiper { color: #2361c0; }
+    .lwj_card-link--tab { color: #c8452f; }
+    .lwj_card-link--cdn { color: #1d7750; }
+    .lwj_card-link--news { color: #5b39c4; }
+    .lwj_card-link--fa { color: #33465a; }
+    .lwj_card-link--lu { color: #116b84; }
+    .lwj_card-link--game { color: #8f3a6b; }
+    .lwj_card-link--mobile { color: #4c7a1f; }
+    .lwj_card-link--poem { color: #8a6230; }
+    .lwj_card-link--html { color: #a53a18; }
+    .lwj_card-link--css { color: #1f5f8b; }
+    .lwj_card-link--fs { color: #3730a3; }
+    .lwj_card-link--ai { color: #4a35b8; }
+    .lwj_card-link--kefu { color: #059669; }
+    .lwj_card-link--food { color: #b91c1c; }
+    .lwj_card-link--lab { color: #4338ca; }
+    .lwj_card-link--api { color: #0369a1; }
+    .lwj_card-link--shots { color: #c026d3; }
+    .lwj_card-link--ks { color: #e85d00; }
+    .lwj_card-link--pic { color: #059669; }
+    .lwj_card-link:hover { text-decoration: underline; }
+    .lwj_card-links { display: flex; flex-wrap: wrap; gap: 20px; }
 
-    .body {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 18px 20px 20px;
-    }
-
-    .body h2 {
-      margin: 0;
-      font-size: 18px;
-    }
-
-    .body p {
-      margin: 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .tags span {
-      padding: 3px 8px;
-      border: 1px solid var(--line);
-      border-radius: 6px;
-      background: #fafafc;
-      color: #666c7a;
-      font-size: 11px;
-    }
-
-    .enter {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      margin-top: 6px;
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .enter::after { content: "→"; transition: transform 0.2s ease; }
-    .card:hover .enter::after { transform: translateX(4px); }
-
-    footer {
-      margin-top: 48px;
-      padding-top: 18px;
-      border-top: 1px solid var(--line);
-      color: #9aa0ad;
-      font-size: 12px;
-    }
-
-    @media (max-width: 560px) {
-      .wrap { padding: 36px 16px 56px; }
-      .head h1 { font-size: 28px; }
-    }
+    .lwj_foot { text-align: center; margin-top: 56px; font-size: 12.5px; color: #94a1b8; letter-spacing: 0.08em; }
+    .lwj_foot a { color: #2f6fd0; text-decoration: none; border-bottom: 1px dashed rgba(47,111,208,0.5); }
+    .lwj_foot a:hover { color: #16244a; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="head">
-      <p class="eyebrow">Portfolio · 2026</p>
-      <h1>李汶静 · 高级网页设计 I 作品集</h1>
-      <p>24001011030 · 大连东软信息学院 · 网页元素设计实验与三级项目成果</p>
+  <div class="lwj_wrap">
+    <header class="lwj_head">
+      <div class="lwj_logo" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <h1>课堂作品集</h1>
+      <p>高级网页设计 · 2026-2027-1 · 李汶静</p>
+      <div class="lwj_pill">Swiper · Tab · 图标 · 游戏 · 移动端 · HTML/CSS · 诗词 · 全栈后端 · AI · 快手</div>
     </header>
 
-    <main class="grid">
-      <a class="card" href="ks/index.html">
-        <span class="thumb">
-          <img src="covers/ks-home.png" alt="快手关注频道首页截图">
-          <span class="badge">三级项目</span>
-        </span>
-        <div class="body">
-          <h2>快手 · 关注频道首页</h2>
-          <p>前后端分离仿快手客户端：14 个页面全部通过 Flask + SQLite 后端接口获取数据与图片，含登录注册、AI 对话与 PC 管理后台。</p>
-          <div class="tags"><span>前后端分离</span><span>REST API</span><span>瀑布流</span><span>管理后台</span></div>
-          <span class="enter">打开项目</span>
-        </div>
-      </a>
+    <main class="lwj_cards">
 
-      <a class="card" href="picture.text030.html">
-        <span class="thumb">
-          <img src="covers/elements.png" alt="上图下文与图上文字效果截图">
-          <span class="badge">网页元素设计</span>
-        </span>
-        <div class="body">
-          <h2>网页元素设计 · 上图下文 / 图上文字</h2>
-          <p>同一个列表的两种图文排布：图片在上文字在下，以及文字以半透明底色叠加在图片之上。</p>
-          <div class="tags"><span>上图下文</span><span>图上文字</span><span>Flex 布局</span></div>
-          <span class="enter">打开项目</span>
-        </div>
-      </a>
+      <!-- 1-8 课堂作业（两边相同） -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--swiper">4</div><h2>Swiper 大国重器光影展</h2><div class="lwj_card-sub">课堂操作任务 · 学生版</div><p class="lwj_card-desc">任务一用两轮提示词各 4 个迷你演示对比生成效果；任务二用 7 个按钮切换 slide/fade/cube/coverflow/flip/cards/creative；任务三再用 vertical 垂直翻页。</p><div class="lwj_tags lwj_tags--swiper"><span>Swiper 11</span><span>autoplay</span><span>effect</span></div><a href="swiper.html" class="lwj_card-link lwj_card-link--swiper">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--cdn">11</div><h2>Swiper 11 组件库</h2><div class="lwj_card-sub">离线依赖 · cdn/swiper</div><p class="lwj_card-desc">把 Swiper 的样式与脚本落到本地 cdn 目录，断网、双击 HTML 都能正常运行。</p><div class="lwj_tags lwj_tags--cdn"><span>离线可用</span><span>UMD 完整包</span><span>v11.2.10</span></div><a href="swiper-cdn.html" class="lwj_card-link lwj_card-link--cdn">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--tab">3</div><h2>汽车导购 Tab 选项卡</h2><div class="lwj_card-sub">课堂操作任务</div><p class="lwj_card-desc">使用原生 JS 实现 Tab 切换交互，适合移动端展示。</p><div class="lwj_tags lwj_tags--tab"><span>原生 JS</span><span>Tab 切换</span></div><a href="tab-car.html" class="lwj_card-link lwj_card-link--tab">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--news">2</div><h2>新闻 Tab 选项卡</h2><div class="lwj_card-sub">课堂操作任务</div><p class="lwj_card-desc">新闻频道分类切换，切换逻辑抽成 tabs.js 模块复用。</p><div class="lwj_tags lwj_tags--news"><span>原生 JS</span><span>模块复用</span></div><a href="tab-news.html" class="lwj_card-link lwj_card-link--news">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--fa">FA</div><h2>Font Awesome 字体图标</h2><div class="lwj_card-sub">图标练习</div><p class="lwj_card-desc">用字体图标做成纸张活字风格标本册页面。</p><div class="lwj_tags lwj_tags--fa"><span>字体图标</span><span>Font Awesome</span></div><a href="iconfont-1.html" class="lwj_card-link lwj_card-link--fa">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--lu">LU</div><h2>Lucide 内联 SVG 图标</h2><div class="lwj_card-sub">图标练习</div><p class="lwj_card-desc">标记写成 data-lucide，蓝图草稿风格展示。</p><div class="lwj_tags lwj_tags--lu"><span>内联 SVG</span><span>Lucide</span></div><a href="iconfont-2.html" class="lwj_card-link lwj_card-link--lu">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--game">G</div><h2>两分钟抓小球小游戏</h2><div class="lwj_card-sub">课程主项目</div><p class="lwj_card-desc">限时点击小游戏：点对 +2 分，误点 -3 分。</p><div class="lwj_tags lwj_tags--game"><span>原生 JS</span><span>DOM 交互</span></div><a href="game.html" class="lwj_card-link lwj_card-link--game">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--mobile">M</div><h2>移动端触摸交互</h2><div class="lwj_card-sub">mobile 目录</div><p class="lwj_card-desc">复刻《按下·滑动·缩放》课程页，四个任务页实现滑动、缩放、摇一摇。</p><div class="lwj_tags lwj_tags--mobile"><span>touch 事件</span><span>TouchList</span><span>devicemotion</span></div><a href="mobile/index.html" class="lwj_card-link lwj_card-link--mobile">打开项目 →</a></section>
+
+      <!-- ====== 远端新增 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--poem">诗</div><h2>诗词数据展示</h2><div class="lwj_card-sub">数据请求 · 本地 Node 接口</div><p class="lwj_card-desc">用 Promise.all 并发请求本地接口，诗词渲染成上图下文卡片，支持搜索排序。</p><div class="lwj_tags lwj_tags--poem"><span>fetch</span><span>Promise.all</span><span>JSON 渲染</span></div><a href="poems.html" class="lwj_card-link lwj_card-link--poem">打开作业 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--html">H5</div><h2>HTML 基础</h2><div class="lwj_card-sub">入门练习</div><p class="lwj_card-desc">两页早期 HTML 练习：第一页覆盖标签、表格、表单；第二页个人自我介绍。</p><div class="lwj_tags lwj_tags--html"><span>HTML 标签</span><span>表格/表单</span><span>H5 语义化</span></div><div class="lwj_card-links"><a href="html-basics/html.html" class="lwj_card-link lwj_card-link--html">第一个网页 →</a><a href="html-basics/html_new.html" class="lwj_card-link lwj_card-link--html">个人自我介绍 →</a></div></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--css">CSS</div><h2>层叠与继承 + 盒模型</h2><div class="lwj_card-sub">CSS 基础</div><p class="lwj_card-desc">卡片演示盒模型 padding/border/margin，对比选择器优先级。</p><div class="lwj_tags lwj_tags--css"><span>层叠继承</span><span>盒模型</span><span>选择器</span></div><a href="css-basics/stack030.html" class="lwj_card-link lwj_card-link--css">打开练习 →</a></section>
+
+      <!-- ====== 全栈后端 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--fs">FS</div><h2>全栈健康管理系统</h2><div class="lwj_card-sub">后端项目 · Express + MySQL</div><p class="lwj_card-desc">Express 提供 RESTful /api 接口并托管静态资源，MySQL 持久化数据，统一 JSON 响应。</p><div class="lwj_tags lwj_tags--fs"><span>Node.js</span><span>Express</span><span>MySQL</span><span>RESTful</span></div><a href="frontend/index.html" class="lwj_card-link lwj_card-link--fs">打开项目 →</a></section>
+
+      <!-- ====== AI 应用 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ai">AI</div><h2>AI 聊天应用（流式）</h2><div class="lwj_card-sub">硅基流动 API</div><p class="lwj_card-desc">基于 Chat Completions 的多轮对话应用：支持 SSE 流式逐字输出、停止生成、历史记录。</p><div class="lwj_tags lwj_tags--ai"><span>流式 SSE</span><span>ReadableStream</span><span>AbortController</span></div><a href="ai-chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ai">AI</div><h2>AI 智能聊天（后端代理）</h2><div class="lwj_card-sub">Express 代理</div><p class="lwj_card-desc">Express 后端代理转发，API Key 只存在于后端 .env，支持多轮上下文 + Provider 热切换。</p><div class="lwj_tags lwj_tags--ai"><span>后端代理</span><span>API Key 隔离</span><span>Provider 切换</span></div><a href="frontend/chat.html" class="lwj_card-link lwj_card-link--ai">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--kefu">客</div><h2>在线客服（小汶）</h2><div class="lwj_card-sub">七牛 AI</div><p class="lwj_card-desc">固定客服 System Prompt，解答作品集相关问题，多轮上下文 + FAQ 快捷按钮。</p><div class="lwj_tags lwj_tags--kefu"><span>七牛 AI</span><span>客服 Prompt</span><span>FAQ</span></div><a href="frontend/kefu.html" class="lwj_card-link lwj_card-link--kefu">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--food">🍜</div><h2>中华美食街客服</h2><div class="lwj_card-sub">提示词工程</div><p class="lwj_card-desc">用 System Prompt 让 AI 只回答"营业时间/招牌菜/配送范围"三类问题，其他统一引导留言。</p><div class="lwj_tags lwj_tags--food"><span>提示词工程</span><span>回答约束</span><span>System Prompt</span></div><a href="frontend/food.html" class="lwj_card-link lwj_card-link--food">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--lab">LLM</div><h2>LLM 实践综合实验台</h2><div class="lwj_card-sub">4 大功能 + 控制台</div><p class="lwj_card-desc">一个页面集成：Provider 热切换、知识库 RAG、图像识别、语音识别，底部控制台打印每次请求数据。</p><div class="lwj_tags lwj_tags--lab"><span>Provider 切换</span><span>RAG</span><span>图像识别</span><span>语音识别</span></div><a href="frontend/llm-lab.html" class="lwj_card-link lwj_card-link--lab">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--api">API</div><h2>接口与数据浏览</h2><div class="lwj_card-sub">后端接口 + MySQL 实时查看</div><p class="lwj_card-desc">上半部分：所有 API 接口卡片（点击试一下）；下半部分：MySQL 所有表实时数据展开查看。</p><div class="lwj_tags lwj_tags--api"><span>Express API</span><span>MySQL 实时</span><span>接口文档</span></div><a href="frontend/api.html" class="lwj_card-link lwj_card-link--api">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--shots">📸</div><h2>LLM 课程验收截图</h2><div class="lwj_card-sub">8 张实测截图 · 4 大功能</div><p class="lwj_card-desc">现场实测截图：AI 对话（热切换对比）/ RAG 知识库 / 图像识别 / 语音识别，点击放大查看。</p><div class="lwj_tags lwj_tags--shots"><span>AI 对话</span><span>RAG</span><span>图像识别</span><span>语音识别</span></div><a href="screenshots.html" class="lwj_card-link lwj_card-link--shots">查看截图 →</a></section>
+
+      <!-- ====== 快手自选方向 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ks">🔥</div><h2>快手老铁 AI 助手</h2><div class="lwj_card-sub">自选方向 · 快手 AI 创作工具</div><p class="lwj_card-desc">按实验指导书第四类自选题目完成：爆款标题 / 神评生成 / 直播话术三段式。快手人设 System Prompt，Provider 热切换。</p><div class="lwj_tags lwj_tags--ks"><span>快手风格</span><span>爆款标题</span><span>神评生成</span><span>直播话术</span></div><a href="frontend/kuaishou.html" class="lwj_card-link lwj_card-link--ks">打开项目 →</a></section>
+
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--pic">🖼️</div><h2>图片布局：上图下文 + 图上文字</h2><div class="lwj_card-sub">CSS 基础布局练习</div><p class="lwj_card-desc">两种卡片布局对比：① 上图下文（flex 列表 + a 只包图片）② 图上文字（a 做 relative 容器，文字 absolute 绝对定位叠层）。</p><div class="lwj_tags lwj_tags--pic"><span>flex wrap</span><span>position</span><span>absolute</span></div><a href="picture.text030.html" class="lwj_card-link lwj_card-link--pic">打开练习 →</a></section>
+
+    
+      <!-- ====== 快手仿写 · 15 页移动端完整项目 ====== -->
+      <section class="lwj_card"><div class="lwj_badge lwj_badge--ks">📱</div><h2>快手仿写 · 15 页移动端项目</h2><div class="lwj_card-sub">期末作品 · 前后端分离 / 登录注册 / 商城 / 后台管理</div><p class="lwj_card-desc">按三级项目实验指导书完成的完整移动端项目：发现、关注、同城、详情（AI 智能摘要）、搜索、消息、我的、设置、商城首页、商品详情、短剧播放、热榜、登录、注册共 14 个前台页面，以及作品 / 商品 / 用户三实体增删改查与实时统计图表的 PC 后台。前端纯静态部署于 GitHub Pages，文字与图片全部通过 Flask + SQLite 后端接口（PythonAnywhere 云端）获取，含登录鉴权、侧边栏抽屉、canvas 动效与 18 项 JS 效果。</p><div class="lwj_tags lwj_tags--ks"><span>14+1 页面</span><span>前后端分离</span><span>REST API</span><span>后台 CRUD</span><span>AI 摘要</span></div><a href="ks/index.html" class="lwj_card-link lwj_card-link--ks">打开项目 →</a></section>
+
+
     </main>
 
-    <footer>© 2026 李汶静 · 高级网页设计 I 课程作业</footer>
+    <footer class="lwj_foot">
+      高级网页设计课程作业 · 原生 HTML / CSS / ES6 · 全部资源离线可用<br>
+      <a href="prompt.md">任务一 · 提示词迭代全流程（prompt.md）</a>
+    </footer>
   </div>
 </body>
 </html>

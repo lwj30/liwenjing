@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<!--
+姓名：李汶静 | 学号：24001011030 | 时间：2026-11-25 | 大模型：Tencent Hunyuan Hy
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 聊天 · 李汶静</title>
+  <link rel="stylesheet" href="css/lwj_style.css">
+  <style>
+    /* ====== AI 聊天专属样式（内嵌避免污染全局） ====== */
+    .lwj_chat_wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 260px);
+      min-height: 480px;
+    }
+
+    .lwj_chat_meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .lwj_chat_model {
+      font-size: 12px;
+      color: #7e8ba3;
+      letter-spacing: 0.03em;
+    }
+    .lwj_chat_model span {
+      background: #eef2ff;
+      color: #4338ca;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+
+    /* 消息列表 */
+    .lwj_chat_messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 12px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(238,243,251,0.6));
+      border-radius: 14px;
+      border: 1px solid rgba(214, 226, 245, 0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+    .lwj_chat_messages::-webkit-scrollbar { width: 6px; }
+    .lwj_chat_messages::-webkit-scrollbar-thumb {
+      background: rgba(120, 140, 180, 0.3);
+      border-radius: 3px;
+    }
+
+    .lwj_msg {
+      max-width: 80%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .lwj_msg--user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2f6fd0, #4a86e8);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+    .lwj_msg--ai {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #1a2340;
+      border: 1px solid rgba(214, 226, 245, 0.9);
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(31, 56, 105, 0.06);
+    }
+    .lwj_msg--system {
+      align-self: center;
+      background: #fffbe6;
+      color: #9a6700;
+      border: 1px dashed #f0d87a;
+      font-size: 13px;
+      padding: 8px 16px;
+      max-width: 90%;
+      text-align: center;
+    }
+
+    /* 打字中动画 */
+    .lwj_msg--typing {
+      align-self: flex-start;
+      background: #ffffff;
+      border: 1px solid rgba(214, 226, 245, 0.9);
+      border-bottom-left-radius: 4px;
+      padding: 12px 18px;
+      display: flex;
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(31, 56, 105, 0.06);
+    }
+    .lwj_msg--typing span {
+      width: 8px;
+      height: 8px;
+      background: #2f6fd0;
+      border-radius: 50%;
+      animation: lwj_dot 1.4s infinite;
+    }
+    .lwj_msg--typing span:nth-child(2) { animation-delay: 0.2s; }
+    .lwj_msg--typing span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes lwj_dot {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
+
+    /* 输入区 */
+    .lwj_chat_input {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+      background: #fff;
+      border: 1px solid rgba(214, 226, 245, 0.9);
+      border-radius: 14px;
+      padding: 10px;
+      box-shadow: 0 4px 16px rgba(31, 56, 105, 0.06);
+    }
+    .lwj_chat_input textarea {
+      flex: 1;
+      resize: none;
+      border: none;
+      outline: none;
+      font-family: inherit;
+      font-size: 14.5px;
+      line-height: 1.6;
+      padding: 8px 4px;
+      max-height: 140px;
+      min-height: 42px;
+      color: #1a2340;
+    }
+    .lwj_chat_input textarea::placeholder { color: #9ba9c1; }
+    .lwj_chat_send {
+      background: linear-gradient(135deg, #2f6fd0, #4a86e8);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .lwj_chat_send:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(47, 111, 208, 0.35);
+    }
+    .lwj_chat_send:disabled {
+      background: #c5cede;
+      cursor: not-allowed;
+    }
+    .lwj_chat_clear {
+      background: transparent;
+      color: #7e8ba3;
+      border: 1px solid rgba(214, 226, 245, 0.9);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lwj_chat_clear:hover { color: #d8424f; border-color: #d8424f; }
+
+    /* Provider 下拉框 */
+    .lwj_chat_provider {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 12px; color: #7e8ba3;
+    }
+    .lwj_chat_provider select {
+      border: 1px solid #dfe6f2; border-radius: 8px;
+      padding: 4px 8px; font-size: 12px; color: #1a2340;
+      background: #fff; cursor: pointer; outline: none;
+      font-weight: 600;
+    }
+    .lwj_chat_provider select:focus { border-color: #2f6fd0; }
+
+    @media (max-width: 600px) {
+      .lwj_chat_wrap { height: calc(100vh - 300px); }
+      .lwj_msg { max-width: 88%; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="lwj_canvas" class="lwj_canvas" aria-hidden="true"></canvas>
+
+  <div class="lwj_page">
+    <header class="lwj_hero lwj_hero--compact">
+      <div class="lwj_hero-glow"></div>
+      <span class="lwj_badge">LWJ · AI CHAT</span>
+      <h1 class="lwj_title">AI 智能聊天</h1>
+      <p class="lwj_subtitle">基于硅基流动大模型 API · 后端代理转发 · key 不暴露</p>
+    </header>
+
+    <main class="lwj_main">
+      <section class="lwj_section">
+        <div class="lwj_section-head">
+          <div>
+            <h2 class="lwj_section-title">对话窗口</h2>
+            <p class="lwj_section-desc">直接输入问题，AI 会实时回复。支持多轮上下文。</p>
+          </div>
+          <a class="lwj_back" href="index.html">返回首页</a>
+        </div>
+
+        <div class="lwj_chat_wrap">
+          <div class="lwj_chat_meta">
+            <div style="display:flex; gap:18px; align-items:center;">
+              <span class="lwj_chat_model">当前模型：<span id="lwj_chat_model">加载中...</span></span>
+              <span class="lwj_chat_provider">
+                平台切换：
+                <select id="lwj_chat_provider">
+                  <option value="siliconflow">硅基流动 DeepSeek-V4-Flash</option>
+                  <option value="qiniu">七牛 conatus-free</option>
+                </select>
+              </span>
+            </div>
+            <button class="lwj_chat_clear" id="lwj_chat_clear" type="button">清空对话</button>
+          </div>
+
+          <div class="lwj_chat_messages" id="lwj_chat_messages">
+            <div class="lwj_msg lwj_msg--system" id="lwj_chat_welcome">
+              你好！我是 AI 助手，有什么想聊的？（按 Enter 发送，Shift + Enter 换行）
+            </div>
+          </div>
+
+          <div class="lwj_chat_input">
+            <textarea id="lwj_chat_input" placeholder="输入你的问题..." rows="1"></textarea>
+            <button class="lwj_chat_send" id="lwj_chat_send" type="button">发送</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lwj_footer">
+      <span>李汶静 · 24001011030</span>
+      <span>SiliconFlow API · Express 后端代理</span>
+    </footer>
+  </div>
+
+  <script src="js/lwj_canvas.js?v=2"></script>
+  <script src="js/lwj_mock.js?v=2"></script>
+  <script src="js/lwj_config.js?v=2"></script>
+  <script src="js/lwj_chat.js?v=1"></script>
+</body>
+</html>

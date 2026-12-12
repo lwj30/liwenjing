@@ -1,0 +1,32 @@
+﻿Node.js Express 后端知识库
+
+Express 是 Node.js 最流行的 Web 框架，由 TJ Holowaychuk 创建。
+它基于 Connect 中间件架构，轻量、灵活、插件丰富。
+
+主要特性：
+1. 路由系统：app.get / app.post / app.put / app.delete 支持 RESTful
+2. 中间件：express.json() 解析 JSON、express.static() 托管静态文件
+3. 模板引擎：支持 Pug / EJS / Handlebars 等
+4. 错误处理：app.use((err, req, res, next) => {})
+
+数据库集成：
+Express 可以连接 MySQL（用 mysql2 包）、MongoDB（用 mongoose）、Redis 等。
+本项目用 mysql2/promise 连接本地 MySQL 数据库，端口 3306。
+
+API 设计规范：
+- 统一 JSON 响应格式：{ code: 0, msg: "ok", data: {...} }
+- code=0 表示成功，非 0 表示失败
+- 所有接口以 /api/ 为前缀
+- 端口固定 8030，后端运行在 http://localhost:8030
+
+大模型 AI 集成：
+本项目集成了两个 AI 供应商：
+- 硅基流动 SiliconFlow：模型 DeepSeek-V4-Flash，用于通用 AI 聊天
+- 七牛 AI：模型 qiniu/conatus-free，用于在线客服和图像识别
+API Key 只存在后端 .env 文件，前端永远不暴露。
+
+课程项目信息：
+- 姓名：李汶静
+- 学号：24001011030
+- 课程：高级网页设计 2026-2027-1
+- GitHub：github.com/lwj30/liwenjing
