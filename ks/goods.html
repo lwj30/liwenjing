@@ -3,7 +3,7 @@
   项目：快手 APP 页面仿写（高级网页设计 I 期末题）
   作者：24001011030 李汶静
   页面：goods.html 商品详情 · 价格 / 优惠券 / 规格 / 购买
-  说明：通过 ?id=1-6 切换不同商品，数据来自 data/goods.json
+  说明：通过 ?id=1-6 切换不同商品，数据来自后端接口 /api/goods
 ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -33,7 +33,7 @@
     <main>
       <!-- 商品主图 -->
       <section class="li_goods_hero">
-        <img id="liGoodsImg" src="img/goods-01.jpg" alt="商品主图">
+        <img id="liGoodsImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="商品主图">
       </section>
 
       <!-- 价格条 -->
@@ -62,7 +62,7 @@
       <!-- 图文详情 -->
       <section class="li_goods_detail">
         <h2>商品详情</h2>
-        <img id="liGoodsDetailImg" src="img/goods-01.jpg" alt="商品详情图">
+        <img id="liGoodsDetailImg" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="商品详情图">
       </section>
     </main>
 
@@ -76,7 +76,6 @@
 
   </div>
 
-  <script src="data/fallback.js"></script>
   <script src="js/common.js"></script>
   <script src="js/goods.js"></script>
 </body>

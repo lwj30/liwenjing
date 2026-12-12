@@ -67,7 +67,7 @@
 
   /* ---------- 顶部用户信息 ---------- */
   document.getElementById('liAdminName').textContent = me.name || '管理员';
-  if (me.avatar) document.getElementById('liAdminAvatar').src = me.avatar;
+  if (me.avatar) document.getElementById('liAdminAvatar').src = liImgUrl(me.avatar);
 
   /* ---------- 工具栏 ---------- */
   function liToday() {

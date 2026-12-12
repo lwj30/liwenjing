@@ -1,4 +1,4 @@
-# agents.md · 项目开发约定
+# AGENT.md · 项目开发约定
 
 > 项目：快手 APP 移动端仿写（《高级网页设计 I》三级项目）
 > 作者：24001011030 李汶静
@@ -8,7 +8,7 @@
 
 - 仅使用原生 **HTML5 + CSS3 + JavaScript（ES6+）**。
 - 禁止引入任何第三方框架或库（Vue / React / jQuery / Bootstrap / Tailwind 等）。
-- 禁止使用 CDN，所有图片、字体、脚本必须放在本地 `img/`、`css/`、`js/` 目录。
+- 禁止使用 CDN；脚本与样式放在本地 `js/`、`css/` 目录，图片与数据全部由独立部署的 Flask 后端（`ks-backend/`）通过接口提供，前端不存放图片和数据文件。
 - 布局只允许 **Flex / Grid**；禁止 `<table>` 布局、禁止 `float` 布局。
 - 不使用图片代替文字（不得出现带文字截图作为页面内容）。
 
@@ -28,30 +28,35 @@ ks/
 ├── *.html            页面
 ├── css/style.css     全站唯一样式表
 ├── js/               页面脚本与公共模块
-├── data/             JSON 数据与 file:// 降级备份
-├── img/              本地图片资源
-├── agents.md         本约定
+├── AGENT.md          本约定
 ├── README.md         项目说明
 └── 24001011030-李汶静-*.md  交付文档
+
+ks-backend/          后端（Flask + SQLite，独立部署）
+├── app.py            全部 REST 接口
+├── db.py / seed.py   建表与测试数据导入
+├── ks.db             SQLite 数据库
+├── img/              图片资源（由 /api/img/ 接口返回）
+└── test_api.py       接口测试脚本
 ```
 
 ## 4. 数据与接口约定
 
-- 页面数据必须来自 `data/*.json`，通过 `liFetchJSON()` 读取，不允许把列表数据硬编码进 HTML。
+- 页面数据必须来自后端接口（`liFetchJSON()` / `liApiRequest()`，基地址 `LI_API_BASE`），不允许把列表数据硬编码进 HTML，前端不得存放数据文件与图片。
 - 接口统一响应格式：
 
 ```js
 { code: 0, message: 'ok', data: {} }
 ```
 
-- `code = 0` 表示成功；`401` 未登录；`1001` 未注册；`1002` 禁用；`1003` 密码错误；`1004` 手机号已注册；`404` 数据不存在。
-- 后台增删改通过 `liApi.adminSave / adminDelete` 写入 `localStorage`，刷新后仍然生效。
-- 新增字段时必须同步更新 `data/fallback.js`，保证 `file://` 直接打开也能渲染。
+- `code = 0` 表示成功；`401` 未登录；`1001` 未注册；`1002` 禁用；`1003` 密码错误；`1004` 手机号已注册；`1005` 不能删除当前登录账号；`404` 数据不存在。
+- 后台增删改通过 `liApi.adminSave / adminDelete` 调用后端 `/api/admin/*` 接口写入 SQLite，前后端数据保持一致。
+- 新增字段时必须同步更新 `ks-backend/db.py` 表结构与 `ks-backend/seed.py` 测试数据，保持接口字段一致。
 
 ## 5. 登录与权限
 
 - 登录成功后签发 token（Base64 JSON，7 天有效期），保存在 `localStorage` 的 `li_token_v1`。
-- 密码不得明文存储，统一使用 `liHashPwd()`（SHA-256，`file://` 下回退 FNV-1a）。
+- 密码不得明文存储，统一在后端使用 SHA-256 哈希校验（`ks-backend/app.py`）。
 - 后台 `admin.html` 必须调用 `liApi.adminAuth()`，未登录跳转 `login.html?redirect=admin.html`。
 - 删除用户时禁止删除当前登录账号。
 
@@ -84,8 +89,12 @@ fix(css): 修复后台列表标题截断问题
 ## 9. 本地运行
 
 ```bash
-cd ks
-python -m http.server 8030
+cd ks-backend
+python seed.py
+python app.py        # 后端（端口 8040）
+
+cd ../ks
+python -m http.server 8030    # 前端（端口 8030）
 # 打开 http://localhost:8030/index.html
 ```
 
@@ -102,4 +111,4 @@ python -m http.server 8030
 - [ ] 后台图表数据来自统计接口，不是写死的静态数字。
 - [ ] 至少 1 个 AI 能力，并说明用途、实现方式与效果。
 - [ ] 所有资源本地化，无 CDN。
-- [ ] 文件头注释、`li` 命名前缀、`agents.md` 齐全。
+- [ ] 文件头注释、`li` 命名前缀、`AGENT.md` 齐全。

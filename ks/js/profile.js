@@ -16,7 +16,7 @@ async function liInitProfile() {
     const works = result[1];
 
     /* ---------- 渲染用户资料（已登录时优先显示登录账号） ---------- */
-    document.getElementById('liProfileAvatar').src = (loginUser && loginUser.avatar) || user.avatar;
+    document.getElementById('liProfileAvatar').src = liImgUrl((loginUser && loginUser.avatar) || user.avatar);
     document.getElementById('liProfileName').textContent = (loginUser && loginUser.name) || user.name;
     document.getElementById('liProfileId').textContent = '快手号：' + user.kuaishouId;
     document.getElementById('liStatFollow').textContent = user.follow;

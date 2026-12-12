@@ -1,29 +1,68 @@
 /* ============================================================
    项目：快手 APP 页面仿写（高级网页设计 I 期末题）
    作者：24001011030 李汶静
-   文件：js/common.js  公共工具（fetch 封装 / 提示 / 数字格式化 / 回到顶部）
+   文件：js/common.js  公共工具（后端请求封装 / 提示 / 数字格式化 / 回到顶部）
 ============================================================ */
 
+/* 后端服务基地址：本地演示为 8040 端口，后端单独部署后改为线上地址 */
+const LI_API_BASE = 'https://li2567123.pythonanywhere.com';
+
+/* 本地数据文件名 -> 后端接口路径映射（页面展示数据走 /api/page/<名称>） */
+const LI_PAGE_DATA = ['feed', 'feed-follow', 'category', 'detail', 'messages',
+  'search', 'shop', 'hot', 'drama', 'user'];
+
+function liMapDataUrl(url) {
+  const match = /^data\/([a-z-]+)\.json$/.exec(String(url));
+  if (!match) return url;
+  const name = match[1];
+  if (LI_PAGE_DATA.indexOf(name) > -1) return '/api/page/' + name;
+  if (name === 'works' || name === 'goods' || name === 'users') {
+    return '/api/' + name + '?size=1000';
+  }
+  if (name === 'comments') return '/api/comments?work_id=1';
+  return url;
+}
+
 /**
- * 请求本地 mock 数据（原生 fetch）
- * 说明：通过 http 服务器访问时使用 fetch；
- *       直接双击以 file:// 打开时浏览器会拦截 fetch，此时自动回退到 data/fallback.js 中的备份数据。
- * @param {string} url 数据文件路径
- * @returns {Promise<*>} JSON 数据
+ * 后端接口请求封装（原生 fetch + 统一响应 { code, message, data }）
+ * 默认自动携带登录 token；opts.auth 为 false 时不携带（登录/注册接口）
+ * @param {string} path 接口路径（以 / 开头）
+ * @param {{method?:string, body?:object, auth?:boolean}} [opts] 请求选项
+ * @returns {Promise<{code:number, message:string, data:*}>}
+ */
+async function liApiRequest(path, opts) {
+  const options = opts || {};
+  const headers = { 'Accept': 'application/json' };
+  if (options.body != null) headers['Content-Type'] = 'application/json';
+  const token = localStorage.getItem('li_token_v1') || '';
+  if (token && options.auth !== false) {
+    headers['Authorization'] = 'Bearer ' + token;
+  }
+
+  const response = await fetch(LI_API_BASE + path, {
+    method: options.method || 'GET',
+    headers: headers,
+    cache: 'no-store',
+    body: options.body != null ? JSON.stringify(options.body) : undefined
+  });
+  const json = await response.json().catch(function () { return null; });
+  if (!json || typeof json.code !== 'number') {
+    throw new Error('后端接口响应异常：' + path);
+  }
+  return json;
+}
+
+/**
+ * 页面数据请求（页面脚本统一入口）
+ * @param {string} url 数据地址（data/*.json 形式，自动映射为后端接口）
+ * @returns {Promise<*>} 响应中的 data 字段
  */
 async function liFetchJSON(url) {
-  try {
-    const resp = await fetch(url, { cache: 'no-store' });
-    if (!resp.ok) {
-      throw new Error('数据请求失败：' + url);
-    }
-    return await resp.json();
-  } catch (err) {
-    if (window.LI_MOCK && window.LI_MOCK[url]) {
-      return JSON.parse(JSON.stringify(window.LI_MOCK[url]));
-    }
-    throw err;
+  const json = await liApiRequest(liMapDataUrl(url));
+  if (json.code !== 0) {
+    throw new Error(json.message || ('接口返回错误 code=' + json.code));
   }
+  return json.data;
 }
 
 /** 轻提示 */
@@ -131,7 +170,11 @@ function liInitDrawer() {
   /* 已登录时侧边栏显示当前账号 */
   const loginUser = window.liAuth && window.liAuth.user ? window.liAuth.user() : null;
   const drawerName = loginUser ? loginUser.name : '李汶静';
-  const drawerAvatar = (loginUser && loginUser.avatar) || 'img/avatar-me.svg';
+  const drawerAvatar = (loginUser && loginUser.avatar)
+    ? (String(loginUser.avatar).indexOf('http') === 0
+      ? loginUser.avatar
+      : LI_API_BASE + '/api/' + String(loginUser.avatar).replace(/^\/+/, ''))
+    : LI_API_BASE + '/api/img/avatar-me.svg';
   const drawerSub = loginUser ? '手机号：' + loginUser.phone : '快手号：liwenjing_11030';
 
   const mask = document.createElement('div');

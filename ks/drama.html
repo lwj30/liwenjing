@@ -3,7 +3,7 @@
   项目：快手 APP 页面仿写（高级网页设计 I 期末题）
   作者：24001011030 李汶静
   页面：drama.html 短剧播放页 · 播放区 / 选集 / 评论
-  说明：数据来自 data/drama.json，通过 fetch 渲染
+  说明：数据来自后端接口 /api/page/drama，通过 fetch 渲染
 ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -17,7 +17,7 @@
 
     <!-- ===================== 短剧播放区 ===================== -->
     <section class="li_detail_video">
-      <img class="li_drama_cover" id="liDramaCover" src="img/drama-01.jpg" alt="短剧画面">
+      <img class="li_drama_cover" id="liDramaCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="短剧画面">
       <div class="li_detail_mask"></div>
 
       <header class="li_detail_top">
@@ -30,7 +30,7 @@
       <!-- 右侧互动栏 -->
       <aside class="li_rail">
         <div class="li_rail_avatar">
-          <img id="liRailAvatar" src="img/avatar-4.svg" alt="作者头像">
+          <img id="liRailAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="作者头像">
           <button class="li_rail_follow" type="button" aria-label="关注作者">+</button>
         </div>
         <button class="li_rail_btn" type="button">
@@ -93,7 +93,6 @@
 
   </div>
 
-  <script src="data/fallback.js"></script>
   <script src="js/common.js"></script>
   <script src="js/drama.js"></script>
 </body>

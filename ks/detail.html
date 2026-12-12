@@ -3,7 +3,7 @@
   项目：快手 APP 页面仿写（高级网页设计 I 期末题）
   作者：24001011030 李汶静
   页面：detail.html 内容页面（三级页面）· 视频详情 + 评论区
-  说明：数据由 data/detail.json、data/comments.json 通过 fetch 渲染
+  说明：数据由后端接口 /api/page/detail、/api/comments 通过 fetch 渲染
 ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -17,7 +17,7 @@
 
     <!-- ===================== 视频播放区 ===================== -->
     <section class="li_detail_video">
-      <img id="liDetailCover" src="img/cover-ally.jpg" alt="视频封面">
+      <img id="liDetailCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="视频封面">
       <div class="li_detail_mask"></div>
 
       <header class="li_detail_top">
@@ -34,7 +34,7 @@
       <!-- 右侧互动栏 -->
       <aside class="li_rail">
         <div class="li_rail_avatar">
-          <img id="liRailAvatar" src="img/avatar-1.svg" alt="作者头像">
+          <img id="liRailAvatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="作者头像">
           <button class="li_rail_follow" id="liBtnFollow" type="button" aria-label="关注作者">+</button>
         </div>
 
@@ -113,7 +113,6 @@
 
   </div>
 
-  <script src="data/fallback.js"></script>
   <script src="js/common.js"></script>
   <script src="js/detail.js"></script>
   <script src="js/ai.js"></script>

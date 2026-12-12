@@ -8,7 +8,7 @@
 
 本项目以「快手」移动端 APP 为原型，使用**原生 HTML5 + 原生 CSS3 + 原生 JavaScript（ES6+）** 完成一套包含 **14 个前台页面 + 1 个后台管理页面** 的移动端网站。
 
-项目覆盖完整业务闭环：信息流浏览 → 频道/搜索 → 内容详情 → 登录注册 → 个人中心 → 后台内容/商品/用户管理。数据统一由本地 JSON 提供，接口层采用近 RESTful 设计与统一响应格式，后台增删改通过 `localStorage` 持久化。
+项目覆盖完整业务闭环：信息流浏览 → 频道/搜索 → 内容详情 → 登录注册 → 个人中心 → 后台内容/商品/用户管理。前后端分离：前端只做静态页面，数据与图片全部由独立部署的 Flask 后端接口提供（统一响应格式 `{code, message, data}`），数据存于后端 SQLite 数据库，后台增删改实时落库。
 
 页面整体为 480px 移动端视口，配色与版式参考快手客户端：白底、黑色主文字、`#ff2d4d` 品牌红，卡片圆角 10px，双列瀑布流信息流。
 
@@ -73,25 +73,14 @@ ks/
 │   ├── goods.js        商品详情渲染
 │   ├── hot.js          热榜渲染
 │   └── drama.js        短剧渲染
-├── data/               本地 mock 数据（JSON）
-│   ├── users.json      用户表（后台实体）
-│   ├── works.json      作品表（后台实体）
-│   ├── goods.json      商品表（后台实体）
-│   ├── feed.json       首页信息流
-│   ├── feed-follow.json 关注流
-│   ├── category.json   同城内容
-│   ├── detail.json     内容详情
-│   ├── comments.json   评论列表
-│   ├── messages.json   消息列表
-│   ├── admin.json      后台历史兼容数据
-│   ├── search.json     搜索索引
-│   ├── user.json       当前用户展示资料
-│   ├── shop.json       商城商品
-│   ├── hot.json        热榜与推荐流
-│   ├── drama.json      短剧信息与评论
-│   └── fallback.js     本地数据备份（file:// 直接打开时的降级方案）
-├── img/                本地图片资源（JPG / SVG）
-├── agents.md           AI / 开发协作约定
+├── ks-backend/         独立后端服务（Flask + SQLite，与 ks 目录平级存放）
+│   ├── app.py          全部 REST 接口（统一响应 { code, message, data }）
+│   ├── db.py           数据库建表脚本（6 张表，含多对多关联）
+│   ├── seed.py         测试数据导入脚本
+│   ├── ks.db           SQLite 数据库文件
+│   ├── img/            图片资源（由 /api/img/ 接口返回）
+│   └── test_api.py     接口测试脚本（32 项用例）
+├── AGENT.md            AI / 开发协作约定
 ├── README.md           项目说明
 ├── 24001011030-李汶静-提示词记录.md
 ├── 24001011030-李汶静-接口文档.md
@@ -108,11 +97,11 @@ ks/
 - **图标**：全部使用内联 SVG 与本地 SVG 文件，不引用任何在线 CDN。
 - **命名规范**：CSS 类名与关键 JS 全局方法统一使用姓名拼音前缀 `li`（如 `.li_app`、`.li_card`、`liApi`、`liAuth`）。
 
-### 4.2 数据层（路径 C）
+### 4.2 数据层（前后端分离）
 
-- 数据源为 `data/*.json`，通过 `liFetchJSON()` 读取；
-- 首次读取后写入 `localStorage`，后台增删改持久化到浏览器本地；
-- `file://` 直接打开时自动回退到 `data/fallback.js`；
+- 前端不存放任何数据与图片，页面数据通过 `liFetchJSON()` / `liApiRequest()` 请求 Flask 后端接口；
+- 后端数据库为 SQLite（`ks-backend/ks.db`，6 张表），后台增删改实时写入数据库；
+- 图片由后端图片接口 `/api/img/<文件名>` 返回，接口响应中的图片地址为后端绝对地址；
 - 统一响应格式：`{ code, message, data }`。
 
 ### 4.3 登录与权限
@@ -160,50 +149,47 @@ ks/
 17. 详情页 AI 智能摘要生成与状态提示。
 18. 登录/注册页 canvas 粒子动画。
 
-## 六、数据接口
+## 六、数据接口（Flask 后端，统一响应 `{ code, message, data }`）
 
-| 数据文件 | 使用页面 | 说明 |
+| 方法 | 接口 | 说明 |
 | --- | --- | --- |
-| `data/feed.json` | 首页 | 双列信息流数据 |
-| `data/feed-follow.json` | 关注页 | 常看的人 + 关注流 |
-| `data/category.json` | 同城页 | 城市、子分类、内容网格 |
-| `data/detail.json` | 详情页 | 视频信息与互动数据 |
-| `data/comments.json` | 详情页 | 评论列表 |
-| `data/messages.json` | 消息页 | 消息分类与会话 |
-| `data/works.json` | 我的 / 后台 | 作品数据（后台实体） |
-| `data/goods.json` | 商城 / 商品详情 / 后台 | 商品数据（后台实体） |
-| `data/users.json` | 登录 / 注册 / 后台 | 用户数据（后台实体） |
-| `data/search.json` | 搜索页 | 搜索索引、热门词、历史 |
-| `data/user.json` | 我的 | 用户展示资料 |
-| `data/shop.json` | 商城首页 | 分类与商品列表 |
-| `data/hot.json` | 热榜 | 榜单与推荐流 |
-| `data/drama.json` | 短剧页 | 剧集信息与评论 |
-| `data/fallback.js` | 全部页面 | `file://` 降级备份 |
+| GET | `/api/works` | 作品列表（page/size 分页 + kw 搜索） |
+| GET | `/api/works/<id>` | 作品详情 |
+| GET | `/api/goods`、`/api/goods/<id>` | 商品列表 / 详情 |
+| GET | `/api/users`、`/api/users/<id>` | 用户列表 / 详情 |
+| GET | `/api/comments?work_id=1` | 评论列表 |
+| GET | `/api/page/<name>` | 页面展示数据（feed / hot / drama / search / shop / category / messages / detail / user 等） |
+| GET | `/api/search?kw=` | 全局搜索（作品 + 商品） |
+| GET | `/api/img/<文件名>` | 图片接口（前端全部图片由此获取） |
+| POST | `/api/login`、`/api/register` | 登录 / 注册（密码 SHA-256 哈希在后端校验） |
+| POST/PUT/DELETE | `/api/admin/<works\|goods\|users>` | 后台三实体增删改（需 Bearer token） |
+| GET | `/api/admin/stats` | 仪表盘统计（分类 / 状态分布、近 7 天趋势） |
+| POST | `/api/admin/reset` | 还原演示数据 |
 
-接口方法详见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
+接口测试脚本：`ks-backend/test_api.py`（32 项用例全部通过）；接口详情见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
 
 ## 七、运行指南
 
-由于页面使用 `fetch` 读取本地 JSON，推荐通过本地服务器访问：
+由于页面数据与图片全部来自后端接口，需要先启动后端再访问前端：
 
-**方式一：直接双击（最省事）**
+**第一步：启动后端（Flask + SQLite，端口 8040）**
 
-双击 `index.html` 即可预览。浏览器在 `file://` 下会拦截 `fetch`，此时页面自动回退到 `data/fallback.js` 中的备份数据，功能不受影响。
+```bash
+cd ks-backend
+python seed.py     # 首次运行或需要还原演示数据时执行
+python app.py
+```
 
-**方式二：Python 内置服务器**
+**第二步：启动前端（静态页面，端口 8030）**
 
 ```bash
 cd ks
 python -m http.server 8030
 ```
 
-浏览器打开 <http://localhost:8030/index.html>。
+浏览器打开 <http://localhost:8030/index.html>。后端地址在 `js/common.js` 的 `LI_API_BASE` 中配置（默认 `http://127.0.0.1:8040`，后端部署到线上后改为线上地址）。
 
-**方式三：VS Code Live Server**
-
-安装 Live Server 插件，右键 `index.html` → Open with Live Server。
-
-**方式四：在线访问（GitHub Pages）**
+**在线访问（GitHub Pages）**
 
 <https://lwj30.github.io/liwenjing/ks/index.html>
 
@@ -221,14 +207,14 @@ python -m http.server 8030
 
 | 文档 | 说明 |
 | --- | --- |
-| `agents.md` | 技术栈边界、命名规范、提交规范、验收清单 |
+| `AGENT.md` | 技术栈边界、命名规范、提交规范、验收清单 |
 | `24001011030-李汶静-提示词记录.md` | 12 条关键提示词与产出记录 |
 | `24001011030-李汶静-接口文档.md` | 统一响应、状态码、全部接口与示例 |
 | `24001011030-李汶静-数据库设计.md` | 逻辑表结构、字段、localStorage 与测试数据 |
 
 ## 十、说明
 
-- 页面图片均来自本地 `img/` 目录，未使用任何网络资源；不含带文字的截图图片。
+- 页面图片全部由后端图片接口 `/api/img/` 返回，前端目录内不含任何图片与数据文件；不含带文字的截图图片。
 - 所有页面标题均包含「学号 + 姓名」，每个 HTML / CSS / JS 文件头部包含作者信息。
 - 后台图表使用本地 SVG / CSS 绘制，未引入任何 CDN 图表库。
 - 项目保留完整的 Git 提交历史，提交信息遵循 Conventional Commits。

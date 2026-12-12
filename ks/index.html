@@ -3,7 +3,7 @@
   项目：快手 APP 页面仿写（高级网页设计 I 期末题）
   作者：24001011030 李汶静
   页面：index.html 网站首页（一级页面）· 发现频道双列瀑布流
-  说明：原生 HTML5 + 原生 CSS，数据由 data/feed.json 通过 fetch 渲染
+  说明：原生 HTML5 + 原生 CSS，数据由后端接口 /api/page/feed 通过 fetch 渲染
 ============================================================ -->
 <html lang="zh-CN">
 <head>
@@ -89,10 +89,10 @@
           </svg>
         </div>
 
-        <!-- 左列：由 js/home.js 从 data/feed.json 渲染 -->
+        <!-- 左列：由 js/home.js 从后端接口 /api/page/feed 渲染 -->
         <div class="li_col" id="liFeedLeft"></div>
 
-        <!-- 右列：由 js/home.js 从 data/feed.json 渲染 -->
+        <!-- 右列：由 js/home.js 从后端接口 /api/page/feed 渲染 -->
         <div class="li_col" id="liFeedRight"></div>
       </section>
     </main>
@@ -115,7 +115,6 @@
 
   </div>
 
-  <script src="data/fallback.js"></script>
   <script src="js/common.js"></script>
   <script src="js/home.js"></script>
 </body>

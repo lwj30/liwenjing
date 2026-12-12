@@ -1,6 +1,6 @@
-# 姓名：李汶静 | 学号：24001011030 | 时间：2026-11-19 | 大模型：Tencent Hunyuan Hy
-node_modules/
-.env
+﻿__pycache__/
+*.pyc
+*.db-journal
+.DS_Store
 .trae-html-share-packages/
-backend/uploads/knowledge/
-backend/uploads/temp/
+.vscode/
