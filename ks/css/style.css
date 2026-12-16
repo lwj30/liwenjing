@@ -3840,3 +3840,83 @@ body.li_lock {
   color: #fff; font-size: 10px;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+
+/* ========== 设置页弹层（账号安全 / 隐私设置） ========== */
+.li_mask {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.4);
+  z-index: 100;
+  opacity: 0; pointer-events: none;
+  transition: opacity .2s;
+}
+.li_mask--show { opacity: 1; pointer-events: auto; }
+
+.li_sheet {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-height: 75vh;
+  background: #fff;
+  border-radius: 14px 14px 0 0;
+  z-index: 101;
+  transform: translateY(100%);
+  transition: transform .25s ease;
+  display: flex; flex-direction: column;
+}
+.li_sheet--show { transform: translateY(0); }
+.li_sheet_head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f0f0f0;
+}
+.li_sheet_head h3 { font-size: 16px; color: #222; margin: 0; }
+.li_sheet_close {
+  border: none; background: #f5f5f5; border-radius: 50%;
+  width: 26px; height: 26px; font-size: 16px; color: #666;
+  cursor: pointer; line-height: 26px; text-align: center;
+}
+.li_sheet_body { padding: 10px 0 30px; overflow-y: auto; }
+
+/* 面板内的账号信息卡 */
+.li_acct_card {
+  display: flex; align-items: center; gap: 12px;
+  padding: 16px;
+  background: linear-gradient(135deg,#ff6a00,#ee0979);
+  margin: 0;
+}
+.li_acct_card img {
+  width: 48px; height: 48px; border-radius: 50%;
+  border: 2px solid #fff; background: #eee;
+}
+.li_acct_card .info { color: #fff; }
+.li_acct_card .name { font-size: 16px; font-weight: 600; }
+.li_acct_card .phone { font-size: 12px; opacity: .85; margin-top: 2px; }
+
+/* 面板内的操作行（复用 .li_group/.li_row 语义） */
+.li_sheet_form { padding: 6px 16px 0; }
+.li_sheet_form label {
+  display: block; font-size: 13px; color: #888;
+  margin: 12px 0 6px;
+}
+.li_sheet_form input {
+  width: 100%; box-sizing: border-box;
+  border: 1px solid #e5e5e5; border-radius: 8px;
+  padding: 10px 12px; font-size: 14px;
+  background: #fafafa;
+}
+.li_sheet_form input:focus { outline: none; border-color: #ff4d00; background: #fff; }
+
+.li_sheet_ops {
+  display: flex; gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+.li_sheet_ops button {
+  flex: 1; height: 42px;
+  border-radius: 21px; font-size: 14px; cursor: pointer;
+  border: none;
+}
+.li_sheet_ops .cancel { background: #f2f2f2; color: #666; }
+.li_sheet_ops .submit { background: #ff4d00; color: #fff; }
+
+/* 隐私设置面板里的开关行 */
+.li_sheet_body .li_row { padding: 16px; }
+.li_sheet_body .li_switch input { transform: scale(.9); }
