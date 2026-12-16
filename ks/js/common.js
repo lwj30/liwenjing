@@ -54,11 +54,16 @@ function liNormalizeImg(value) {
   const s = String(value == null ? '' : value);
   if (!s) return s;
   if (s.indexOf('data:') === 0) return s;
+  // 头像 svg（线上旧数据的卡通图）统一改用本地真人照片 png
+  function localImg(name) {
+    const svg = /^(avatar-(?:me|[1-9]\d*))\.svg$/i.exec(name);
+    return 'img/' + (svg ? svg[1] + '.png' : name);
+  }
   const m = /\/api\/img\/([^/?#]+)$/i.exec(s);
-  if (m) return 'img/' + m[1];
-  if (s.indexOf('img/') === 0) return s;
+  if (m) return localImg(m[1]);
+  if (s.indexOf('img/') === 0) return localImg(s.slice(4));
   if (s.indexOf('http') === 0) return s;
-  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(s)) return 'img/' + s;
+  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(s)) return localImg(s);
   return s;
 }
 
