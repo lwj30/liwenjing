@@ -92,14 +92,19 @@ function liImgUrl(value) {
   const str = String(value || '');
   if (!str) return '';
   if (str.indexOf('data:') === 0) return str;
-  // 历史绝对地址（线上域名/api/img/xxx 或 /api/img/xxx）归一为本地 img/xxx
+  // 头像 svg（线上旧数据的卡通图）统一改用本地真人照片 png
+  function localImg(name) {
+    const svg = /^(avatar-(?:me|[1-9]\d*))\.svg$/i.exec(name);
+    return 'img/' + (svg ? svg[1] + '.png' : name);
+  }
+  // 历史绝对地址（线上域名/api/img/xxx 或 /api/img/xxx）归一为本地图片
   const m = /\/api\/img\/([^/?#]+)$/i.exec(str);
-  if (m) return 'img/' + m[1];
+  if (m) return localImg(m[1]);
   // 已经是 http 的其他外链（如头像 CDN）保持原样
   if (str.indexOf('http') === 0) return str;
-  if (str.indexOf('img/') === 0) return str;
+  if (str.indexOf('img/') === 0) return localImg(str.slice(4));
   // 纯文件名兜底
-  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(str)) return 'img/' + str;
+  if (/^[^/]+\.(png|jpe?g|webp|svg|gif)$/i.test(str)) return localImg(str);
   return str;
 }
 
