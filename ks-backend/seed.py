@@ -121,6 +121,17 @@ def populate(con):
     payload = json.dumps(load_json(CONTENT_FILE), ensure_ascii=False)
     con.execute('INSERT INTO li_pages ("page", "payload") VALUES (?, ?)', (CONTENT_FILE, payload))
 
+    # 8. 互动状态表（点赞 / 收藏 / 关注演示数据，保证表内有真实测试数据）
+    interactions = [
+        {'kind': 'like', 'target': '1', 'user_id': 1, 'value': 1, 'time': '2026-12-06 10:12'},
+        {'kind': 'like', 'target': '2', 'user_id': 1, 'value': 1, 'time': '2026-12-06 10:15'},
+        {'kind': 'favorite', 'target': '1', 'user_id': 1, 'value': 1, 'time': '2026-12-06 10:18'},
+        {'kind': 'follow', 'target': '1', 'user_id': 1, 'value': 1, 'time': '2026-12-06 10:20'},
+        {'kind': 'like', 'target': '3', 'user_id': 2, 'value': 1, 'time': '2026-12-06 11:02'},
+        {'kind': 'favorite', 'target': 'g1', 'user_id': 2, 'value': 1, 'time': '2026-12-06 11:10'},
+    ]
+    insert_rows(con, 'li_interactions', interactions)
+
     con.commit()
 
 
