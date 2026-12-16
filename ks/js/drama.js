@@ -56,7 +56,7 @@ async function liInitDrama() {
       })
       .join('');
   } catch (err) {
-    window.alert('数据加载失败，请通过本地服务器访问');
+    window.alert(liLoadErrMsg(err));
   }
 }
 

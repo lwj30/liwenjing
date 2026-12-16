@@ -81,7 +81,7 @@ async function liInitGoods() {
     /* AI 购买参考面板 */
     liInitAiGoods(item);
   } catch (err) {
-    window.alert('数据加载失败，请通过本地服务器访问');
+    window.alert(liLoadErrMsg(err));
   }
 }
 

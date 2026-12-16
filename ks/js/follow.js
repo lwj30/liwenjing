@@ -37,7 +37,7 @@ async function liInitFollow() {
       el.setAttribute('data-go', 'profile');
     });
   } catch (err) {
-    left.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    left.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 

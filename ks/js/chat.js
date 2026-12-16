@@ -29,7 +29,7 @@ async function liInitChat() {
     liRenderChat();
     liInitChatSend();
   } catch (err) {
-    body.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    body.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 
