@@ -395,9 +395,33 @@ function liInitPublishButton() {
   });
 }
 
+/**
+ * 底部导航 SVG 图标：按文字（首页/精选/消息/我）注入内联图标，图标在上文字在下。
+ * 7 个带底栏的页面统一由 common.js 注入，避免重复维护；图标用 currentColor，
+ * 选中项变红时图标同步变红，符合快手客户端风格。
+ */
+function liInitTabbarIcons() {
+  const paths = {
+    '首页': '<path d="M3 10.6 12 3l9 7.6"/><path d="M5.4 9.4V20h13.2V9.4"/><path d="M9.6 20v-6.2h4.8V20"/>',
+    '精选': '<path d="M12 3.2l2.6 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17l-5.3 3 1.1-6.1-4.5-4.3 6.1-.8Z"/>',
+    '消息': '<path d="M12 4c-4.7 0-8.5 3.1-8.5 7s3.8 7 8.5 7c.8 0 1.6-.1 2.3-.3L18 20l-.7-3.4c1.9-1.3 3.2-3.3 3.2-5.6 0-3.9-3.8-7-8.5-7Z"/>',
+    '我': '<circle cx="12" cy="8" r="3.8"/><path d="M4.6 20c0-4 3.4-6.8 7.4-6.8s7.4 2.8 7.4 6.8"/>'
+  };
+  document.querySelectorAll('.li_tabbar_item').forEach(function (item) {
+    if (item.dataset.icoBound === '1') return;
+    const text = (item.textContent || '').trim();
+    const path = paths[text];
+    if (!path) return;
+    item.dataset.icoBound = '1';
+    item.innerHTML = '<svg class="li_tabbar_ico" viewBox="0 0 24 24" aria-hidden="true">' +
+      path + '</svg><span>' + text + '</span>';
+  });
+}
+
 document.addEventListener('DOMContentLoaded', function () {
   liInitBackTop();
   liInitDrawer();
   liInitBackButtons();
   liInitPublishButton();
+  liInitTabbarIcons();
 });
