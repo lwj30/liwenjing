@@ -118,7 +118,7 @@ async function liInitHome() {
     right.innerHTML = data.columns[1].map(liRenderCard).join('');
     liBindGo(document.querySelector('.li_feed'));
   } catch (err) {
-    left.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    left.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 

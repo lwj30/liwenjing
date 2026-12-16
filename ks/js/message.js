@@ -99,7 +99,7 @@ async function liInitMessage() {
     /* 会话可点击进入聊天页（点击委托） */
     liBindGo(listBox);
   } catch (err) {
-    listBox.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    listBox.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 

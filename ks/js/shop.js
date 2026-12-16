@@ -91,7 +91,7 @@ async function liInitShop() {
       liToast('已切换到「' + name + '」');
     });
   } catch (err) {
-    grid.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    grid.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 

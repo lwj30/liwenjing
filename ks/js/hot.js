@@ -113,7 +113,7 @@ async function liInitHot() {
     /* 榜单条目与信息流卡片可点击进入详情 */
     liBindGo(document.querySelector('.li_main') || document);
   } catch (err) {
-    listBox.innerHTML = liEmptyHTML('数据加载失败，请通过本地服务器访问');
+    listBox.innerHTML = liEmptyHTML(liLoadErrMsg(err));
   }
 }
 

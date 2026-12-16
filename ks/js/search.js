@@ -156,7 +156,7 @@ async function liInitSearch() {
     });
   } catch (err) {
     document.getElementById('liSearchEmpty').hidden = false;
-    document.getElementById('liSearchEmpty').textContent = '数据加载失败，请通过本地服务器访问';
+    document.getElementById('liSearchEmpty').textContent = liLoadErrMsg(err);
   }
 }
 

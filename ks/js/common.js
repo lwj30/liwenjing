@@ -220,6 +220,18 @@ function liBindGo(container) {
 }
 
 /** 列表为空时的占位内容 */
+/**
+ * 加载失败提示：把接口错误翻译成用户能看懂的具体原因
+ * （登录过期 / 账号无权 / 网络异常 / 后端返回的原始信息）
+ */
+function liLoadErrMsg(err) {
+  const msg = err && err.message ? String(err.message) : '';
+  if (/请先登录/.test(msg)) return '登录已过期或未登录，请重新登录';
+  if (/无权访问|权限/.test(msg)) return '当前账号无权访问该内容，请使用普通用户账号登录';
+  if (/Failed to fetch|NetworkError|网络/i.test(msg)) return '网络异常：后端服务未响应，请检查后端是否启动';
+  return '数据加载失败：' + (msg || '未知错误');
+}
+
 function liEmptyHTML(text) {
   return (
     '<div class="li_empty">' +
