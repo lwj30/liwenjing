@@ -8,7 +8,7 @@
 
 - 仅使用原生 **HTML5 + CSS3 + JavaScript（ES6+）**。
 - 禁止引入任何第三方框架或库（Vue / React / jQuery / Bootstrap / Tailwind 等）。
-- 禁止使用 CDN；脚本与样式放在本地 `js/`、`css/` 目录，图片与数据全部由独立部署的 Flask 后端（`ks-backend/`）通过接口提供，前端不存放图片和数据文件。
+- 禁止使用 CDN；脚本与样式放在本地 `frontend/js/`、`frontend/css/` 目录，页面数据全部由独立部署的 Flask 后端（`backend/`）通过接口提供，前端不存放任何数据文件（图片素材放在 `frontend/img/`）。
 - 布局只允许 **Flex / Grid**；禁止 `<table>` 布局、禁止 `float` 布局。
 - 不使用图片代替文字（不得出现带文字截图作为页面内容）。
 
@@ -24,24 +24,31 @@
 ## 3. 目录约定
 
 ```
-ks/
-├── *.html            页面
-├── css/style.css     全站唯一样式表
-├── js/               页面脚本与公共模块
-├── AGENT.md          本约定
-├── README.md         项目说明
-└── 24001011030-李汶静-*.md  交付文档
-
-ks-backend/          后端（Flask + SQLite，独立部署）
-├── app.py            Flask 应用入口与蓝图注册
-├── config.py         数据库、token、验证码与实体配置
-├── controllers/      REST 接口控制器（认证 / 内容 / 后台）
-├── services/         业务逻辑（鉴权 / 内容 / 后台统计）
-├── models/           SQLite 建表、连接与 SQL 持久化操作
-├── seed.py           测试数据导入
-├── ks.db             SQLite 数据库
-├── img/              图片资源（由 /api/img/ 接口返回）
-└── test_api.py       接口与鉴权回归测试脚本
+24001011030-李汶静-三级项目/
+├── frontend/                     前端
+│   ├── *.html                    页面
+│   ├── css/style.css             全站唯一样式表
+│   ├── js/                       页面脚本与公共模块
+│   └── img/                      图片静态资源
+├── backend/                      后端（Flask + SQLite，独立部署）
+│   ├── app.py                    Flask 应用入口与蓝图注册
+│   ├── config.py                 数据库、token、验证码与实体配置
+│   ├── controllers/              REST 接口控制器（认证 / 内容 / 后台 / AI）
+│   ├── services/                 业务逻辑（鉴权 / 内容 / 互动 / 后台统计 / AI）
+│   ├── models/                   SQLite 建表、连接与 SQL 持久化操作
+│   ├── data/                     测试数据 JSON
+│   ├── img/                      图片资源备份
+│   ├── seed.py                   测试数据导入
+│   ├── ks.db                     SQLite 数据库
+│   ├── requirements.txt          依赖清单
+│   └── test_api.py               接口与鉴权回归测试脚本
+├── README.md                     项目说明
+├── agents.md                     本约定
+├── start.bat                     一键启动前后端
+├── 24001011030-李汶静-接口文档.md
+├── 24001011030-李汶静-数据库设计.md
+├── 24001011030-李汶静-提示词记录.md
+└── 24001011030-李汶静-database.sql
 ```
 
 ## 4. 数据与接口约定
@@ -55,12 +62,12 @@ ks-backend/          后端（Flask + SQLite，独立部署）
 
 - `code = 0` 表示成功；`401` 未登录；`403` 角色或数据权限不足；`1001` 未注册；`1002` 禁用；`1003` 密码错误；`1004` 手机号已注册；`1005` 不能删除当前登录账号；`1006` 账号不能登录该端；`1007` 验证码错误或过期；`404` 数据不存在。
 - 后台增删改通过 `liApi.adminSave / adminDelete` 调用后端 `/api/admin/*` 接口写入 SQLite，前后端数据保持一致。
-- 新增字段时必须同步更新 `ks-backend/models/database.py` 表结构与 `ks-backend/seed.py` 测试数据，保持接口字段一致。
+- 新增字段时必须同步更新 `backend/models/database.py` 表结构与 `backend/seed.py` 测试数据，保持接口字段一致。
 
 ## 5. 登录与权限
 
 - 登录成功后签发 `payload.signature` 双段 token（HMAC-SHA256 签名，7 天有效期），保存在 `localStorage` 的 `li_token_v1`。
-- 密码不得明文存储，统一在后端使用 SHA-256 哈希校验（`ks-backend/services/auth.py`）。
+- 密码不得明文存储，统一在后端使用 SHA-256 哈希校验（`backend/services/auth.py`）。
 - 登录与注册必须提交后端签发的一次性 4 位图形验证码；后端验证码 5 分钟有效且不可重复使用。
 - 后台页面必须调用 `liApi.adminAuth()`，仅 `admin` 角色可进入；后台登录入口为 `login.html?redirect=admin.html&source=admin`。
 - 管理员不能登录前台用户端，普通用户不能登录后台；关注、消息、聊天、个人中心、设置和互动写接口均要求普通用户登录。
@@ -99,14 +106,16 @@ fix(css): 修复后台列表标题截断问题
 ## 9. 本地运行
 
 ```bash
-cd ks-backend
+cd backend
 python seed.py
 python app.py        # 后端（端口 8040）
 
-cd ../ks
+cd ../frontend
 python -m http.server 8030    # 前端（端口 8030）
 # 打开 http://localhost:8030/index.html
 ```
+
+也可以直接双击项目根目录的 `start.bat` 一键启动。
 
 前台演示账号：`13800000000 / admin123`（普通用户）。
 后台演示账号：`13900000000 / admin123`（管理员，仅后台入口）。

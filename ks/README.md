@@ -8,7 +8,7 @@
 
 本项目以「快手」移动端 APP 为原型，使用**原生 HTML5 + 原生 CSS3 + 原生 JavaScript（ES6+）** 完成一套包含 **14 个前台页面 + 1 个后台管理页面** 的移动端网站。
 
-项目覆盖完整业务闭环：信息流浏览 → 频道/搜索 → 内容详情 → 登录注册 → 个人中心 → 后台内容/商品/用户管理。前后端分离：前端只做静态页面，数据与图片全部由独立部署的 Flask 后端接口提供（统一响应格式 `{code, message, data}`），数据存于后端 SQLite 数据库，后台增删改实时落库。
+项目覆盖完整业务闭环：信息流浏览 → 频道/搜索 → 内容详情 → 登录注册 → 个人中心 → 后台内容/商品/用户管理。前后端分离：**frontend/** 只做静态页面，页面数据全部由独立部署的 Flask 后端 **backend/** 接口提供（统一响应格式 `{code, message, data}`），数据存于后端 SQLite 数据库，后台增删改实时落库；图片等静态素材随前端一起部署。
 
 页面整体为 480px 移动端视口，配色与版式参考快手客户端：白底、黑色主文字、`#ff2d4d` 品牌红，卡片圆角 10px，双列瀑布流信息流。
 
@@ -38,65 +38,60 @@
 ## 三、目录结构
 
 ```
-ks/
-├── index.html          首页（一级）
-├── follow.html         关注（二级）
-├── category.html       同城（二级）
-├── detail.html         内容详情（三级）
-├── search.html         搜索
-├── message.html        消息
-├── chat.html           聊天（三级）
-├── notice.html         互动通知（三级）
-├── publish.html        发布 · 摄像头拍照（三级）
-├── profile.html        我的
-├── setting.html        个人设置
-├── login.html          登录
-├── register.html       注册
-├── admin.html          后台管理
-├── shop.html           商城首页（一级）
-├── goods.html          商品详情（三级）
-├── drama.html          短剧播放（三级）
-├── hot.html            热榜（二级）
-├── css/
-│   └── style.css       全局重置 + 公共组件 + 各页面布局 + 动效
-├── img/                图片资源（封面、头像、商品图，随前端一起部署）
-├── js/
-│   ├── common.js       fetch 封装 / 轻提示 / 数字格式化 / 抽屉 / 回到顶部
-│   ├── api.js          统一接口层 + 签名 token + 角色鉴权 + 后台统计
-│   ├── fx.js           登录/注册页 canvas 粒子动画
-│   ├── ai.js           大模型调用客户端（后端代理 + 调用记录 + 降级）
-│   ├── ai-config.js    大模型代理地址与调用参数（不含密钥）
-│   ├── ai-prompts.js   5 项 AI 功能的提示词模板
-│   ├── login.js        登录校验与跳转
-│   ├── register.js     注册校验与密码强度
-│   ├── admin.js        后台三实体 CRUD / 搜索 / 分页 / 图表
-│   ├── home.js         首页信息流渲染
-│   ├── follow.js       关注页渲染
-│   ├── category.js     同城页渲染 + 子分类筛选
-│   ├── detail.js       详情页渲染 + 点赞 / 收藏 / 关注
-│   ├── search.js       搜索页实时过滤
-│   ├── message.js      消息页渲染 + 已读
-│   ├── profile.js      个人主页渲染 + 登录态
-│   ├── setting.js      设置页开关 / 退出登录
-│   ├── shop.js         商城首页渲染
-│   ├── goods.js        商品详情渲染
-│   ├── hot.js          热榜渲染
-│   └── drama.js        短剧渲染
-├── ks-backend/         独立后端服务（Flask + SQLite，与 ks 目录平级存放）
-│   ├── app.py          Flask 应用入口与控制器蓝图注册
-│   ├── config.py       数据库、token、验证码与实体集中配置
-│   ├── controllers/    认证 / 内容 / 后台 REST 接口控制器
-│   ├── services/       鉴权、内容、互动与后台统计业务层
-│   ├── models/         SQLite 建表、连接与 SQL 持久化层
-│   ├── seed.py         测试数据导入脚本
-│   ├── ks.db           SQLite 数据库文件
-│   ├── img/            图片资源备份（前端已自带同名目录，接口保留兼容）
-│   └── test_api.py     接口与鉴权测试脚本（69 项用例）
-├── AGENT.md            AI / 开发协作约定
-├── README.md           项目说明
-├── 24001011030-李汶静-提示词记录.md
+24001011030-李汶静-三级项目/
+├── frontend/                    前端（原生 HTML5 + CSS3 + JavaScript）
+│   ├── index.html               首页（一级）
+│   ├── follow.html              关注（二级）
+│   ├── category.html            同城（二级）
+│   ├── detail.html              内容详情（三级）
+│   ├── search.html              搜索
+│   ├── message.html             消息
+│   ├── chat.html                聊天（三级）
+│   ├── notice.html              互动通知（三级）
+│   ├── publish.html             发布 · 摄像头拍照（三级）
+│   ├── profile.html             我的
+│   ├── setting.html             个人设置
+│   ├── login.html               登录
+│   ├── register.html            注册
+│   ├── shop.html                商城首页（一级）
+│   ├── goods.html               商品详情（三级）
+│   ├── drama.html               短剧播放（三级）
+│   ├── hot.html                 热榜（二级）
+│   ├── admin.html               后台管理（PC 端）
+│   ├── css/
+│   │   └── style.css            全局样式 + 公共组件 + 各页面布局 + 动效
+│   ├── img/                     图片资源（封面 / 头像 / 商品图）
+│   └── js/
+│       ├── common.js            fetch 封装 / 轻提示 / 数字格式化 / 抽屉 / 回到顶部
+│       ├── api.js               统一接口层 + 签名 token + 角色鉴权 + 后台统计
+│       ├── fx.js                登录/注册页 canvas 粒子动画
+│       ├── ai.js                大模型调用客户端（后端代理 + 调用记录 + 降级）
+│       ├── ai-config.js         大模型代理地址与调用参数（不含密钥）
+│       ├── ai-prompts.js        5 项 AI 功能的提示词模板
+│       └── 各页面脚本             home / follow / category / detail / search /
+│                                message / chat / notice / publish / profile /
+│                                setting / login / register / shop / goods /
+│                                drama / hot / admin
+├── backend/                     后端（Flask + SQLite，独立部署）
+│   ├── app.py                   Flask 应用入口与控制器蓝图注册
+│   ├── config.py                数据库、token、验证码与实体集中配置
+│   ├── controllers/             认证 / 内容 / 后台 / AI 接口控制器
+│   ├── services/                鉴权、内容、互动、后台统计与 AI 业务层
+│   ├── models/                  SQLite 建表、连接与 SQL 持久化层
+│   ├── data/                    测试数据 JSON（seed.py 导入用）
+│   ├── img/                     图片资源备份（前端已自带同名目录）
+│   ├── seed.py                  测试数据导入脚本
+│   ├── ks.db                    SQLite 数据库文件（7 张表）
+│   ├── requirements.txt         后端依赖清单
+│   └── test_api.py              接口与鉴权测试脚本（69 项用例）
+├── README.md                    项目说明（本文件）
+├── agents.md                    开发约定（技术栈边界 / 命名 / 提交规范）
+├── start.bat                    一键启动前后端并打开浏览器
 ├── 24001011030-李汶静-接口文档.md
-└── 24001011030-李汶静-数据库设计.md
+├── 24001011030-李汶静-数据库设计.md
+├── 24001011030-李汶静-提示词记录.md
+├── 24001011030-李汶静-database.sql   数据库建表与测试数据导出
+└── 24001011030-李汶静-项目报告.docx / .pdf
 ```
 
 ## 四、技术架构
@@ -112,8 +107,8 @@ ks/
 ### 4.2 数据层（前后端分离）
 
 - 前端不存放任何数据，页面数据全部通过 `liFetchJSON()` / `liApiRequest()` 请求 Flask 后端接口；
-- 后端数据库为 SQLite（`ks-backend/ks.db`，7 张表），后台增删改实时写入数据库；
-- 图片为前端静态资源，统一存放在 `ks/img/` 目录，接口返回 `img/xxx` 相对路径，由 `liNormalizeImg()` 统一归一（兼容历史绝对地址），后端 `/api/img/<文件名>` 接口保留作兼容；
+- 后端数据库为 SQLite（`backend/ks.db`，7 张表），后台增删改实时写入数据库；
+- 图片为前端静态资源，统一存放在 `frontend/img/` 目录，接口返回 `img/xxx` 相对路径，由 `liNormalizeImg()` 统一归一（兼容历史绝对地址），后端 `/api/img/<文件名>` 接口保留作兼容；
 - 统一响应格式：`{ code, message, data }`。
 
 ### 4.3 登录与权限
@@ -199,24 +194,30 @@ ks/
 | GET | `/api/admin/stats` | 仪表盘真实统计（仅管理员 token） |
 | POST | `/api/admin/reset` | 还原演示数据（仅管理员 token） |
 
-接口测试脚本：`ks-backend/test_api.py`（69 项用例全部通过）；接口详情见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
+接口测试脚本：`backend/test_api.py`（69 项用例全部通过）；接口详情见 [24001011030-李汶静-接口文档.md](./24001011030-李汶静-接口文档.md)。
 
 ## 七、运行指南
 
-页面数据全部来自后端接口，图片为前端本地静态资源，因此需要先启动后端再访问前端：
+页面数据全部来自后端接口，图片为前端本地静态资源，因此需要先启动后端再访问前端。
 
-**第一步：启动后端（Flask + SQLite，端口 8040）**
+**方式一：一键启动（推荐）**
+
+双击项目根目录的 `start.bat`，会自动打开两个命令行窗口（后端 8040、前端 8030）并弹出浏览器页面。
+
+**方式二：手动启动**
+
+第一步，启动后端（Flask + SQLite，端口 8040）：
 
 ```bash
-cd ks-backend
+cd backend
 python seed.py     # 首次运行或需要还原演示数据时执行
 python app.py
 ```
 
-**第二步：启动前端（静态页面，端口 8030）**
+第二步，启动前端（静态页面，端口 8030）：
 
 ```bash
-cd ks
+cd frontend
 python -m http.server 8030
 ```
 
@@ -244,10 +245,12 @@ python -m http.server 8030
 
 | 文档 | 说明 |
 | --- | --- |
-| `AGENT.md` | 技术栈边界、命名规范、提交规范、验收清单 |
+| `agents.md` | 技术栈边界、命名规范、提交规范、验收清单 |
 | `24001011030-李汶静-提示词记录.md` | 12 条关键提示词与产出记录 |
 | `24001011030-李汶静-接口文档.md` | 统一响应、状态码、全部接口与示例 |
 | `24001011030-李汶静-数据库设计.md` | 逻辑表结构、字段、localStorage 与测试数据 |
+| `24001011030-李汶静-database.sql` | 7 张表的建表语句与测试数据导出，可直接导入 SQLite |
+| `24001011030-李汶静-答辩稿.md` | 答辩汇报提纲、现场问答要点、提交物自检与数据库截图方法 |
 
 ## 十、说明
 

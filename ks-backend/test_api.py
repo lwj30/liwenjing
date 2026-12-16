@@ -156,12 +156,12 @@ def main():
           headers.get('Content-Type', ''))
 
     status, _, headers = call('GET', '/api/img/avatar-me.png')
-    check('GET /api/img/avatar-me.png 头像SVG',
-          status == 200 and 'svg' in headers.get('Content-Type', ''))
+    check('GET /api/img/avatar-me.png 头像图片',
+          status == 200 and 'image/png' in headers.get('Content-Type', ''))
 
     _, body, _ = call('GET', '/api/works/1')
     cover = str((body.get('data') or {}).get('cover', ''))
-    check('图片地址改写为后端绝对地址', cover.startswith('http') and '/api/img/' in cover, cover)
+    check('图片地址为前端本地相对路径 img/xxx', cover.startswith('img/'), cover)
 
     print()
     print('=' * 76)

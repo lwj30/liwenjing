@@ -327,21 +327,41 @@ mark {
 
 .li_tabbar_row {
   display: flex;
-  align-items: center;
-  height: 56px;
+  align-items: stretch;
+  height: 58px;
   border-top: 1px solid #efefef;
 }
 
 .li_tabbar_item {
   flex: 1;
-  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1;
   color: #16181c;
   text-align: center;
+}
+
+.li_tabbar_ico {
+  width: 25px;
+  height: 25px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .li_tabbar_item--active {
   font-weight: 700;
   color: #ff2d4d;
+}
+
+.li_tabbar_item--active .li_tabbar_ico {
+  fill: rgba(255, 45, 77, 0.1);
 }
 
 .li_tabbar_publish {
