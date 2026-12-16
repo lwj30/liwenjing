@@ -82,6 +82,127 @@
       <button class="li_logout" id="liBtnLogout" type="button">退出登录</button>
     </main>
 
+    <!-- 遮罩（点击关闭面板） -->
+    <div class="li_mask" id="liMask"></div>
+
+    <!-- 账号安全面板 -->
+    <div class="li_sheet" id="liSheetAccount">
+      <div class="li_sheet_head">
+        <h3>账号与安全</h3>
+        <button class="li_sheet_close" type="button" data-close="liSheetAccount">×</button>
+      </div>
+      <div class="li_sheet_body">
+        <div class="li_acct_card">
+          <img id="liAcctAvatar" src="img/avatar-me.png" alt="头像">
+          <div class="info">
+            <div class="name" id="liAcctName">—</div>
+            <div class="phone" id="liAcctPhone">—</div>
+          </div>
+        </div>
+
+        <div class="li_group_title">安全设置</div>
+        <section class="li_group">
+          <div class="li_row" id="liOpenChangePwd">
+            <span class="li_row_main">修改密码</span>
+            <svg class="li_row_arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </div>
+          <div class="li_row" id="liOpenBindPhone">
+            <span class="li_row_main">绑定手机</span>
+            <span class="li_row_value" id="liBindPhoneStatus">已绑定</span>
+            <svg class="li_row_arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </div>
+          <div class="li_row" id="liOpenBindWx">
+            <span class="li_row_main">第三方账号绑定</span>
+            <span class="li_row_value">微信：已绑定</span>
+            <svg class="li_row_arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </div>
+        </section>
+
+        <div class="li_group_title">登录设备管理</div>
+        <section class="li_group">
+          <div class="li_row" id="liOpenDeviceManage">
+            <span class="li_row_main">登录设备管理</span>
+            <span class="li_row_value">本机 · 2 台</span>
+            <svg class="li_row_arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 修改密码子面板 -->
+    <div class="li_sheet" id="liSheetPwd">
+      <div class="li_sheet_head">
+        <h3>修改密码</h3>
+        <button class="li_sheet_close" type="button" data-close="liSheetPwd">×</button>
+      </div>
+      <div class="li_sheet_body">
+        <div class="li_sheet_form">
+          <label>当前密码</label>
+          <input type="password" id="liPwdOld" placeholder="请输入当前密码">
+          <label>新密码（8-20 位，含字母和数字）</label>
+          <input type="password" id="liPwdNew" placeholder="请输入新密码">
+          <label>确认新密码</label>
+          <input type="password" id="liPwdNew2" placeholder="再次输入新密码">
+        </div>
+      </div>
+      <div class="li_sheet_ops">
+        <button type="button" class="cancel" data-close="liSheetPwd">取消</button>
+        <button type="button" class="submit" id="liPwdSubmit">确认修改</button>
+      </div>
+    </div>
+
+    <!-- 隐私设置面板 -->
+    <div class="li_sheet" id="liSheetPrivacy">
+      <div class="li_sheet_head">
+        <h3>隐私设置</h3>
+        <button class="li_sheet_close" type="button" data-close="liSheetPrivacy">×</button>
+      </div>
+      <div class="li_sheet_body">
+        <div class="li_group_title">谁可以看我</div>
+        <section class="li_group">
+          <div class="li_row">
+            <span class="li_row_main">陌生人可以私信我</span>
+            <label class="li_switch">
+              <input type="checkbox" id="liPrvMsgStranger" data-prv="msgStranger">
+              <i></i>
+            </label>
+          </div>
+          <div class="li_row">
+            <span class="li_row_main">允许通过手机号搜到我</span>
+            <label class="li_switch">
+              <input type="checkbox" id="liPrvSearchPhone" data-prv="searchPhone">
+              <i></i>
+            </label>
+          </div>
+          <div class="li_row">
+            <span class="li_row_main">允许推荐可能认识的人</span>
+            <label class="li_switch">
+              <input type="checkbox" id="liPrvRecommend" data-prv="recommend">
+              <i></i>
+            </label>
+          </div>
+        </section>
+
+        <div class="li_group_title">内容隐私</div>
+        <section class="li_group">
+          <div class="li_row">
+            <span class="li_row_main">作品默认仅关注可见</span>
+            <label class="li_switch">
+              <input type="checkbox" id="liPrvFollowOnly" data-prv="followOnly">
+              <i></i>
+            </label>
+          </div>
+          <div class="li_row">
+            <span class="li_row_main">不显示我的点赞记录</span>
+            <label class="li_switch">
+              <input type="checkbox" id="liPrvHideLike" data-prv="hideLike">
+              <i></i>
+            </label>
+          </div>
+        </section>
+      </div>
+    </div>
+
   </div>
 
   <script src="js/common.js"></script>
