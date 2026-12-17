@@ -6,6 +6,8 @@
 # 文件：services/content.py  内容查询、搜索分页与互动业务
 # ============================================================
 
+from html import escape
+
 from config import SEARCH_FIELDS, USER_PUBLIC_FIELDS
 from models import repository
 from services.errors import ServiceError
@@ -62,6 +64,50 @@ def get_page(name):
     data = repository.get_page_payload(name)
     if data is None:
         raise ServiceError(404, '数据不存在')
+    if name == 'feed':
+        data = _with_latest_works(data)
+    return data
+
+
+def _with_latest_works(data):
+    """首页信息流追加作品库中最新上线的作品。
+
+    li_pages 里的 feed 只是运营位排版（少量精选卡片），后台新增的作品写入
+    li_works，两者原本互不关联。这里把「在线」且首页尚未出现过的作品转成
+    视频卡插到第一列最前，保证后台新增 / 编辑后刷新首页即可看到。
+    """
+    columns = data.get('columns') or []
+    if not columns:
+        return data
+
+    covers = set()
+    for column in columns:
+        for item in column:
+            covers.add(item.get('cover'))
+
+    works = [row for row in repository.list_resource('works') if row.get('status') == '在线']
+    works.sort(key=lambda row: (str(row.get('date') or ''), int(row.get('id') or 0)), reverse=True)
+
+    cards = []
+    for work in works:
+        cover = work.get('cover') or ''
+        if not cover or cover in covers:
+            continue
+        covers.add(cover)
+        cards.append({
+            'type': 'video',
+            'id': str(work.get('id')),
+            'cover': cover,
+            'alt': '视频封面：' + str(work.get('title') or ''),
+            'line1': escape(str(work.get('title') or '')),
+            'line2': escape(' · '.join(part for part in (work.get('category'), work.get('author')) if part)),
+            'name': escape(str(work.get('author') or '快手用户')),
+            'avatar': 'img/avatar-1.png',
+            'likes': work.get('likes') or 0,
+        })
+
+    if cards:
+        data['columns'][0] = cards + list(columns[0])
     return data
 
 

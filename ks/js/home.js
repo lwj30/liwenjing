@@ -28,7 +28,10 @@ function liHomeImg(value) {
  * 同一张图在首页/热榜/搜索/同城都跳到同一条专属内容。
  */
 function liDetailId(item) {
-  if (item.id && /^(cover-|u-|drama-)/.test(String(item.id))) return item.id;
+  const raw = String(item.id || '');
+  // 作品库（li_works）里的作品用数字 id 直达详情接口
+  if (/^\d+$/.test(raw)) return raw;
+  if (/^(cover-|u-|drama-)/.test(raw)) return raw;
   const m = /\/([^/]+)\.(jpg|jpeg|png|webp|svg)$/i.exec(String(item.cover || ''));
   return (m ? m[1] : '') || 'cover-ally';
 }
