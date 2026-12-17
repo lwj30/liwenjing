@@ -3940,3 +3940,325 @@ body.li_lock {
 /* 隐私设置面板里的开关行 */
 .li_sheet_body .li_row { padding: 16px; }
 .li_sheet_body .li_switch input { transform: scale(.9); }
+
+/* ==========================================================
+   二十七、后台管理 PC 端布局（admin.html 独立于手机容器）
+   说明：本段只作用于后台页面，前台手机容器 .li_app 不受影响
+=========================================================== */
+body[data-page="admin"] {
+  background: #eceef2;
+}
+
+.li_admin_page {
+  width: 100%;
+  max-width: 1280px;
+  min-height: 100vh;
+  margin: 0 auto;
+  background: #f5f6f8;
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- 顶部管理栏 ---------- */
+.li_admin_page .li_admin_head {
+  padding: 18px 28px;
+}
+
+.li_admin_page .li_admin_head h1 {
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.li_admin_page .li_admin_head p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.li_admin_page .li_admin_user {
+  gap: 10px;
+  font-size: 13px;
+}
+
+.li_admin_page .li_admin_user img {
+  width: 32px;
+  height: 32px;
+}
+
+.li_admin_page .li_admin_logout {
+  margin-left: 8px;
+  padding: 6px 14px;
+  border-radius: 14px;
+  font-size: 12px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.li_admin_page .li_admin_logout:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* ---------- 数据看板：四列 ---------- */
+.li_admin_page .li_admin_stats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding: 20px 28px 4px;
+}
+
+.li_admin_page .li_admin_stat {
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(20, 24, 35, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.li_admin_page .li_admin_stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(20, 24, 35, 0.09);
+}
+
+.li_admin_page .li_admin_stat span {
+  font-size: 13px;
+}
+
+.li_admin_page .li_admin_stat strong {
+  margin-top: 8px;
+  font-size: 30px;
+  line-height: 1.1;
+}
+
+/* ---------- 图表区：左右并排 ---------- */
+.li_admin_charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px 28px 0;
+}
+
+.li_admin_charts .li_admin_chart {
+  margin-bottom: 0;
+  padding: 18px 20px 20px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(20, 24, 35, 0.05);
+}
+
+.li_admin_charts .li_admin_chart h2 {
+  font-size: 15px;
+}
+
+.li_admin_charts .li_admin_chart p {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.li_admin_charts .li_ai_panel {
+  grid-column: 1 / -1;
+}
+
+.li_admin_page .li_chart_bars {
+  height: 200px;
+  margin-top: 18px;
+}
+
+.li_admin_page .li_chart_bar i {
+  max-width: 34px;
+}
+
+.li_admin_page .li_chart_bar span,
+.li_admin_page .li_chart_bar em {
+  font-size: 12px;
+}
+
+.li_admin_page .li_chart_line {
+  height: 160px;
+  margin-top: 14px;
+}
+
+.li_admin_page .li_chart_axis {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* ---------- 实体切换 ---------- */
+.li_admin_page .li_admin_tabs {
+  max-width: 420px;
+  margin: 20px 28px 0;
+  padding: 5px;
+}
+
+.li_admin_page .li_admin_tabs button {
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+/* ---------- 列表 + 搜索 + 分页 ---------- */
+.li_admin_page .li_admin_panel {
+  padding: 16px 28px 28px;
+}
+
+.li_admin_page .li_admin_toolbar {
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.li_admin_page .li_admin_search {
+  max-width: 420px;
+  height: 40px;
+  border: 1px solid #e8e9ee;
+}
+
+.li_admin_page .li_admin_search input {
+  font-size: 14px;
+}
+
+.li_admin_page .li_admin_add {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.li_admin_page .li_admin_list {
+  padding: 0;
+}
+
+.li_admin_page .li_admin_item {
+  grid-template-columns: 76px 1fr auto;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(20, 24, 35, 0.05);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.li_admin_page .li_admin_item:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(20, 24, 35, 0.1);
+}
+
+.li_admin_page .li_admin_thumb {
+  width: 76px;
+  height: 76px;
+  border-radius: 10px;
+}
+
+.li_admin_page .li_admin_thumb--user {
+  font-size: 24px;
+}
+
+.li_admin_page .li_admin_info h3 {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.li_admin_page .li_admin_meta {
+  margin-top: 6px;
+  font-size: 12px;
+}
+
+.li_admin_page .li_admin_badge {
+  margin-top: 8px;
+  padding: 2px 9px;
+  font-size: 11px;
+}
+
+.li_admin_page .li_admin_ops {
+  flex-direction: row;
+  gap: 8px;
+}
+
+.li_admin_page .li_admin_ops button {
+  padding: 7px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.li_admin_page .li_admin_pager {
+  gap: 18px;
+  padding: 18px 0 4px;
+  font-size: 13px;
+}
+
+.li_admin_page .li_admin_pager button {
+  min-width: 72px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  font-size: 13px;
+}
+
+.li_admin_page .li_admin_reset {
+  margin: 8px auto 40px;
+  padding: 9px 20px;
+  font-size: 13px;
+}
+
+/* ---------- 新增 / 编辑弹窗：居中显示 ---------- */
+.li_admin_page ~ .li_admin_modal {
+  align-items: center;
+}
+
+.li_admin_page ~ .li_admin_modal .li_admin_dialog {
+  width: min(560px, 92vw);
+  max-height: 86vh;
+  padding: 24px 24px 22px;
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  transform: translateY(14px);
+}
+
+.li_admin_page ~ .li_admin_modal .li_admin_dialog h3 {
+  font-size: 18px;
+}
+
+.li_admin_page ~ .li_admin_modal .li_admin_form {
+  margin-top: 16px;
+}
+
+.li_admin_page ~ .li_admin_modal .li_admin_form_row {
+  margin-bottom: 14px;
+}
+
+.li_admin_page ~ .li_admin_modal .li_admin_modal_ops button {
+  height: 44px;
+  border-radius: 10px;
+}
+
+/* ---------- 窄屏回落：保持可用 ---------- */
+@media (max-width: 900px) {
+  .li_admin_page .li_admin_stats {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px 16px 4px;
+  }
+
+  .li_admin_charts {
+    grid-template-columns: 1fr;
+    padding: 12px 16px 0;
+  }
+
+  .li_admin_page .li_admin_head,
+  .li_admin_page .li_admin_panel {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .li_admin_page .li_admin_tabs {
+    max-width: none;
+    margin: 16px 16px 0;
+  }
+
+  .li_admin_page .li_admin_item {
+    grid-template-columns: 64px 1fr auto;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .li_admin_page .li_admin_thumb {
+    width: 64px;
+    height: 64px;
+  }
+
+  .li_admin_page .li_admin_ops {
+    flex-direction: column;
+  }
+}
